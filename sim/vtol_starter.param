@@ -1,0 +1,173 @@
+# vtol_starter.param -- ArduPlane 4.5/4.6 starter parameters, 1.5 m tilt-rotor tricopter VTOL
+# Q_FRAME_CLASS 7 (tri), Q_TILT_TYPE 2 (vectored yaw), Matek H743-WING V3, 6S Li-ion, 2.6 kg (3.0 max)
+# Derived from sim/ (run_all.py -> out_sim.json), layout v0.3 (design/mass_cg.py, thrust line through the
+# tilt pivot, tilt 0..105 deg, KST X10 via 2:1 spur pair).  Firmware: flash the MatekH743-bdshot target
+# (the plain MatekH743 hwdef has no BIDIR outputs).  LiPo packs: load vtol_starter_lipo.param on top.  STARTING values only: bench-test every output
+# with props OFF, do a tethered hover, then QHOVER/QLOITER Q_A autotune before the first transition.
+# Parameter names follow 4.6 (AIRSPEED_MIN/CRUISE/MAX).  On 4.5 use ARSPD_FBW_MIN / TRIM_ARSPD_CM
+# (cm/s) / ARSPD_FBW_MAX instead.  Verify every bitmask against the docs for YOUR firmware version.
+#
+# ---------------------------------------------------------------- QuadPlane frame
+Q_ENABLE,1
+Q_FRAME_CLASS,7            # tri: Motor1 = front right, Motor2 = front left, Motor4 = rear (no Motor3)
+Q_TILT_ENABLE,1
+Q_TILT_TYPE,2              # vectored yaw: front motors tilt differentially for yaw, no yaw servo on rear
+Q_TILT_MASK,3              # motors 1 and 2 tilt
+Q_TILT_YAW_ANGLE,15        # mechanical tilt range is 0..105 deg (prop clears the nacelle to ~105) -> 90+15.
+                           # sim: rear-prop torque trim takes 2.1 deg. 8 m/s wind from the RIGHT (worst, adds
+                           # to the trim) uses 91 % (2.6 kg) / 83 % (3.0 kg) of 15 deg with the heading held;
+                           # with Q_WVANE (sim gain 0.3) it drops to 19 % within ~30 s. Servo endpoints 0..105.
+Q_TILT_MAX,50              # sim sweep with the v0.3 geometry incl. slipstream download on the wing:
+                           # 50 -> 66 A pack (2.6 kg, P50B) / 92 A (3.0 kg, 6S3P), 6.3 / 6.0 s to FW, 0.4 m alt loss
+                           # 60 -> 110-116 A, front motors at their 49.6 A limit; 45 -> 56/82 A but 7-8 s.
+Q_TILT_RATE_DN,50          # 40..60 changes transition time by only 0.3 s; 50 keeps servo/gyro loads moderate
+Q_TILT_RATE_UP,60          # back-transition 25 m/s: stop in 8.4 s / 78 m calm, 11.5 s / 140 m with 6 m/s tailwind;
+                           # 40 vs 90 deg/s changes this by < 0.6 s / 11 m; 60 keeps servo loads moderate
+Q_TILT_FIX_ANGLE,0         # no vectoring in FW for now (rudder + ailerons have ample authority)
+Q_TILT_FIX_GAIN,0
+#
+# ---------------------------------------------------------------- transition
+Q_TRANSITION_MS,3000       # VTOL assist ramp after AIRSPEED_MIN; sim: FW reached ~3 s after AIRSPEED_MIN
+Q_BACKTRANS_MS,4000        # pitch limit ramp in VTOL position modes after back-transition
+Q_TRANS_DECEL,2.0          # drag + prop in-plane force already give ~3-5 m/s^2 at 25 m/s; 2.0 is gentle
+Q_TRAN_PIT_MAX,3
+Q_TRANS_FAIL,15            # s; sim transition takes ~6 s at 3.0 kg
+Q_TRANS_FAIL_ACT,0         # 0 = QLAND on failed transition (1 = QRTL)
+Q_ASSIST_SPEED,13          # ~1.1 x Vs at 3.0 kg (Vs = 11.1 m/s @2.6 kg, 11.9 m/s @3.0 kg, CLmax 1.2)
+Q_ASSIST_ANGLE,30
+Q_ASSIST_ALT,0             # enable (e.g. 15 m) only once the airspeed sensor is trusted
+Q_ANGLE_MAX,2500           # 8 m/s crosswind hover needs ~21 deg roll (sim); gust case hit 25 -> consider 3000
+Q_WVANE_ENABLE,1           # weathervane into wind: saves vectored-yaw range in crosswind (4.5+: Q_WVANE_ENABLE)
+Q_WVANE_GAIN,0.3           # tune in flight; the sim's simplified weathervane at 0.1 needs >45 s to turn into wind
+Q_RTL_ALT,25
+Q_LAND_FINAL_ALT,4
+Q_LAND_SPEED,50
+#
+# ---------------------------------------------------------------- airspeed (fixed wing)
+AIRSPEED_STALL,11.9        # 3.0 kg, CLmax 1.2 (4.6 only)
+AIRSPEED_MIN,16            # transition completes here (= ARSPD_FBW_MIN on 4.5); 1.35 x Vs at 3.0 kg
+AIRSPEED_CRUISE,22         # (= TRIM_ARSPD_CM 2200 on 4.5)
+PTCH_RATE_MAX,60           # deg/s FW pitch-rate limit: keeps a full-stick pull at 58 m/s to <=8 g (structures)
+AIRSPEED_MAX,40            # TECS pitches up / cuts throttle above this; structural V_D is 42 m/s
+THR_MAX,55                 # FW throttle cap: propulsion model (aero polar, full pack) gives 40 m/s at 55 % (63 % -> 45 m/s); sim gave 61 % for 42 m/s.
+                           # 36 m/s needs 51-58 %. Raise only after measuring real speeds; structure is cleared to a 58 m/s dive but NOT for full-stick pulls above ~52 m/s
+                           # (4.2 V/cell), 70 % at 3.7 V/cell; 36 m/s needs 51 % (full) / 58 % (3.7 V/cell).
+                           # 60 % keeps the level top speed <= ~42 m/s on a fresh pack (propulsion alone
+                           # would allow 50+ m/s). Applies to FW modes; VTOL motors use Q_M_* limits.
+TECS_PITCH_MIN,-20         # limits dive angle in auto-throttle modes (FBWA/manual dives remain pilot-limited)
+ARSPD_USE,1
+ARSPD_TYPE,9               # Matek ASPD-DLVR = I2C-DLVR-10in (enum 9; 7 = DLVR-5in, 8 = DroneCAN)
+ARSPD_BUS,0                # hwdef I2C_ORDER I2C2 I2C1 -> bus 0 = I2C2 pads, 1 = I2C1. Set to the pads used.
+#
+# ---------------------------------------------------------------- outputs (Matek H743-WING V3)
+# Timer groups (hwdef MatekH743): 1-2 TIM8 | 3-6 TIM5 | 7-10 TIM4 | 11-12 TIM15 | 13 TIM1 (LED).
+# Front ESCs: 60 A singles in the nacelles (outputs 1/2); rear ESC 60 A in the tail cone (output 3).  DShot claims the whole group, so outputs
+# 4-6 are lost to DShot (leave unused). Servos go on 7-12.
+SERVO1_FUNCTION,33         # Motor1 front right
+SERVO2_FUNCTION,34         # Motor2 front left
+SERVO3_FUNCTION,36         # Motor4 rear lift motor
+SERVO4_FUNCTION,0
+SERVO5_FUNCTION,0
+SERVO6_FUNCTION,0
+SERVO7_FUNCTION,75         # TiltMotorFrontLeft
+SERVO8_FUNCTION,76         # TiltMotorFrontRight
+SERVO9_FUNCTION,4          # Aileron (left)
+SERVO10_FUNCTION,4         # Aileron (right, set SERVO10_REVERSED as needed)
+SERVO11_FUNCTION,19        # Elevator
+SERVO12_FUNCTION,21        # Rudder
+# Tilt servos: KST X10 drives the pivot through a z20 -> z40 spur pair (2:1), so the servo must sweep
+# 210 deg of horn travel for 0..105 deg at the pivot -- check the X10's travel; widen to ~900-2100 us
+# or program the servo's range. One end = thrust forward (0 deg), the other = 90 + Q_TILT_YAW_ANGLE.  Check with Q_OPTIONS "Disarmed Yaw Tilt" or MAVLink servo test.
+SERVO7_MIN,1000             # tilt drive is a 1.5:1 gear (servo z16 -> shaft z24): 0..105 deg at the shaft = ~158 deg at the servo.
+SERVO7_MAX,2000             # the servo must be programmed/extended to >=160 deg travel; set MIN/MAX on the bench so 0 deg = forward stop, 105 deg = full aft
+SERVO8_MIN,1000
+SERVO8_MAX,2000
+Q_M_PWM_TYPE,6             # DShot600
+SERVO_BLH_MASK,7           # outputs 1-3 BLHeli/AM32 passthrough
+SERVO_BLH_BDMASK,7         # bidirectional DShot on 1-3 (rpm for the notch, per-motor telemetry)
+SERVO_BLH_POLES,14         # check your motor (XRotor 2812 12N14P = 14)
+SERVO_DSHOT_ESC,1          # 1 = BLHeli32/BLHeli_S, 3 = AM32 -- set to your ESC firmware
+#
+# ---------------------------------------------------------------- motors / thrust
+Q_M_SPIN_ARM,0.06
+Q_M_SPIN_MIN,0.10
+Q_M_THST_EXPO,0.55         # 10" props
+Q_M_THST_HOVER,0.35        # sim: hover thrust (8.5 N each, 1/3 split) is 35 % (front 10x8E) / 32 % (rear 12x6E) of max
+Q_M_HOVER_LEARN,2
+Q_M_BAT_VOLT_MAX,25.2
+Q_M_BAT_VOLT_MIN,18.0
+Q_M_BAT_CURR_MAX,120       # VTOL current limiter. 6S2P P50B: 120 (60 A/cell); 6S2P P45B: 90 (45 A/cell);
+                           # 6S3P P50B: 135 (XT90 / wiring, not the cells, limit it). Full-throttle hover
+                           # draw is ~139 A, so this limit is active in hard manoeuvres.
+# Rotation (sim choice): front LEFT CCW seen from above, front RIGHT CW seen from above (= outboard-up
+# in cruise; makes roll-vectoring yaw proverse if Q_TILT_FIX_GAIN is used later), rear either way.  Counter-rotating fronts cancel torque/gyro in transition; the
+# remaining rear-prop torque (0.17 N m at 2.6 kg, 12x6E) is trimmed by ~1.9-2.4 deg of differential tilt.
+# ArduPilot tri expects Motor1/Motor2 counter-rotating; match ESC direction to the props fitted.
+#
+# ---------------------------------------------------------------- VTOL attitude (pre-autotune)
+Q_A_RAT_RLL_P,0.12
+Q_A_RAT_RLL_I,0.12
+Q_A_RAT_RLL_D,0.003
+Q_A_RAT_PIT_P,0.15
+Q_A_RAT_PIT_I,0.15
+Q_A_RAT_PIT_D,0.004
+Q_A_RAT_YAW_P,0.30         # yaw acts through tilt servos (30 ms lag + 300 deg/s) -> no D
+Q_A_RAT_YAW_I,0.05
+Q_A_RAT_YAW_D,0
+Q_A_RATE_R_MAX,120         # deg/s. Gyroscopic load on each tilt pivot at this roll rate and full rpm:
+Q_A_RATE_P_MAX,120         # 0.153 N m s x 2.09 rad/s = 3.3 kg.cm. Pitch rate does not load the pivot;
+Q_A_RATE_Y_MAX,60          # yaw rate loads it only in FW (h along x): 0.8 kg.cm at 30 deg/s.
+Q_A_ACCEL_R_MAX,60000      # authority ~1700 deg/s^2 roll, ~1300 pitch (sim) -> plenty of headroom
+Q_A_ACCEL_P_MAX,60000
+Q_A_ACCEL_Y_MAX,9000       # yaw authority ~180-220 deg/s^2 at 15 deg yaw angle (more at 20); keep demand ~50 %
+Q_YAW_RATE_MAX,60
+INS_GYRO_FILTER,40
+INS_HNTCH_ENABLE,1
+INS_HNTCH_MODE,3           # ESC telemetry (bidirectional DShot)
+INS_HNTCH_OPTS,2           # one notch per motor
+INS_HNTCH_REF,1
+INS_HNTCH_FREQ,80          # hover ~7300 rpm front = 120 Hz, rear 12" lower
+INS_HNTCH_BW,40
+#
+# ---------------------------------------------------------------- battery 6S Li-ion (6S2P 21700)
+BATT_MONITOR,4
+BATT_VOLT_MULT,11.0        # Matek H743-WING V3 default -- calibrate
+BATT_AMP_PERVLT,40.0       # calibrate
+BATT_CAPACITY,10000        # 6S2P P50B (5000 mAh cells); P45B -> 9000; 6S3P P50B -> 15000
+BATT_ARM_VOLT,21.6
+BATT_LOW_VOLT,19.2         # 3.2 V/cell under hover load
+BATT_CRT_VOLT,18.0         # 3.0 V/cell
+BATT_LOW_MAH,2000          # hover landing reserve: 26-33 A hover (sim) -> 2 min ~ 1000 mAh, x2
+BATT_CRT_MAH,900
+BATT_FS_LOW_ACT,2          # RTL (becomes QRTL with Q_OPTIONS bit 5)
+BATT_FS_CRT_ACT,1          # Land -> QLAND
+BATT_FS_VOLTSRC,1          # sag-compensated voltage
+# Pack current (sim, Q_TILT_MAX 50): forward transition peak 66 A (2.6 kg) / 92 A (3.0 kg, 6S3P);
+# hover 26 / 33 A; back-transition 30 / 41 A. Q_M_BAT_CURR_MAX caps the VTOL draw.
+#
+# ---------------------------------------------------------------- serial ports (hwdef MatekH743 SERIAL_ORDER:
+# OTG1 UART7 USART1 USART2 USART3 UART8 UART4 USART6 -> SERIAL1=UART7(TX7/RX7) SERIAL2=USART1
+# SERIAL3=USART2 SERIAL4=USART3 SERIAL5=UART8 SERIAL6=UART4 SERIAL7=USART6(TX6/RX6, RC pads))
+SERIAL7_PROTOCOL,23        # ELRS (CRSF) receiver on TX6/RX6
+SERIAL7_BAUD,420
+RSSI_TYPE,3                # RSSI from the receiver protocol
+SERIAL3_PROTOCOL,5         # GPS (M10Q) on TX2/RX2; its compass goes on I2C (same bus as the DLVR is fine)
+SERIAL3_BAUD,230
+GPS_TYPE,1
+COMPASS_ENABLE,1
+COMPASS_AUTODEC,1
+SERIAL6_PROTOCOL,42        # Walksnail Avatar MSP DisplayPort on TX4/RX4
+SERIAL6_BAUD,115
+OSD_TYPE,5
+OSD1_TXT_RES,1             # HD 50x18
+SERIAL1_PROTOCOL,2         # spare UART7 (has CTS/RTS): MAVLink2 telemetry
+#
+# ---------------------------------------------------------------- failsafes / options
+THR_FAILSAFE,1
+FS_SHORT_ACTN,0
+FS_LONG_ACTN,1             # RTL -> QRTL
+FS_LONG_TIMEOUT,5
+RTL_AUTOLAND,0
+Q_OPTIONS,262176           # bit 5 (32): RTL as QRTL; bit 18 (262144): arm only in Q modes / AUTO.
+                           # Heewing T2 Cruza ships 524320 (bits 5+19). Check bit meanings for your version.
+ARMING_CHECK,1

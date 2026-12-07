@@ -1,0 +1,43 @@
+{
+  "_doc": "Single source of truth for the VTOL design. Units: mm, g, deg. Axes: origin at wing root leading edge on the centreline; +X aft, +Y right (starboard), +Z up. Itemised mass/CG lives in design/mass_cg.py.",
+  "version": "0.5",
+  "mass_budget_g": {
+    "_note": "superseded by design/mass_cg.py (itemised, with positions); kept for the analysis scripts that read it",
+    "wing_cores_xps": 98, "wing_glass_epoxy": 115, "wing_spar_tubes": 75, "aileron_servos": 30,
+    "fuselage_shell": 150, "tail_boom": 52, "tail_surfaces": 90, "tail_servos": 22,
+    "nacelles_and_tilt_mechanisms": 100, "tilt_servos": 60,
+    "motors": 249, "props": 56, "escs": 45,
+    "flight_controller": 30, "gps": 13, "receiver": 4, "vtx": 20, "camera": 14, "airspeed": 10, "wiring_connectors": 90,
+    "_subtotal_empty": 1458,
+    "battery_liion_6s2p_21700": 900, "battery_lipo_6s_5000": 750, "battery_liion_6s3p_21700": 1350
+  },
+  "design_mass_g": 2600, "max_mass_g": 3000,
+  "wing": {
+    "span": 1500, "root_chord": 230, "tip_chord": 145, "quarter_chord_sweep_deg": 0.0,
+    "dihedral_deg": 0.0, "incidence_root_deg": 1.5, "washout_deg": 1.5,
+    "root_airfoil": "rg15 thickened to 10%", "tip_airfoil": "rg15 (8.9%)",
+    "panel_split": "two slide-on panels |y| 46..750 (704 mm foam cores), on one straight spar through the fuselage",
+    "spar": "12x10 CF tube y -450..450 at x=64 (one piece, through the fuselage) + 10x8 CF outer tubes |y| 360..700 inside it; 4 mm CF locating pin at x=165, |y|<130",
+    "skin": "XPS core, 1x 80 g/m2 glass +-45 overall, + 80 g/m2 0/90 root patch (y 46-200), + 80 g/m2 +-45 nacelle patch (y 210-330)",
+    "aileron": {"y_start": 380, "y_end": 720, "chord_frac": 0.25}
+  },
+  "front_motors": {"y": 270, "pivot_x": -110, "pivot_z": 0, "prop_in": 10, "prop": "APC 10x8E", "motor": "Hobbywing XRotor 2812 900KV",
+    "tilt_range_deg": [0, 105], "thrust_line": "through the tilt pivot (servo load ~3x lower)",
+    "rotation": "front left CCW, front right CW (seen from above, hover)",
+    "tilt_servo": "KST X10 (~9 kg.cm @ 7.2 V) via 1.5:1 m1.5 spur gears (z16/z24, 6 mm face) on a 5 mm steel shaft in 2x 695 bearings; servo programmed for >=160 deg travel", "esc": "60 A AM32/BLHeli_32 single, in the nacelle",
+    "note": "0 deg = forward flight, 90 = hover, up to 105 for vectored yaw (Q_TILT_YAW_ANGLE 15)"},
+  "rear_motor": {"x": 409, "y": 0, "prop_in": 12, "prop": "APC 12x6E (stop fore-aft in cruise if the ESC allows)", "motor": "Hobbywing XRotor 2812 900KV",
+    "esc": "60 A single, in the fuselage tail cone", "note": "fixed lift motor; 1/3 hover load with CG x=63"},
+  "cg_target_x": 63, "cg_range_x": [63, 77],
+  "fuselage": {"nose_x": -360, "pod_end_x": 440, "max_width": 98, "max_height": 100, "wall": 5, "sections": "cad/fuselage_sections.json",
+    "hatch": {"x0": -215, "x1": -5, "split_z": 2}, "avionics_hatch": {"x0": 80, "x1": 262, "split_z": 6},
+    "battery_bay": {"x0": -136, "x1": 106, "inner_w": 76, "floor_z": -69, "bulkheads_x": [-136, 106],
+      "battery_cg_x": {"6S2P 21700 (126x70x44)": -18.9, "6S3P 21700 (189x70x44)": 8.4, "LiPo 6S 5000": -35.3, "LiPo 6S 8000": -1.1},
+      "note": "battery slides aft under the spar (spar bottom z=-3) through the top hatch; Velcro + 2 straps"}},
+  "tail_boom": {"od": 16, "id": 14, "x0": 300, "x1": 900, "z": -5, "type": "roll-wrapped +-45 CF"},
+  "htail": {"x_le": 780, "span": 420, "root_chord": 85, "tip_chord": 70, "airfoil": "naca0009", "elevator_chord_frac": 0.35, "turbulator": "zig-zag tape at 25% chord"},
+  "vtail": {"x_le": 760, "height": 175, "root_chord": 125, "tip_chord": 80, "airfoil": "naca0009", "rudder_chord_frac": 0.35, "turbulator": "zig-zag tape at 25% chord"},
+  "avionics": {"fc": "Matek H743-WING V3", "vtx": "Walksnail Avatar HD Pro (dual LHCP antennas on the nose)", "camera": "Walksnail Avatar Pro 19 mm",
+    "gps": "Matek M10Q-5883 on a 40 mm printed mast on the avionics hatch at x=235", "rx": "RadioMaster RP4TD ELRS 2.4 (one vertical + one horizontal antenna)",
+    "airspeed": "Matek ASPD-DLVR, pitot on the stbd wing LE at y=430", "battery_connector": "XT90, 10 AWG main, 14 AWG to each nacelle, 330 uF low-ESR at each ESC"}
+}

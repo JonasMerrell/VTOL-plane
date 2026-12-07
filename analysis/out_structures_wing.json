@@ -1,0 +1,2179 @@
+{
+ "assumptions": {
+  "mass_kg": 2.6,
+  "nacelle_mass_kg": 0.251,
+  "nacelle_cg_x_mm": -90.82,
+  "lift_distribution": "Schrenk (aero file if present)",
+  "ultimate_factor": 1.5,
+  "spar_materials": {
+   "cf_pultruded": {
+    "E": 115000.0,
+    "G": 4500.0,
+    "rho": 1550,
+    "sig_allow": 800.0,
+    "note": "pultruded UD; compression ~1200 MPa, 800 MPa used for defects/ovalisation"
+   },
+   "cf_rollwrapped": {
+    "E": 75000.0,
+    "G": 15000.0,
+    "rho": 1550,
+    "sig_allow": 500.0,
+    "note": "roll-wrapped 0/+-45; much better torsion, lower E"
+   },
+   "cf_strip": {
+    "E": 125000.0,
+    "G": 4500.0,
+    "rho": 1550,
+    "sig_allow": 800.0
+   }
+  },
+  "foams": {
+   "XPS_33": {
+    "rho": 33.0,
+    "E": 15.0,
+    "G": 7.0,
+    "sig_c": 0.25,
+    "tau": 0.2,
+    "pickup": 30.0
+   },
+   "EPS_22": {
+    "rho": 22.0,
+    "E": 5.5,
+    "G": 3.5,
+    "sig_c": 0.12,
+    "tau": 0.1,
+    "pickup": 45.0
+   }
+  },
+  "glass_lamina": {
+   "E1": 32500.0,
+   "E2": 8000.0,
+   "G12": 3000.0,
+   "nu12": 0.28,
+   "rho_f": 2560.0,
+   "vf": 0.42,
+   "rho_r": 1150.0,
+   "crimp": 0.9
+  },
+  "wrinkling": "Hoff sigma=0.5(Ef Ec Gc)^(1/3)",
+  "joiner_engagement_mm": 175.0,
+  "reinforcements": {
+   "root": {
+    "y0": 49.0,
+    "y1": 200.0,
+    "layers": [
+     [
+      80,
+      "0/90"
+     ]
+    ]
+   },
+   "nacelle": {
+    "y0": 210,
+    "y1": 330,
+    "layers": [
+     [
+      80,
+      "45"
+     ]
+    ]
+   }
+  }
+ },
+ "aero_loads_file_used": true,
+ "spar_options_XPS_80+49": {
+  "BASE: 12x10 to 450 + 14x12 panel sleeve + 10x8 outer 360-700": {
+   "cases": {
+    "a_6g_VA": {
+     "desc": "+6 g ult (4 g x1.5) at 2.6 kg, V_A=27.2 m/s, Schrenk",
+     "M_centre_Nm": 17.41,
+     "M_root_rib_Nm": 15.12,
+     "V_root_N": 43.67,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 198.2,
+     "spar_MS_min": 3.036,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.0754,
+     "skin_wrinkle_MS_min": 3.72,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 19.51
+    },
+    "a_6g_VD": {
+     "desc": "+6 g ult pull-out at V_D=42 m/s (max Cm torsion) + 15 deg aileron",
+     "M_centre_Nm": 17.41,
+     "M_root_rib_Nm": 15.12,
+     "V_root_N": 43.67,
+     "T_root_Nm": -6.238,
+     "spar_sig_max_MPa": 198.2,
+     "spar_MS_min": 3.036,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.0754,
+     "skin_wrinkle_MS_min": 3.72,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 19.51
+    },
+    "a_6g_3kg": {
+     "desc": "+6 g ult at max mass 3.0 kg (off-design check)",
+     "M_centre_Nm": 21.33,
+     "M_root_rib_Nm": 18.48,
+     "V_root_N": 54.49,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 242.8,
+     "spar_MS_min": 2.295,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.09215,
+     "skin_wrinkle_MS_min": 2.862,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 23.62
+    },
+    "neg_3g": {
+     "desc": "-3 g ult (-2 g x1.5) at V_D",
+     "M_centre_Nm": -8.706,
+     "M_root_rib_Nm": -7.561,
+     "V_root_N": -21.84,
+     "T_root_Nm": -2.216,
+     "spar_sig_max_MPa": 99.12,
+     "spar_MS_min": 7.071,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.03614,
+     "skin_wrinkle_MS_min": 8.848,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -9.754
+    },
+    "b_hover_2x": {
+     "desc": "hover: front thrust W/3 at y=270 vs fuselage at root, x2 dynamic, x1.5 ult",
+     "M_centre_Nm": 3.06,
+     "M_root_rib_Nm": 2.443,
+     "V_root_N": 12.63,
+     "T_root_Nm": 3.035,
+     "spar_sig_max_MPa": 34.84,
+     "spar_MS_min": 21.96,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.01218,
+     "skin_wrinkle_MS_min": 28.22,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 1.964
+    },
+    "b_hover_maxthrust": {
+     "desc": "one front motor at 1.8 kg max thrust, x1.5 ult",
+     "M_centre_Nm": 5.238,
+     "M_root_rib_Nm": 4.256,
+     "V_root_N": 20.05,
+     "T_root_Nm": 4.229,
+     "spar_sig_max_MPa": 59.64,
+     "spar_MS_min": 12.41,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.02122,
+     "skin_wrinkle_MS_min": 15.77,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 3.888
+    },
+    "c_land_8g_fuselage_skids": {
+     "desc": "8 g hard VTOL landing, skids on fuselage (ultimate)",
+     "M_centre_Nm": -10.7,
+     "M_root_rib_Nm": -8.955,
+     "V_root_N": -35.5,
+     "T_root_Nm": -2.767,
+     "spar_sig_max_MPa": 121.8,
+     "spar_MS_min": 5.569,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.0428,
+     "skin_wrinkle_MS_min": 7.315,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -9.65
+    },
+    "c_land_8g_nacelle_legs": {
+     "desc": "8 g landing on legs under nacelles (NOT recommended), leg at x=-60",
+     "M_centre_Nm": 6.584,
+     "M_root_rib_Nm": 5.19,
+     "V_root_N": 28.5,
+     "T_root_Nm": 7.02,
+     "spar_sig_max_MPa": 74.95,
+     "spar_MS_min": 9.673,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.02588,
+     "skin_wrinkle_MS_min": 12.75,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 3.895
+    },
+    "e_crash_10g": {
+     "desc": "10 g crash / belly landing (wing inertia, fuselage stops)",
+     "M_centre_Nm": -13.37,
+     "M_root_rib_Nm": -11.19,
+     "V_root_N": -44.38,
+     "T_root_Nm": -3.459,
+     "spar_sig_max_MPa": 152.2,
+     "spar_MS_min": 4.255,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.0535,
+     "skin_wrinkle_MS_min": 5.652,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -12.06
+    }
+   },
+   "n_fail_at_2.6kg": 24.21,
+   "n_fail_mode": "spar",
+   "tip_defl_1g_mm": 3.251,
+   "tip_defl_4g_limit_mm": 13.01,
+   "worst": {
+    "spar_MS": 2.295,
+    "skin_MS": 2.862
+   },
+   "eps_wrinkle_allow_pct_base": 0.3732,
+   "spar_mass_g": 128.8,
+   "spar_parts": [
+    [
+     "12x10 900 mm",
+     48.21
+    ],
+    [
+     "14x12 802 mm",
+     50.77
+    ],
+    [
+     "10x8 680 mm",
+     29.8
+    ]
+   ],
+   "EI_root_Nm2": 229.0,
+   "EI_root_parts": {
+    "skin": 101.7,
+    "foam": 1.466,
+    "spar": 125.8
+   }
+  },
+  "CAD: 12x10 continuous to 450, 8x6 outer 380-680": {
+   "cases": {
+    "a_6g_VA": {
+     "desc": "+6 g ult (4 g x1.5) at 2.6 kg, V_A=27.2 m/s, Schrenk",
+     "M_centre_Nm": 17.89,
+     "M_root_rib_Nm": 15.52,
+     "V_root_N": 45.31,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 203.7,
+     "spar_MS_min": 2.927,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.1089,
+     "skin_wrinkle_MS_min": 2.267,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 25.26
+    },
+    "a_6g_VD": {
+     "desc": "+6 g ult pull-out at V_D=42 m/s (max Cm torsion) + 15 deg aileron",
+     "M_centre_Nm": 17.89,
+     "M_root_rib_Nm": 15.52,
+     "V_root_N": 45.31,
+     "T_root_Nm": -6.238,
+     "spar_sig_max_MPa": 203.7,
+     "spar_MS_min": 2.927,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.1089,
+     "skin_wrinkle_MS_min": 2.267,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 25.26
+    },
+    "a_6g_3kg": {
+     "desc": "+6 g ult at max mass 3.0 kg (off-design check)",
+     "M_centre_Nm": 21.81,
+     "M_root_rib_Nm": 18.88,
+     "V_root_N": 56.13,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 248.3,
+     "spar_MS_min": 2.222,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.1325,
+     "skin_wrinkle_MS_min": 1.686,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 30.4
+    },
+    "neg_3g": {
+     "desc": "-3 g ult (-2 g x1.5) at V_D",
+     "M_centre_Nm": -8.947,
+     "M_root_rib_Nm": -7.762,
+     "V_root_N": -22.66,
+     "T_root_Nm": -2.216,
+     "spar_sig_max_MPa": 101.9,
+     "spar_MS_min": 6.853,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.05147,
+     "skin_wrinkle_MS_min": 5.915,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -12.63
+    },
+    "b_hover_2x": {
+     "desc": "hover: front thrust W/3 at y=270 vs fuselage at root, x2 dynamic, x1.5 ult",
+     "M_centre_Nm": 3.302,
+     "M_root_rib_Nm": 2.643,
+     "V_root_N": 13.45,
+     "T_root_Nm": 3.035,
+     "spar_sig_max_MPa": 37.59,
+     "spar_MS_min": 20.28,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.01855,
+     "skin_wrinkle_MS_min": 18.19,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 2.361
+    },
+    "b_hover_maxthrust": {
+     "desc": "one front motor at 1.8 kg max thrust, x1.5 ult",
+     "M_centre_Nm": 5.359,
+     "M_root_rib_Nm": 4.357,
+     "V_root_N": 20.46,
+     "T_root_Nm": 4.229,
+     "spar_sig_max_MPa": 61.01,
+     "spar_MS_min": 12.11,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.03057,
+     "skin_wrinkle_MS_min": 10.64,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 4.523
+    },
+    "c_land_8g_fuselage_skids": {
+     "desc": "8 g hard VTOL landing, skids on fuselage (ultimate)",
+     "M_centre_Nm": -10.05,
+     "M_root_rib_Nm": -8.419,
+     "V_root_N": -33.32,
+     "T_root_Nm": -2.767,
+     "spar_sig_max_MPa": 114.5,
+     "spar_MS_min": 5.989,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.05582,
+     "skin_wrinkle_MS_min": 5.375,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -10.86
+    },
+    "c_land_8g_nacelle_legs": {
+     "desc": "8 g landing on legs under nacelles (NOT recommended), leg at x=-60",
+     "M_centre_Nm": 7.621,
+     "M_root_rib_Nm": 6.049,
+     "V_root_N": 32.15,
+     "T_root_Nm": 7.18,
+     "spar_sig_max_MPa": 86.77,
+     "spar_MS_min": 8.22,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.04244,
+     "skin_wrinkle_MS_min": 7.386,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 5.071
+    },
+    "e_crash_10g": {
+     "desc": "10 g crash / belly landing (wing inertia, fuselage stops)",
+     "M_centre_Nm": -12.57,
+     "M_root_rib_Nm": -10.52,
+     "V_root_N": -41.65,
+     "T_root_Nm": -3.459,
+     "spar_sig_max_MPa": 143.1,
+     "spar_MS_min": 4.591,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.06978,
+     "skin_wrinkle_MS_min": 4.1,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -13.58
+    }
+   },
+   "n_fail_at_2.6kg": 19.6,
+   "n_fail_mode": "skin wrinkling",
+   "tip_defl_1g_mm": 4.211,
+   "tip_defl_4g_limit_mm": 16.84,
+   "worst": {
+    "spar_MS": 2.222,
+    "skin_MS": 1.686
+   },
+   "eps_wrinkle_allow_pct_base": 0.3732,
+   "spar_mass_g": 68.66,
+   "spar_parts": [
+    [
+     "12x10 900 mm",
+     48.21
+    ],
+    [
+     "8x6 600 mm",
+     20.45
+    ]
+   ],
+   "EI_root_Nm2": 163.8,
+   "EI_root_parts": {
+    "skin": 101.6,
+    "foam": 1.464,
+    "spar": 60.8
+   }
+  },
+  "CAD-mod: 12x10 to 450, 10x8 outer 360-700": {
+   "cases": {
+    "a_6g_VA": {
+     "desc": "+6 g ult (4 g x1.5) at 2.6 kg, V_A=27.2 m/s, Schrenk",
+     "M_centre_Nm": 17.76,
+     "M_root_rib_Nm": 15.4,
+     "V_root_N": 45.06,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 202.2,
+     "spar_MS_min": 2.957,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.1081,
+     "skin_wrinkle_MS_min": 2.293,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 24.37
+    },
+    "a_6g_VD": {
+     "desc": "+6 g ult pull-out at V_D=42 m/s (max Cm torsion) + 15 deg aileron",
+     "M_centre_Nm": 17.76,
+     "M_root_rib_Nm": 15.4,
+     "V_root_N": 45.06,
+     "T_root_Nm": -6.238,
+     "spar_sig_max_MPa": 202.2,
+     "spar_MS_min": 2.957,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.1081,
+     "skin_wrinkle_MS_min": 2.293,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 24.37
+    },
+    "a_6g_3kg": {
+     "desc": "+6 g ult at max mass 3.0 kg (off-design check)",
+     "M_centre_Nm": 21.67,
+     "M_root_rib_Nm": 18.76,
+     "V_root_N": 55.87,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 246.7,
+     "spar_MS_min": 2.242,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.1316,
+     "skin_wrinkle_MS_min": 1.704,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 29.38
+    },
+    "neg_3g": {
+     "desc": "-3 g ult (-2 g x1.5) at V_D",
+     "M_centre_Nm": -8.88,
+     "M_root_rib_Nm": -7.701,
+     "V_root_N": -22.53,
+     "T_root_Nm": -2.216,
+     "spar_sig_max_MPa": 101.1,
+     "spar_MS_min": 6.913,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.05106,
+     "skin_wrinkle_MS_min": 5.97,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -12.18
+    },
+    "b_hover_2x": {
+     "desc": "hover: front thrust W/3 at y=270 vs fuselage at root, x2 dynamic, x1.5 ult",
+     "M_centre_Nm": 3.234,
+     "M_root_rib_Nm": 2.582,
+     "V_root_N": 13.32,
+     "T_root_Nm": 3.035,
+     "spar_sig_max_MPa": 36.82,
+     "spar_MS_min": 20.73,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.01811,
+     "skin_wrinkle_MS_min": 18.65,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 2.308
+    },
+    "b_hover_maxthrust": {
+     "desc": "one front motor at 1.8 kg max thrust, x1.5 ult",
+     "M_centre_Nm": 5.325,
+     "M_root_rib_Nm": 4.326,
+     "V_root_N": 20.4,
+     "T_root_Nm": 4.229,
+     "spar_sig_max_MPa": 60.63,
+     "spar_MS_min": 12.2,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.03035,
+     "skin_wrinkle_MS_min": 10.73,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 4.497
+    },
+    "c_land_8g_fuselage_skids": {
+     "desc": "8 g hard VTOL landing, skids on fuselage (ultimate)",
+     "M_centre_Nm": -10.23,
+     "M_root_rib_Nm": -8.583,
+     "V_root_N": -33.66,
+     "T_root_Nm": -2.767,
+     "spar_sig_max_MPa": 116.5,
+     "spar_MS_min": 5.865,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.05691,
+     "skin_wrinkle_MS_min": 5.253,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -11.0
+    },
+    "c_land_8g_nacelle_legs": {
+     "desc": "8 g landing on legs under nacelles (NOT recommended), leg at x=-60",
+     "M_centre_Nm": 7.38,
+     "M_root_rib_Nm": 5.835,
+     "V_root_N": 31.58,
+     "T_root_Nm": 7.155,
+     "spar_sig_max_MPa": 84.02,
+     "spar_MS_min": 8.521,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.04094,
+     "skin_wrinkle_MS_min": 7.693,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 4.876
+    },
+    "e_crash_10g": {
+     "desc": "10 g crash / belly landing (wing inertia, fuselage stops)",
+     "M_centre_Nm": -12.79,
+     "M_root_rib_Nm": -10.73,
+     "V_root_N": -42.08,
+     "T_root_Nm": -3.459,
+     "spar_sig_max_MPa": 145.7,
+     "spar_MS_min": 4.492,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.07113,
+     "skin_wrinkle_MS_min": 4.003,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -13.75
+    }
+   },
+   "n_fail_at_2.6kg": 19.76,
+   "n_fail_mode": "skin wrinkling",
+   "tip_defl_1g_mm": 4.061,
+   "tip_defl_4g_limit_mm": 16.24,
+   "worst": {
+    "spar_MS": 2.242,
+    "skin_MS": 1.704
+   },
+   "eps_wrinkle_allow_pct_base": 0.3732,
+   "spar_mass_g": 78.01,
+   "spar_parts": [
+    [
+     "12x10 900 mm",
+     48.21
+    ],
+    [
+     "10x8 680 mm",
+     29.8
+    ]
+   ],
+   "EI_root_Nm2": 163.8,
+   "EI_root_parts": {
+    "skin": 101.6,
+    "foam": 1.464,
+    "spar": 60.8
+   }
+  },
+  "CAD+socket: 12x10 to 450 in 14x12 socket 46-450, 8x6 outer": {
+   "cases": {
+    "a_6g_VA": {
+     "desc": "+6 g ult (4 g x1.5) at 2.6 kg, V_A=27.2 m/s, Schrenk",
+     "M_centre_Nm": 17.55,
+     "M_root_rib_Nm": 15.25,
+     "V_root_N": 43.93,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 199.8,
+     "spar_MS_min": 3.004,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.06588,
+     "skin_wrinkle_MS_min": 4.402,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 18.82
+    },
+    "a_6g_VD": {
+     "desc": "+6 g ult pull-out at V_D=42 m/s (max Cm torsion) + 15 deg aileron",
+     "M_centre_Nm": 17.55,
+     "M_root_rib_Nm": 15.25,
+     "V_root_N": 43.93,
+     "T_root_Nm": -6.238,
+     "spar_sig_max_MPa": 199.8,
+     "spar_MS_min": 3.004,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.06588,
+     "skin_wrinkle_MS_min": 4.402,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 18.82
+    },
+    "a_6g_3kg": {
+     "desc": "+6 g ult at max mass 3.0 kg (off-design check)",
+     "M_centre_Nm": 21.46,
+     "M_root_rib_Nm": 18.61,
+     "V_root_N": 54.74,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 244.3,
+     "spar_MS_min": 2.274,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.08039,
+     "skin_wrinkle_MS_min": 3.427,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 22.75
+    },
+    "neg_3g": {
+     "desc": "-3 g ult (-2 g x1.5) at V_D",
+     "M_centre_Nm": -8.774,
+     "M_root_rib_Nm": -7.623,
+     "V_root_N": -21.96,
+     "T_root_Nm": -2.216,
+     "spar_sig_max_MPa": 99.89,
+     "spar_MS_min": 7.009,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.0317,
+     "skin_wrinkle_MS_min": 10.23,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -9.409
+    },
+    "b_hover_2x": {
+     "desc": "hover: front thrust W/3 at y=270 vs fuselage at root, x2 dynamic, x1.5 ult",
+     "M_centre_Nm": 3.128,
+     "M_root_rib_Nm": 2.504,
+     "V_root_N": 12.76,
+     "T_root_Nm": 3.035,
+     "spar_sig_max_MPa": 35.61,
+     "spar_MS_min": 21.46,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.01082,
+     "skin_wrinkle_MS_min": 31.89,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 1.942
+    },
+    "b_hover_maxthrust": {
+     "desc": "one front motor at 1.8 kg max thrust, x1.5 ult",
+     "M_centre_Nm": 5.272,
+     "M_root_rib_Nm": 4.287,
+     "V_root_N": 20.11,
+     "T_root_Nm": 4.229,
+     "spar_sig_max_MPa": 60.02,
+     "spar_MS_min": 12.33,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.01853,
+     "skin_wrinkle_MS_min": 18.21,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 3.739
+    },
+    "c_land_8g_fuselage_skids": {
+     "desc": "8 g hard VTOL landing, skids on fuselage (ultimate)",
+     "M_centre_Nm": -10.52,
+     "M_root_rib_Nm": -8.791,
+     "V_root_N": -35.16,
+     "T_root_Nm": -2.767,
+     "spar_sig_max_MPa": 119.7,
+     "spar_MS_min": 5.681,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.03656,
+     "skin_wrinkle_MS_min": 8.734,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -8.987
+    },
+    "c_land_8g_nacelle_legs": {
+     "desc": "8 g landing on legs under nacelles (NOT recommended), leg at x=-60",
+     "M_centre_Nm": 6.825,
+     "M_root_rib_Nm": 5.404,
+     "V_root_N": 29.07,
+     "T_root_Nm": 7.044,
+     "spar_sig_max_MPa": 77.71,
+     "spar_MS_min": 9.295,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.02335,
+     "skin_wrinkle_MS_min": 14.24,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 3.956
+    },
+    "e_crash_10g": {
+     "desc": "10 g crash / belly landing (wing inertia, fuselage stops)",
+     "M_centre_Nm": -13.15,
+     "M_root_rib_Nm": -10.99,
+     "V_root_N": -43.96,
+     "T_root_Nm": -3.459,
+     "spar_sig_max_MPa": 149.7,
+     "spar_MS_min": 4.345,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.0457,
+     "skin_wrinkle_MS_min": 6.787,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -11.23
+    }
+   },
+   "n_fail_at_2.6kg": 24.03,
+   "n_fail_mode": "spar",
+   "tip_defl_1g_mm": 3.136,
+   "tip_defl_4g_limit_mm": 12.54,
+   "worst": {
+    "spar_MS": 2.274,
+    "skin_MS": 3.427
+   },
+   "eps_wrinkle_allow_pct_base": 0.3732,
+   "spar_mass_g": 119.4,
+   "spar_parts": [
+    [
+     "12x10 900 mm",
+     48.21
+    ],
+    [
+     "14x12 802 mm",
+     50.77
+    ],
+    [
+     "8x6 600 mm",
+     20.45
+    ]
+   ],
+   "EI_root_Nm2": 263.8,
+   "EI_root_parts": {
+    "skin": 101.8,
+    "foam": 1.466,
+    "spar": 160.5
+   }
+  },
+  "baseline_12x10_8x6": {
+   "cases": {
+    "a_6g_VA": {
+     "desc": "+6 g ult (4 g x1.5) at 2.6 kg, V_A=27.2 m/s, Schrenk",
+     "M_centre_Nm": 17.75,
+     "M_root_rib_Nm": 15.39,
+     "V_root_N": 45.11,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 202.1,
+     "spar_MS_min": 2.959,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.108,
+     "skin_wrinkle_MS_min": 2.296,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 24.4
+    },
+    "a_6g_VD": {
+     "desc": "+6 g ult pull-out at V_D=42 m/s (max Cm torsion) + 15 deg aileron",
+     "M_centre_Nm": 17.75,
+     "M_root_rib_Nm": 15.39,
+     "V_root_N": 45.11,
+     "T_root_Nm": -6.238,
+     "spar_sig_max_MPa": 202.1,
+     "spar_MS_min": 2.959,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.108,
+     "skin_wrinkle_MS_min": 2.296,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 24.4
+    },
+    "a_6g_3kg": {
+     "desc": "+6 g ult at max mass 3.0 kg (off-design check)",
+     "M_centre_Nm": 21.66,
+     "M_root_rib_Nm": 18.75,
+     "V_root_N": 55.92,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 246.6,
+     "spar_MS_min": 2.244,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.1315,
+     "skin_wrinkle_MS_min": 1.706,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 29.44
+    },
+    "neg_3g": {
+     "desc": "-3 g ult (-2 g x1.5) at V_D",
+     "M_centre_Nm": -8.874,
+     "M_root_rib_Nm": -7.694,
+     "V_root_N": -22.55,
+     "T_root_Nm": -2.216,
+     "spar_sig_max_MPa": 101.0,
+     "spar_MS_min": 6.918,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.05101,
+     "skin_wrinkle_MS_min": 5.976,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -12.2
+    },
+    "b_hover_2x": {
+     "desc": "hover: front thrust W/3 at y=270 vs fuselage at root, x2 dynamic, x1.5 ult",
+     "M_centre_Nm": 3.229,
+     "M_root_rib_Nm": 2.575,
+     "V_root_N": 13.35,
+     "T_root_Nm": 3.035,
+     "spar_sig_max_MPa": 36.76,
+     "spar_MS_min": 20.76,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.01807,
+     "skin_wrinkle_MS_min": 18.7,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 2.276
+    },
+    "b_hover_maxthrust": {
+     "desc": "one front motor at 1.8 kg max thrust, x1.5 ult",
+     "M_centre_Nm": 5.322,
+     "M_root_rib_Nm": 4.323,
+     "V_root_N": 20.41,
+     "T_root_Nm": 4.229,
+     "spar_sig_max_MPa": 60.6,
+     "spar_MS_min": 12.2,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.03033,
+     "skin_wrinkle_MS_min": 10.73,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 4.481
+    },
+    "c_land_8g_fuselage_skids": {
+     "desc": "8 g hard VTOL landing, skids on fuselage (ultimate)",
+     "M_centre_Nm": -10.25,
+     "M_root_rib_Nm": -8.601,
+     "V_root_N": -33.59,
+     "T_root_Nm": -2.767,
+     "spar_sig_max_MPa": 116.7,
+     "spar_MS_min": 5.856,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.05703,
+     "skin_wrinkle_MS_min": 5.24,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -11.09
+    },
+    "c_land_8g_nacelle_legs": {
+     "desc": "8 g landing on legs under nacelles (NOT recommended), leg at x=-60",
+     "M_centre_Nm": 7.378,
+     "M_root_rib_Nm": 5.828,
+     "V_root_N": 31.7,
+     "T_root_Nm": 7.16,
+     "spar_sig_max_MPa": 84.0,
+     "spar_MS_min": 8.523,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.04089,
+     "skin_wrinkle_MS_min": 7.704,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 4.799
+    },
+    "e_crash_10g": {
+     "desc": "10 g crash / belly landing (wing inertia, fuselage stops)",
+     "M_centre_Nm": -12.81,
+     "M_root_rib_Nm": -10.75,
+     "V_root_N": -41.99,
+     "T_root_Nm": -3.459,
+     "spar_sig_max_MPa": 145.9,
+     "spar_MS_min": 4.485,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.07128,
+     "skin_wrinkle_MS_min": 3.992,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -13.86
+    }
+   },
+   "n_fail_at_2.6kg": 19.78,
+   "n_fail_mode": "skin wrinkling",
+   "tip_defl_1g_mm": 4.067,
+   "tip_defl_4g_limit_mm": 16.27,
+   "worst": {
+    "spar_MS": 2.244,
+    "skin_MS": 1.706
+   },
+   "eps_wrinkle_allow_pct_base": 0.3732,
+   "spar_mass_g": 76.21,
+   "spar_parts": [
+    [
+     "12x10 1200 mm",
+     64.28
+    ],
+    [
+     "8x6 350 mm",
+     11.93
+    ]
+   ],
+   "EI_root_Nm2": 163.8,
+   "EI_root_parts": {
+    "skin": 101.6,
+    "foam": 1.464,
+    "spar": 60.8
+   }
+  },
+  "A: 12x10 joiner in 14x12 socket, 10x8 outer": {
+   "cases": {
+    "a_6g_VA": {
+     "desc": "+6 g ult (4 g x1.5) at 2.6 kg, V_A=27.2 m/s, Schrenk",
+     "M_centre_Nm": 17.71,
+     "M_root_rib_Nm": 15.38,
+     "V_root_N": 44.52,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 201.7,
+     "spar_MS_min": 2.967,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.06647,
+     "skin_wrinkle_MS_min": 4.354,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 20.02
+    },
+    "a_6g_VD": {
+     "desc": "+6 g ult pull-out at V_D=42 m/s (max Cm torsion) + 15 deg aileron",
+     "M_centre_Nm": 17.71,
+     "M_root_rib_Nm": 15.38,
+     "V_root_N": 44.52,
+     "T_root_Nm": -6.238,
+     "spar_sig_max_MPa": 201.7,
+     "spar_MS_min": 2.967,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.06647,
+     "skin_wrinkle_MS_min": 4.354,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 20.02
+    },
+    "a_6g_3kg": {
+     "desc": "+6 g ult at max mass 3.0 kg (off-design check)",
+     "M_centre_Nm": 21.63,
+     "M_root_rib_Nm": 18.74,
+     "V_root_N": 55.33,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 246.2,
+     "spar_MS_min": 2.249,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.08099,
+     "skin_wrinkle_MS_min": 3.394,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 24.14
+    },
+    "neg_3g": {
+     "desc": "-3 g ult (-2 g x1.5) at V_D",
+     "M_centre_Nm": -8.857,
+     "M_root_rib_Nm": -7.691,
+     "V_root_N": -22.26,
+     "T_root_Nm": -2.216,
+     "spar_sig_max_MPa": 100.8,
+     "spar_MS_min": 6.934,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.03198,
+     "skin_wrinkle_MS_min": 10.13,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -10.01
+    },
+    "b_hover_2x": {
+     "desc": "hover: front thrust W/3 at y=270 vs fuselage at root, x2 dynamic, x1.5 ult",
+     "M_centre_Nm": 3.211,
+     "M_root_rib_Nm": 2.572,
+     "V_root_N": 13.06,
+     "T_root_Nm": 3.035,
+     "spar_sig_max_MPa": 36.56,
+     "spar_MS_min": 20.88,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.01112,
+     "skin_wrinkle_MS_min": 31.02,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 1.935
+    },
+    "b_hover_maxthrust": {
+     "desc": "one front motor at 1.8 kg max thrust, x1.5 ult",
+     "M_centre_Nm": 5.314,
+     "M_root_rib_Nm": 4.321,
+     "V_root_N": 20.26,
+     "T_root_Nm": 4.229,
+     "spar_sig_max_MPa": 60.5,
+     "spar_MS_min": 12.22,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.01867,
+     "skin_wrinkle_MS_min": 18.06,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 3.749
+    },
+    "c_land_8g_fuselage_skids": {
+     "desc": "8 g hard VTOL landing, skids on fuselage (ultimate)",
+     "M_centre_Nm": -10.3,
+     "M_root_rib_Nm": -8.609,
+     "V_root_N": -34.38,
+     "T_root_Nm": -2.767,
+     "spar_sig_max_MPa": 117.2,
+     "spar_MS_min": 5.824,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.0358,
+     "skin_wrinkle_MS_min": 8.94,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -9.094
+    },
+    "c_land_8g_nacelle_legs": {
+     "desc": "8 g landing on legs under nacelles (NOT recommended), leg at x=-60",
+     "M_centre_Nm": 7.188,
+     "M_root_rib_Nm": 5.702,
+     "V_root_N": 30.38,
+     "T_root_Nm": 7.102,
+     "spar_sig_max_MPa": 81.83,
+     "spar_MS_min": 8.776,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.02464,
+     "skin_wrinkle_MS_min": 13.44,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 4.02
+    },
+    "e_crash_10g": {
+     "desc": "10 g crash / belly landing (wing inertia, fuselage stops)",
+     "M_centre_Nm": -12.87,
+     "M_root_rib_Nm": -10.76,
+     "V_root_N": -42.97,
+     "T_root_Nm": -3.459,
+     "spar_sig_max_MPa": 146.5,
+     "spar_MS_min": 4.46,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.04475,
+     "skin_wrinkle_MS_min": 6.952,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -11.37
+    }
+   },
+   "n_fail_at_2.6kg": 23.8,
+   "n_fail_mode": "spar",
+   "tip_defl_1g_mm": 3.336,
+   "tip_defl_4g_limit_mm": 13.34,
+   "worst": {
+    "spar_MS": 2.249,
+    "skin_MS": 3.394
+   },
+   "eps_wrinkle_allow_pct_base": 0.3732,
+   "spar_mass_g": 98.24,
+   "spar_parts": [
+    [
+     "12x10 448 mm",
+     24.0
+    ],
+    [
+     "14x12 702 mm",
+     44.44
+    ],
+    [
+     "10x8 680 mm",
+     29.8
+    ]
+   ],
+   "EI_root_Nm2": 263.8,
+   "EI_root_parts": {
+    "skin": 101.8,
+    "foam": 1.466,
+    "spar": 160.5
+   }
+  },
+  "A2: 12x10 joiner in 14x12 socket to y=340, 8x6 outer": {
+   "cases": {
+    "a_6g_VA": {
+     "desc": "+6 g ult (4 g x1.5) at 2.6 kg, V_A=27.2 m/s, Schrenk",
+     "M_centre_Nm": 17.86,
+     "M_root_rib_Nm": 15.52,
+     "V_root_N": 44.81,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 203.3,
+     "spar_MS_min": 2.934,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.1045,
+     "skin_wrinkle_MS_min": 2.57,
+     "skin_MS_at_y": 345.0,
+     "tip_defl_mm": 22.48
+    },
+    "a_6g_VD": {
+     "desc": "+6 g ult pull-out at V_D=42 m/s (max Cm torsion) + 15 deg aileron",
+     "M_centre_Nm": 17.86,
+     "M_root_rib_Nm": 15.52,
+     "V_root_N": 44.81,
+     "T_root_Nm": -6.238,
+     "spar_sig_max_MPa": 203.3,
+     "spar_MS_min": 2.934,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.1045,
+     "skin_wrinkle_MS_min": 2.57,
+     "skin_MS_at_y": 345.0,
+     "tip_defl_mm": 22.48
+    },
+    "a_6g_3kg": {
+     "desc": "+6 g ult at max mass 3.0 kg (off-design check)",
+     "M_centre_Nm": 21.77,
+     "M_root_rib_Nm": 18.87,
+     "V_root_N": 55.62,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 247.9,
+     "spar_MS_min": 2.227,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.123,
+     "skin_wrinkle_MS_min": 2.035,
+     "skin_MS_at_y": 345.0,
+     "tip_defl_mm": 27.01
+    },
+    "neg_3g": {
+     "desc": "-3 g ult (-2 g x1.5) at V_D",
+     "M_centre_Nm": -8.93,
+     "M_root_rib_Nm": -7.758,
+     "V_root_N": -22.4,
+     "T_root_Nm": -2.216,
+     "spar_sig_max_MPa": 101.7,
+     "spar_MS_min": 6.869,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.04965,
+     "skin_wrinkle_MS_min": 6.517,
+     "skin_MS_at_y": 345.0,
+     "tip_defl_mm": -11.24
+    },
+    "b_hover_2x": {
+     "desc": "hover: front thrust W/3 at y=270 vs fuselage at root, x2 dynamic, x1.5 ult",
+     "M_centre_Nm": 3.285,
+     "M_root_rib_Nm": 2.639,
+     "V_root_N": 13.2,
+     "T_root_Nm": 3.035,
+     "spar_sig_max_MPa": 37.39,
+     "spar_MS_min": 20.39,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.0114,
+     "skin_wrinkle_MS_min": 30.21,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 1.866
+    },
+    "b_hover_maxthrust": {
+     "desc": "one front motor at 1.8 kg max thrust, x1.5 ult",
+     "M_centre_Nm": 5.35,
+     "M_root_rib_Nm": 4.355,
+     "V_root_N": 20.33,
+     "T_root_Nm": 4.229,
+     "spar_sig_max_MPa": 60.92,
+     "spar_MS_min": 12.13,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.01882,
+     "skin_wrinkle_MS_min": 17.91,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 3.714
+    },
+    "c_land_8g_fuselage_skids": {
+     "desc": "8 g hard VTOL landing, skids on fuselage (ultimate)",
+     "M_centre_Nm": -10.1,
+     "M_root_rib_Nm": -8.432,
+     "V_root_N": -33.99,
+     "T_root_Nm": -2.767,
+     "spar_sig_max_MPa": 115.0,
+     "spar_MS_min": 5.957,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.03506,
+     "skin_wrinkle_MS_min": 9.149,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -9.296
+    },
+    "c_land_8g_nacelle_legs": {
+     "desc": "8 g landing on legs under nacelles (NOT recommended), leg at x=-60",
+     "M_centre_Nm": 7.453,
+     "M_root_rib_Nm": 5.936,
+     "V_root_N": 31.02,
+     "T_root_Nm": 7.13,
+     "spar_sig_max_MPa": 84.86,
+     "spar_MS_min": 8.427,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.02565,
+     "skin_wrinkle_MS_min": 12.87,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 3.871
+    },
+    "e_crash_10g": {
+     "desc": "10 g crash / belly landing (wing inertia, fuselage stops)",
+     "M_centre_Nm": -12.63,
+     "M_root_rib_Nm": -10.54,
+     "V_root_N": -42.49,
+     "T_root_Nm": -3.459,
+     "spar_sig_max_MPa": 143.7,
+     "spar_MS_min": 4.566,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.04383,
+     "skin_wrinkle_MS_min": 7.119,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -11.62
+    }
+   },
+   "n_fail_at_2.6kg": 21.42,
+   "n_fail_mode": "skin wrinkling",
+   "tip_defl_1g_mm": 3.747,
+   "tip_defl_4g_limit_mm": 14.99,
+   "worst": {
+    "spar_MS": 2.227,
+    "skin_MS": 2.035
+   },
+   "eps_wrinkle_allow_pct_base": 0.3732,
+   "spar_mass_g": 87.43,
+   "spar_parts": [
+    [
+     "12x10 448 mm",
+     24.0
+    ],
+    [
+     "14x12 582 mm",
+     36.84
+    ],
+    [
+     "8x6 780 mm",
+     26.59
+    ]
+   ],
+   "EI_root_Nm2": 263.8,
+   "EI_root_parts": {
+    "skin": 101.8,
+    "foam": 1.466,
+    "spar": 160.5
+   }
+  },
+  "B: 10x8 joiner in 12x10 socket, 8x6 outer": {
+   "cases": {
+    "a_6g_VA": {
+     "desc": "+6 g ult (4 g x1.5) at 2.6 kg, V_A=27.2 m/s, Schrenk",
+     "M_centre_Nm": 17.81,
+     "M_root_rib_Nm": 15.46,
+     "V_root_N": 44.87,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 307.2,
+     "spar_MS_min": 1.604,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.08944,
+     "skin_wrinkle_MS_min": 2.979,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 31.26
+    },
+    "a_6g_VD": {
+     "desc": "+6 g ult pull-out at V_D=42 m/s (max Cm torsion) + 15 deg aileron",
+     "M_centre_Nm": 17.81,
+     "M_root_rib_Nm": 15.46,
+     "V_root_N": 44.87,
+     "T_root_Nm": -6.238,
+     "spar_sig_max_MPa": 307.2,
+     "spar_MS_min": 1.604,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.08944,
+     "skin_wrinkle_MS_min": 2.979,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 31.26
+    },
+    "a_6g_3kg": {
+     "desc": "+6 g ult at max mass 3.0 kg (off-design check)",
+     "M_centre_Nm": 21.72,
+     "M_root_rib_Nm": 18.82,
+     "V_root_N": 55.69,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 374.7,
+     "spar_MS_min": 1.135,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.1089,
+     "skin_wrinkle_MS_min": 2.268,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 37.75
+    },
+    "neg_3g": {
+     "desc": "-3 g ult (-2 g x1.5) at V_D",
+     "M_centre_Nm": -8.903,
+     "M_root_rib_Nm": -7.729,
+     "V_root_N": -22.43,
+     "T_root_Nm": -2.216,
+     "spar_sig_max_MPa": 153.6,
+     "spar_MS_min": 4.208,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.04289,
+     "skin_wrinkle_MS_min": 7.297,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -15.63
+    },
+    "b_hover_2x": {
+     "desc": "hover: front thrust W/3 at y=270 vs fuselage at root, x2 dynamic, x1.5 ult",
+     "M_centre_Nm": 3.257,
+     "M_root_rib_Nm": 2.61,
+     "V_root_N": 13.23,
+     "T_root_Nm": 3.035,
+     "spar_sig_max_MPa": 56.2,
+     "spar_MS_min": 13.24,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.0151,
+     "skin_wrinkle_MS_min": 22.56,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 3.474
+    },
+    "b_hover_maxthrust": {
+     "desc": "one front motor at 1.8 kg max thrust, x1.5 ult",
+     "M_centre_Nm": 5.337,
+     "M_root_rib_Nm": 4.34,
+     "V_root_N": 20.35,
+     "T_root_Nm": 4.229,
+     "spar_sig_max_MPa": 92.07,
+     "spar_MS_min": 7.689,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.02511,
+     "skin_wrinkle_MS_min": 13.17,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 6.394
+    },
+    "c_land_8g_fuselage_skids": {
+     "desc": "8 g hard VTOL landing, skids on fuselage (ultimate)",
+     "M_centre_Nm": -10.17,
+     "M_root_rib_Nm": -8.508,
+     "V_root_N": -33.91,
+     "T_root_Nm": -2.767,
+     "spar_sig_max_MPa": 175.5,
+     "spar_MS_min": 3.558,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.04722,
+     "skin_wrinkle_MS_min": 6.537,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -14.58
+    },
+    "c_land_8g_nacelle_legs": {
+     "desc": "8 g landing on legs under nacelles (NOT recommended), leg at x=-60",
+     "M_centre_Nm": 7.397,
+     "M_root_rib_Nm": 5.872,
+     "V_root_N": 31.16,
+     "T_root_Nm": 7.137,
+     "spar_sig_max_MPa": 127.6,
+     "spar_MS_min": 5.269,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.03398,
+     "skin_wrinkle_MS_min": 9.473,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 7.49
+    },
+    "e_crash_10g": {
+     "desc": "10 g crash / belly landing (wing inertia, fuselage stops)",
+     "M_centre_Nm": -12.72,
+     "M_root_rib_Nm": -10.64,
+     "V_root_N": -42.38,
+     "T_root_Nm": -3.459,
+     "spar_sig_max_MPa": 219.4,
+     "spar_MS_min": 2.647,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.05902,
+     "skin_wrinkle_MS_min": 5.03,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -18.22
+    }
+   },
+   "n_fail_at_2.6kg": 15.63,
+   "n_fail_mode": "spar",
+   "tip_defl_1g_mm": 5.21,
+   "tip_defl_4g_limit_mm": 20.84,
+   "worst": {
+    "spar_MS": 1.135,
+    "skin_MS": 2.268
+   },
+   "eps_wrinkle_allow_pct_base": 0.3732,
+   "spar_mass_g": 83.73,
+   "spar_parts": [
+    [
+     "10x8 448 mm",
+     19.63
+    ],
+    [
+     "12x10 802 mm",
+     42.96
+    ],
+    [
+     "8x6 620 mm",
+     21.13
+    ]
+   ],
+   "EI_root_Nm2": 197.3,
+   "EI_root_parts": {
+    "skin": 101.7,
+    "foam": 1.466,
+    "spar": 94.07
+   }
+  },
+  "C: 14x12 joiner in 16x14 socket, 10x8 outer": {
+   "cases": {
+    "a_6g_VA": {
+     "desc": "+6 g ult (4 g x1.5) at 2.6 kg, V_A=27.2 m/s, Schrenk",
+     "M_centre_Nm": 17.68,
+     "M_root_rib_Nm": 15.36,
+     "V_root_N": 44.29,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 142.6,
+     "spar_MS_min": 4.611,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.06147,
+     "skin_wrinkle_MS_min": 5.072,
+     "skin_MS_at_y": 385.0,
+     "tip_defl_mm": 14.29
+    },
+    "a_6g_VD": {
+     "desc": "+6 g ult pull-out at V_D=42 m/s (max Cm torsion) + 15 deg aileron",
+     "M_centre_Nm": 17.68,
+     "M_root_rib_Nm": 15.36,
+     "V_root_N": 44.29,
+     "T_root_Nm": -6.238,
+     "spar_sig_max_MPa": 142.6,
+     "spar_MS_min": 4.611,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.06147,
+     "skin_wrinkle_MS_min": 5.072,
+     "skin_MS_at_y": 385.0,
+     "tip_defl_mm": 14.29
+    },
+    "a_6g_3kg": {
+     "desc": "+6 g ult at max mass 3.0 kg (off-design check)",
+     "M_centre_Nm": 21.59,
+     "M_root_rib_Nm": 18.72,
+     "V_root_N": 55.11,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 174.1,
+     "spar_MS_min": 3.594,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.07233,
+     "skin_wrinkle_MS_min": 4.16,
+     "skin_MS_at_y": 385.0,
+     "tip_defl_mm": 17.2
+    },
+    "neg_3g": {
+     "desc": "-3 g ult (-2 g x1.5) at V_D",
+     "M_centre_Nm": -8.838,
+     "M_root_rib_Nm": -7.678,
+     "V_root_N": -22.15,
+     "T_root_Nm": -2.216,
+     "spar_sig_max_MPa": 71.29,
+     "spar_MS_min": 10.22,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.02938,
+     "skin_wrinkle_MS_min": 11.7,
+     "skin_MS_at_y": 385.0,
+     "tip_defl_mm": -7.147
+    },
+    "b_hover_2x": {
+     "desc": "hover: front thrust W/3 at y=270 vs fuselage at root, x2 dynamic, x1.5 ult",
+     "M_centre_Nm": 3.193,
+     "M_root_rib_Nm": 2.56,
+     "V_root_N": 12.94,
+     "T_root_Nm": 3.035,
+     "spar_sig_max_MPa": 25.75,
+     "spar_MS_min": 30.07,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.00818,
+     "skin_wrinkle_MS_min": 42.51,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 1.146
+    },
+    "b_hover_maxthrust": {
+     "desc": "one front motor at 1.8 kg max thrust, x1.5 ult",
+     "M_centre_Nm": 5.305,
+     "M_root_rib_Nm": 4.315,
+     "V_root_N": 20.21,
+     "T_root_Nm": 4.229,
+     "spar_sig_max_MPa": 42.79,
+     "spar_MS_min": 17.7,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.01379,
+     "skin_wrinkle_MS_min": 24.81,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 2.371
+    },
+    "c_land_8g_fuselage_skids": {
+     "desc": "8 g hard VTOL landing, skids on fuselage (ultimate)",
+     "M_centre_Nm": -10.34,
+     "M_root_rib_Nm": -8.642,
+     "V_root_N": -34.68,
+     "T_root_Nm": -2.767,
+     "spar_sig_max_MPa": 83.44,
+     "spar_MS_min": 8.588,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.02665,
+     "skin_wrinkle_MS_min": 12.35,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -6.167
+    },
+    "c_land_8g_nacelle_legs": {
+     "desc": "8 g landing on legs under nacelles (NOT recommended), leg at x=-60",
+     "M_centre_Nm": 7.085,
+     "M_root_rib_Nm": 5.624,
+     "V_root_N": 29.87,
+     "T_root_Nm": 7.08,
+     "spar_sig_max_MPa": 57.14,
+     "spar_MS_min": 13.0,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.01797,
+     "skin_wrinkle_MS_min": 18.8,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 2.282
+    },
+    "e_crash_10g": {
+     "desc": "10 g crash / belly landing (wing inertia, fuselage stops)",
+     "M_centre_Nm": -12.93,
+     "M_root_rib_Nm": -10.8,
+     "V_root_N": -43.35,
+     "T_root_Nm": -3.459,
+     "spar_sig_max_MPa": 104.3,
+     "spar_MS_min": 6.67,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.03331,
+     "skin_wrinkle_MS_min": 9.683,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -7.709
+    }
+   },
+   "n_fail_at_2.6kg": 33.67,
+   "n_fail_mode": "spar",
+   "tip_defl_1g_mm": 2.382,
+   "tip_defl_4g_limit_mm": 9.529,
+   "worst": {
+    "spar_MS": 3.594,
+    "skin_MS": 4.16
+   },
+   "eps_wrinkle_allow_pct_base": 0.3732,
+   "spar_mass_g": 108.3,
+   "spar_parts": [
+    [
+     "14x12 448 mm",
+     28.36
+    ],
+    [
+     "16x14 662 mm",
+     48.35
+    ],
+    [
+     "10x8 720 mm",
+     31.55
+    ]
+   ],
+   "EI_root_Nm2": 356.3,
+   "EI_root_parts": {
+    "skin": 101.8,
+    "foam": 1.467,
+    "spar": 253.0
+   }
+  },
+  "D: CF strip caps 8x0.6->4x0.6 + balsa web, 12x10 joiner in 14x12 socket": {
+   "cases": {
+    "a_6g_VA": {
+     "desc": "+6 g ult (4 g x1.5) at 2.6 kg, V_A=27.2 m/s, Schrenk",
+     "M_centre_Nm": 18.1,
+     "M_root_rib_Nm": 15.74,
+     "V_root_N": 45.21,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 206.1,
+     "spar_MS_min": 2.882,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.06112,
+     "skin_wrinkle_MS_min": 5.734,
+     "skin_MS_at_y": 265.0,
+     "tip_defl_mm": 18.73
+    },
+    "a_6g_VD": {
+     "desc": "+6 g ult pull-out at V_D=42 m/s (max Cm torsion) + 15 deg aileron",
+     "M_centre_Nm": 18.1,
+     "M_root_rib_Nm": 15.74,
+     "V_root_N": 45.21,
+     "T_root_Nm": -6.238,
+     "spar_sig_max_MPa": 206.1,
+     "spar_MS_min": 2.882,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.06112,
+     "skin_wrinkle_MS_min": 5.734,
+     "skin_MS_at_y": 265.0,
+     "tip_defl_mm": 18.73
+    },
+    "a_6g_3kg": {
+     "desc": "+6 g ult at max mass 3.0 kg (off-design check)",
+     "M_centre_Nm": 22.02,
+     "M_root_rib_Nm": 19.1,
+     "V_root_N": 56.03,
+     "T_root_Nm": -2.791,
+     "spar_sig_max_MPa": 250.7,
+     "spar_MS_min": 2.192,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.0719,
+     "skin_wrinkle_MS_min": 4.725,
+     "skin_MS_at_y": 265.0,
+     "tip_defl_mm": 22.5
+    },
+    "neg_3g": {
+     "desc": "-3 g ult (-2 g x1.5) at V_D",
+     "M_centre_Nm": -9.051,
+     "M_root_rib_Nm": -7.869,
+     "V_root_N": -22.61,
+     "T_root_Nm": -2.216,
+     "spar_sig_max_MPa": 103.1,
+     "spar_MS_min": 6.763,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.02783,
+     "skin_wrinkle_MS_min": 13.79,
+     "skin_MS_at_y": 265.0,
+     "tip_defl_mm": -9.364
+    },
+    "b_hover_2x": {
+     "desc": "hover: front thrust W/3 at y=270 vs fuselage at root, x2 dynamic, x1.5 ult",
+     "M_centre_Nm": 3.406,
+     "M_root_rib_Nm": 2.75,
+     "V_root_N": 13.4,
+     "T_root_Nm": 3.035,
+     "spar_sig_max_MPa": 38.78,
+     "spar_MS_min": 19.63,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.007863,
+     "skin_wrinkle_MS_min": 44.26,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 1.921
+    },
+    "b_hover_maxthrust": {
+     "desc": "one front motor at 1.8 kg max thrust, x1.5 ult",
+     "M_centre_Nm": 5.411,
+     "M_root_rib_Nm": 4.41,
+     "V_root_N": 20.44,
+     "T_root_Nm": 4.229,
+     "spar_sig_max_MPa": 61.61,
+     "spar_MS_min": 11.99,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.01261,
+     "skin_wrinkle_MS_min": 27.22,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 3.464
+    },
+    "c_land_8g_fuselage_skids": {
+     "desc": "8 g hard VTOL landing, skids on fuselage (ultimate)",
+     "M_centre_Nm": -9.777,
+     "M_root_rib_Nm": -8.134,
+     "V_root_N": -33.45,
+     "T_root_Nm": -2.767,
+     "spar_sig_max_MPa": 111.3,
+     "spar_MS_min": 6.187,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.02243,
+     "skin_wrinkle_MS_min": 14.86,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -7.71
+    },
+    "c_land_8g_nacelle_legs": {
+     "desc": "8 g landing on legs under nacelles (NOT recommended), leg at x=-60",
+     "M_centre_Nm": 7.873,
+     "M_root_rib_Nm": 6.312,
+     "V_root_N": 31.92,
+     "T_root_Nm": 7.169,
+     "spar_sig_max_MPa": 89.64,
+     "spar_MS_min": 7.925,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.01805,
+     "skin_wrinkle_MS_min": 18.72,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": 4.206
+    },
+    "e_crash_10g": {
+     "desc": "10 g crash / belly landing (wing inertia, fuselage stops)",
+     "M_centre_Nm": -12.22,
+     "M_root_rib_Nm": -10.17,
+     "V_root_N": -41.82,
+     "T_root_Nm": -3.459,
+     "spar_sig_max_MPa": 139.1,
+     "spar_MS_min": 4.75,
+     "spar_MS_at_y": 0.0,
+     "skin_comp_strain_max_pct": 0.02804,
+     "skin_wrinkle_MS_min": 11.69,
+     "skin_MS_at_y": 49.0,
+     "tip_defl_mm": -9.637
+    }
+   },
+   "n_fail_at_2.6kg": 23.29,
+   "n_fail_mode": "spar",
+   "tip_defl_1g_mm": 3.121,
+   "tip_defl_4g_limit_mm": 12.49,
+   "worst": {
+    "spar_MS": 2.192,
+    "skin_MS": 4.725
+   },
+   "eps_wrinkle_allow_pct_base": 0.3732,
+   "spar_mass_g": 72.2,
+   "spar_parts": [
+    [
+     "12x10 448 mm",
+     24.0
+    ],
+    [
+     "14x12 422 mm",
+     26.71
+    ],
+    [
+     "caps 8.0->4.0x0.6 + balsa web",
+     21.49
+    ]
+   ],
+   "EI_root_Nm2": 398.0,
+   "EI_root_parts": {
+    "skin": 101.8,
+    "foam": 1.467,
+    "spar": 294.7
+   }
+  }
+ },
+ "load_info": {
+  "VA": 27.21,
+  "m_half_wing_dist": 0.1611,
+  "m_fus": 1.746,
+  "R_leg": 65.37
+ },
+ "foam_layup_matrix_specA": {
+  "XPS_33 | 1x49(45)": {
+   "spar_MS": 2.183,
+   "skin_wrinkle_MS": 2.187,
+   "wrinkle_strain_allow_pct": 0.5309,
+   "tip_defl_6g_mm": 22.82,
+   "wing_mass_g": 374.7,
+   "mass_breakdown_g": {
+    "foam": 92.39,
+    "skin": 87.88,
+    "spar": 124.6,
+    "web": 0.0,
+    "joiner_in_fuselage": 5.249,
+    "root_ribs_ply": 7.14,
+    "nacelle_hardpoints": 44.0,
+    "aileron_hinge_webs": 1.523,
+    "spar_bond_resin_misc": 12.0,
+    "total": 374.7
+   }
+  },
+  "XPS_33 | 1x80(45)": {
+   "spar_MS": 2.226,
+   "skin_wrinkle_MS": 2.546,
+   "wrinkle_strain_allow_pct": 0.5309,
+   "tip_defl_6g_mm": 21.89,
+   "wing_mass_g": 401.1,
+   "mass_breakdown_g": {
+    "foam": 92.39,
+    "skin": 114.2,
+    "spar": 124.6,
+    "web": 0.0,
+    "joiner_in_fuselage": 5.249,
+    "root_ribs_ply": 7.14,
+    "nacelle_hardpoints": 44.0,
+    "aileron_hinge_webs": 1.523,
+    "spar_bond_resin_misc": 12.0,
+    "total": 401.1
+   }
+  },
+  "XPS_33 | 1x105(45)": {
+   "spar_MS": 2.261,
+   "skin_wrinkle_MS": 2.824,
+   "wrinkle_strain_allow_pct": 0.5309,
+   "tip_defl_6g_mm": 21.2,
+   "wing_mass_g": 422.3,
+   "mass_breakdown_g": {
+    "foam": 92.39,
+    "skin": 135.5,
+    "spar": 124.6,
+    "web": 0.0,
+    "joiner_in_fuselage": 5.249,
+    "root_ribs_ply": 7.14,
+    "nacelle_hardpoints": 44.0,
+    "aileron_hinge_webs": 1.523,
+    "spar_bond_resin_misc": 12.0,
+    "total": 422.3
+   }
+  },
+  "XPS_33 | 49(45)+25(0/90)": {
+   "spar_MS": 2.217,
+   "skin_wrinkle_MS": 2.38,
+   "wrinkle_strain_allow_pct": 0.4209,
+   "tip_defl_6g_mm": 21.62,
+   "wing_mass_g": 396.0,
+   "mass_breakdown_g": {
+    "foam": 92.39,
+    "skin": 109.1,
+    "spar": 124.6,
+    "web": 0.0,
+    "joiner_in_fuselage": 5.249,
+    "root_ribs_ply": 7.14,
+    "nacelle_hardpoints": 44.0,
+    "aileron_hinge_webs": 1.523,
+    "spar_bond_resin_misc": 12.0,
+    "total": 396.0
+   }
+  },
+  "XPS_33 | 80(0/90)+49(45)": {
+   "spar_MS": 2.295,
+   "skin_wrinkle_MS": 2.862,
+   "wrinkle_strain_allow_pct": 0.3732,
+   "tip_defl_6g_mm": 19.51,
+   "wing_mass_g": 442.7,
+   "mass_breakdown_g": {
+    "foam": 92.39,
+    "skin": 155.9,
+    "spar": 124.6,
+    "web": 0.0,
+    "joiner_in_fuselage": 5.249,
+    "root_ribs_ply": 7.14,
+    "nacelle_hardpoints": 44.0,
+    "aileron_hinge_webs": 1.523,
+    "spar_bond_resin_misc": 12.0,
+    "total": 442.7
+   }
+  },
+  "XPS_33 | 80(0/90)+80(45)": {
+   "spar_MS": 2.34,
+   "skin_wrinkle_MS": 3.208,
+   "wrinkle_strain_allow_pct": 0.3907,
+   "tip_defl_6g_mm": 18.81,
+   "wing_mass_g": 469.1,
+   "mass_breakdown_g": {
+    "foam": 92.39,
+    "skin": 182.2,
+    "spar": 124.6,
+    "web": 0.0,
+    "joiner_in_fuselage": 5.249,
+    "root_ribs_ply": 7.14,
+    "nacelle_hardpoints": 44.0,
+    "aileron_hinge_webs": 1.523,
+    "spar_bond_resin_misc": 12.0,
+    "total": 469.1
+   }
+  },
+  "XPS_33 | 2x49(0/90,45)": {
+   "spar_MS": 2.251,
+   "skin_wrinkle_MS": 2.582,
+   "wrinkle_strain_allow_pct": 0.3907,
+   "tip_defl_6g_mm": 20.62,
+   "wing_mass_g": 416.4,
+   "mass_breakdown_g": {
+    "foam": 92.39,
+    "skin": 129.5,
+    "spar": 124.6,
+    "web": 0.0,
+    "joiner_in_fuselage": 5.249,
+    "root_ribs_ply": 7.14,
+    "nacelle_hardpoints": 44.0,
+    "aileron_hinge_webs": 1.523,
+    "spar_bond_resin_misc": 12.0,
+    "total": 416.4
+   }
+  },
+  "EPS_22 | 1x49(45)": {
+   "spar_MS": 2.151,
+   "skin_wrinkle_MS": 0.7833,
+   "wrinkle_strain_allow_pct": 0.3016,
+   "tip_defl_6g_mm": 23.15,
+   "wing_mass_g": 351.8,
+   "mass_breakdown_g": {
+    "foam": 61.6,
+    "skin": 95.74,
+    "spar": 124.6,
+    "web": 0.0,
+    "joiner_in_fuselage": 5.249,
+    "root_ribs_ply": 7.14,
+    "nacelle_hardpoints": 44.0,
+    "aileron_hinge_webs": 1.523,
+    "spar_bond_resin_misc": 12.0,
+    "total": 351.8
+   }
+  },
+  "EPS_22 | 1x80(45)": {
+   "spar_MS": 2.192,
+   "skin_wrinkle_MS": 0.9843,
+   "wrinkle_strain_allow_pct": 0.3016,
+   "tip_defl_6g_mm": 22.2,
+   "wing_mass_g": 378.2,
+   "mass_breakdown_g": {
+    "foam": 61.6,
+    "skin": 122.1,
+    "spar": 124.6,
+    "web": 0.0,
+    "joiner_in_fuselage": 5.249,
+    "root_ribs_ply": 7.14,
+    "nacelle_hardpoints": 44.0,
+    "aileron_hinge_webs": 1.523,
+    "spar_bond_resin_misc": 12.0,
+    "total": 378.2
+   }
+  },
+  "EPS_22 | 1x105(45)": {
+   "spar_MS": 2.226,
+   "skin_wrinkle_MS": 1.14,
+   "wrinkle_strain_allow_pct": 0.3016,
+   "tip_defl_6g_mm": 21.5,
+   "wing_mass_g": 399.4,
+   "mass_breakdown_g": {
+    "foam": 61.6,
+    "skin": 143.3,
+    "spar": 124.6,
+    "web": 0.0,
+    "joiner_in_fuselage": 5.249,
+    "root_ribs_ply": 7.14,
+    "nacelle_hardpoints": 44.0,
+    "aileron_hinge_webs": 1.523,
+    "spar_bond_resin_misc": 12.0,
+    "total": 399.4
+   }
+  },
+  "EPS_22 | 49(45)+25(0/90)": {
+   "spar_MS": 2.184,
+   "skin_wrinkle_MS": 0.8916,
+   "wrinkle_strain_allow_pct": 0.2391,
+   "tip_defl_6g_mm": 21.92,
+   "wing_mass_g": 373.1,
+   "mass_breakdown_g": {
+    "foam": 61.6,
+    "skin": 117.0,
+    "spar": 124.6,
+    "web": 0.0,
+    "joiner_in_fuselage": 5.249,
+    "root_ribs_ply": 7.14,
+    "nacelle_hardpoints": 44.0,
+    "aileron_hinge_webs": 1.523,
+    "spar_bond_resin_misc": 12.0,
+    "total": 373.1
+   }
+  },
+  "EPS_22 | 80(0/90)+49(45)": {
+   "spar_MS": 2.26,
+   "skin_wrinkle_MS": 1.162,
+   "wrinkle_strain_allow_pct": 0.212,
+   "tip_defl_6g_mm": 19.78,
+   "wing_mass_g": 419.8,
+   "mass_breakdown_g": {
+    "foam": 61.6,
+    "skin": 163.7,
+    "spar": 124.6,
+    "web": 0.0,
+    "joiner_in_fuselage": 5.249,
+    "root_ribs_ply": 7.14,
+    "nacelle_hardpoints": 44.0,
+    "aileron_hinge_webs": 1.523,
+    "spar_bond_resin_misc": 12.0,
+    "total": 419.8
+   }
+  },
+  "EPS_22 | 80(0/90)+80(45)": {
+   "spar_MS": 2.305,
+   "skin_wrinkle_MS": 1.356,
+   "wrinkle_strain_allow_pct": 0.222,
+   "tip_defl_6g_mm": 19.08,
+   "wing_mass_g": 446.1,
+   "mass_breakdown_g": {
+    "foam": 61.6,
+    "skin": 190.1,
+    "spar": 124.6,
+    "web": 0.0,
+    "joiner_in_fuselage": 5.249,
+    "root_ribs_ply": 7.14,
+    "nacelle_hardpoints": 44.0,
+    "aileron_hinge_webs": 1.523,
+    "spar_bond_resin_misc": 12.0,
+    "total": 446.1
+   }
+  },
+  "EPS_22 | 2x49(0/90,45)": {
+   "spar_MS": 2.217,
+   "skin_wrinkle_MS": 1.005,
+   "wrinkle_strain_allow_pct": 0.222,
+   "tip_defl_6g_mm": 20.91,
+   "wing_mass_g": 393.4,
+   "mass_breakdown_g": {
+    "foam": 61.6,
+    "skin": 137.4,
+    "spar": 124.6,
+    "web": 0.0,
+    "joiner_in_fuselage": 5.249,
+    "root_ribs_ply": 7.14,
+    "nacelle_hardpoints": 44.0,
+    "aileron_hinge_webs": 1.523,
+    "spar_bond_resin_misc": 12.0,
+    "total": 393.4
+   }
+  }
+ },
+ "recommended_spar": "BASE: 12x10 to 450 + 14x12 panel sleeve + 10x8 outer 360-700",
+ "recommended": {
+  "cases": {
+   "a_6g_VA": {
+    "desc": "+6 g ult (4 g x1.5) at 2.6 kg, V_A=27.2 m/s, Schrenk",
+    "M_centre_Nm": 17.87,
+    "M_root_rib_Nm": 15.52,
+    "V_root_N": 44.9,
+    "T_root_Nm": -2.791,
+    "spar_sig_max_MPa": 203.5,
+    "spar_MS_min": 2.932,
+    "spar_MS_at_y": 0.0,
+    "skin_comp_strain_max_pct": 0.09059,
+    "skin_wrinkle_MS_min": 3.313,
+    "skin_MS_at_y": 49.0,
+    "tip_defl_mm": 21.89
+   },
+   "a_6g_VD": {
+    "desc": "+6 g ult pull-out at V_D=42 m/s (max Cm torsion) + 15 deg aileron",
+    "M_centre_Nm": 17.87,
+    "M_root_rib_Nm": 15.52,
+    "V_root_N": 44.9,
+    "T_root_Nm": -6.238,
+    "spar_sig_max_MPa": 203.5,
+    "spar_MS_min": 2.932,
+    "spar_MS_at_y": 0.0,
+    "skin_comp_strain_max_pct": 0.09059,
+    "skin_wrinkle_MS_min": 3.313,
+    "skin_MS_at_y": 49.0,
+    "tip_defl_mm": 21.89
+   },
+   "a_6g_3kg": {
+    "desc": "+6 g ult at max mass 3.0 kg (off-design check)",
+    "M_centre_Nm": 21.78,
+    "M_root_rib_Nm": 18.88,
+    "V_root_N": 55.71,
+    "T_root_Nm": -2.791,
+    "spar_sig_max_MPa": 248.0,
+    "spar_MS_min": 2.226,
+    "spar_MS_at_y": 0.0,
+    "skin_comp_strain_max_pct": 0.1102,
+    "skin_wrinkle_MS_min": 2.546,
+    "skin_MS_at_y": 49.0,
+    "tip_defl_mm": 26.37
+   },
+   "neg_3g": {
+    "desc": "-3 g ult (-2 g x1.5) at V_D",
+    "M_centre_Nm": -8.936,
+    "M_root_rib_Nm": -7.761,
+    "V_root_N": -22.45,
+    "T_root_Nm": -2.215,
+    "spar_sig_max_MPa": 101.7,
+    "spar_MS_min": 6.864,
+    "spar_MS_at_y": 0.0,
+    "skin_comp_strain_max_pct": 0.04374,
+    "skin_wrinkle_MS_min": 7.934,
+    "skin_MS_at_y": 49.0,
+    "tip_defl_mm": -10.95
+   },
+   "b_hover_2x": {
+    "desc": "hover: front thrust W/3 at y=270 vs fuselage at root, x2 dynamic, x1.5 ult",
+    "M_centre_Nm": 3.29,
+    "M_root_rib_Nm": 2.642,
+    "V_root_N": 13.25,
+    "T_root_Nm": 3.035,
+    "spar_sig_max_MPa": 37.46,
+    "spar_MS_min": 20.36,
+    "spar_MS_at_y": 0.0,
+    "skin_comp_strain_max_pct": 0.01542,
+    "skin_wrinkle_MS_min": 24.34,
+    "skin_MS_at_y": 49.0,
+    "tip_defl_mm": 2.291
+   },
+   "b_hover_maxthrust": {
+    "desc": "one front motor at 1.8 kg max thrust, x1.5 ult",
+    "M_centre_Nm": 5.353,
+    "M_root_rib_Nm": 4.356,
+    "V_root_N": 20.36,
+    "T_root_Nm": 4.229,
+    "spar_sig_max_MPa": 60.95,
+    "spar_MS_min": 12.13,
+    "spar_MS_at_y": 0.0,
+    "skin_comp_strain_max_pct": 0.02543,
+    "skin_wrinkle_MS_min": 14.37,
+    "skin_MS_at_y": 49.0,
+    "tip_defl_mm": 4.216
+   },
+   "c_land_8g_fuselage_skids": {
+    "desc": "8 g hard VTOL landing, skids on fuselage (ultimate)",
+    "M_centre_Nm": -10.09,
+    "M_root_rib_Nm": -8.423,
+    "V_root_N": -33.87,
+    "T_root_Nm": -2.767,
+    "spar_sig_max_MPa": 114.8,
+    "spar_MS_min": 5.967,
+    "spar_MS_at_y": 0.0,
+    "skin_comp_strain_max_pct": 0.04747,
+    "skin_wrinkle_MS_min": 7.231,
+    "skin_MS_at_y": 49.0,
+    "tip_defl_mm": -9.626
+   },
+   "c_land_8g_nacelle_legs": {
+    "desc": "8 g landing on legs under nacelles (NOT recommended), leg at x=-60",
+    "M_centre_Nm": 7.491,
+    "M_root_rib_Nm": 5.963,
+    "V_root_N": 31.23,
+    "T_root_Nm": 7.139,
+    "spar_sig_max_MPa": 85.28,
+    "spar_MS_min": 8.381,
+    "spar_MS_at_y": 0.0,
+    "skin_comp_strain_max_pct": 0.03481,
+    "skin_wrinkle_MS_min": 10.23,
+    "skin_MS_at_y": 49.0,
+    "tip_defl_mm": 4.926
+   },
+   "e_crash_10g": {
+    "desc": "10 g crash / belly landing (wing inertia, fuselage stops)",
+    "M_centre_Nm": -12.61,
+    "M_root_rib_Nm": -10.53,
+    "V_root_N": -42.34,
+    "T_root_Nm": -3.459,
+    "spar_sig_max_MPa": 143.5,
+    "spar_MS_min": 4.574,
+    "spar_MS_at_y": 0.0,
+    "skin_comp_strain_max_pct": 0.05934,
+    "skin_wrinkle_MS_min": 5.585,
+    "skin_MS_at_y": 49.0,
+    "tip_defl_mm": -12.03
+   }
+  },
+  "n_fail_at_2.6kg": 23.59,
+  "n_fail_mode": "spar",
+  "tip_defl_1g_mm": 3.649,
+  "tip_defl_4g_limit_mm": 14.59,
+  "worst": {
+   "spar_MS": 2.226,
+   "skin_MS": 2.546
+  },
+  "eps_wrinkle_allow_pct_base": 0.5309,
+  "spar_mass_g": 128.8,
+  "spar_parts": [
+   [
+    "12x10 900 mm",
+    48.21
+   ],
+   [
+    "14x12 802 mm",
+    50.77
+   ],
+   [
+    "10x8 680 mm",
+    29.8
+   ]
+  ],
+  "EI_root_Nm2": 195.0,
+  "EI_root_parts": {
+   "skin": 67.74,
+   "foam": 1.467,
+   "spar": 125.8
+  }
+ },
+ "speed_envelope": {
+  "n_fail_2p6kg": 23.59,
+  "n_fail_3kg": 20.45,
+  "n_lift_limited": {
+   "36": 10.94,
+   "42": 14.89,
+   "50": 21.11,
+   "58": 28.4
+  },
+  "V_where_full_stick_pull_breaks_wing_2p6kg": 52.86,
+  "T_root_6g_VD_Nm": -6.238,
+  "pin_load_6g_VD_N": 61.76,
+  "skin_shear_flow_root_N_per_mm": 0.9363,
+  "note": "V_D=58 m/s in a_6g_VD/neg_3g (Cm0 + 15 deg aileron torsion scale with q). Bending cases are n-limited: above the V where full-stick pull reaches n_fail the FC must limit g (pitch rate/stick shaping), not THR_MAX."
+ },
+ "recommended_layup": "1x80(45)",
+ "recommended_mass_g": {
+  "foam": 92.39,
+  "skin": 114.2,
+  "spar": 124.6,
+  "web": 0.0,
+  "joiner_in_fuselage": 5.249,
+  "root_ribs_ply": 7.14,
+  "nacelle_hardpoints": 44.0,
+  "aileron_hinge_webs": 1.523,
+  "spar_bond_resin_misc": 12.0,
+  "total": 401.1
+ },
+ "joiner": {
+  "tube": "12x10 pultruded, continuous 900 mm (|y|<=450), panels slide on",
+  "M_centre_ult_Nm": 21.78,
+  "sigma_centre_MPa": 248.0,
+  "MS": 2.226,
+  "M_root_rib_ult_Nm": 18.88,
+  "bearing_pressure_vs_engagement_MPa": {
+   "100": 0.9441,
+   "125": 0.6042,
+   "150": 0.4196,
+   "175": 0.3083,
+   "200": 0.236
+  },
+  "fuselage_bearing": {
+   "note": "joiner bears in printed PA-CF saddles in both fuselage side walls",
+   "shear_per_side_N": 55.71,
+   "saddle_bearing_MPa": 0.3869
+  },
+  "rear_pin": {
+   "T_root_ult_Nm": 6.238,
+   "arm_mm": 101.0,
+   "pin_shear_N": 61.76,
+   "recommend": "4 mm CF pin at x=165 (CAD) carries the root torque couple; bearing in printed/ply root-rib bush",
+   "pin_4mm_bearing_MPa_in_10mm_rib": 1.544,
+   "pin_4mm_bending_MPa_10mm_lever": 98.3,
+   "M4_nylon_shear_N": 395.1
+  }
+ },
+ "outer_tube_sleeve": {
+  "8x6 in 10 bore, overlap 380-450": {
+   "M_at_tube_end_Nm": 3.403,
+   "overlap_mm": 70,
+   "bearing_MPa": 0.5209,
+   "radial_gap_mm": 1.0
+  },
+  "10x8 in 10 bore, overlap 360-450": {
+   "M_at_tube_end_Nm": 3.403,
+   "overlap_mm": 90,
+   "bearing_MPa": 0.2521,
+   "radial_gap_mm": 0.0
+  }
+ }
+}

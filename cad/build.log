@@ -1,0 +1,4 @@
+calls: 895 spar_z 3.06 pin_z 0.62
+errors: 0
+saved: {'errors': [], 'parts': [{'area_mm2': 14931.1477, 'bbox_mm': [[374.4347, -18.9872, -5.0], [432.4972, 18.9872, 52.0]], 'body': [29, 0], 'centroid_mm': [408.0575, 0.0003, 29.9899], 'name': 'Rear motor pylon (printed)', 'volume_mm3': 16072.5302}, {'area_mm2': 13821.5074, 'bbox_mm': [[772.0, -36.0, -22.0], [834.0, 17.0, 0.6]], 'body': [57, 0], 'centroid_mm': [802.6955, -5.5342, -9.9554], 'name': 'Tail mount (printed)', 'volume_mm3': 28345.9384}, {'area_mm2': 4862.6903, 'bbox_mm': [[221.0, -14.0, 21.0573], [249.0, 14.0, 65.0]], 'body': [99, 0], 'centroid_mm': [235.2785, -0.0004, 41.1191], 'name': 'GPS mast (printed)', 'volume_mm3': 4615.8554}, {'area_mm2': 6417.6554, 'bbox_mm': [[-166.0, -30.0, -84.0], [-134.0, 30.0, -73.5604]], 'body': [123, 0], 'centroid_mm': [-150.0, 0.0, -79.7478], 'name': 'Skid bow clamp (printed)', 'volume_mm3': 15048.7689}], 'set': 4, 'warnings': []}
+

@@ -1,0 +1,205 @@
+{
+ "_meta": {
+  "compiled": "2026-12-06",
+  "note": "tilt_range_deg 106/100 = 90 + Q_TILT_YAW_ANGLE (derived). 'estimates' lists derived/inferred fields."
+ },
+ "ardupilot_tilt_tri_reference": {
+  "Q_FRAME_CLASS": 7,
+  "Q_TILT_ENABLE": 1,
+  "Q_TILT_TYPE": {
+   "0": "Continuous",
+   "1": "Binary",
+   "2": "VectoredYaw",
+   "3": "Bicopter"
+  },
+  "Q_TILT_MASK_tri_front": 3,
+  "defaults": {
+   "Q_TILT_RATE_UP": 40,
+   "Q_TILT_RATE_DN": 0,
+   "Q_TILT_MAX": 45,
+   "Q_TILT_YAW_ANGLE": 0,
+   "Q_TILT_FIX_ANGLE": 0,
+   "Q_TILT_FIX_GAIN": 0,
+   "Q_TRANSITION_MS": 5000,
+   "Q_BACKTRANS_MS": 3000,
+   "Q_ASSIST_SPEED": 0,
+   "Q_TRANS_FAIL": 0
+  },
+  "servo_functions": {
+   "41": "TiltMotorsFront",
+   "75": "TiltMotorFrontLeft",
+   "76": "TiltMotorFrontRight"
+  },
+  "examples": {
+   "Heewing T2 Cruza VTOL": {
+    "Q_TILT_TYPE": 2,
+    "Q_TILT_YAW_ANGLE": 16,
+    "Q_TILT_MAX": 80,
+    "Q_TILT_RATE_UP": 45,
+    "Q_TILT_RATE_DN": 45,
+    "Q_TILT_FIX_ANGLE": 5,
+    "Q_TILT_FIX_GAIN": 0.5,
+    "Q_TRANSITION_MS": 3500,
+    "Q_TRANS_FAIL": 3,
+    "Q_BACKTRANS_MS": 8000,
+    "Q_OPTIONS": 524320
+   },
+   "E-flite Convergence": {
+    "Q_TILT_TYPE": 2,
+    "Q_TILT_YAW_ANGLE": 10,
+    "Q_TILT_MAX": 55,
+    "Q_TILT_RATE_UP": 25,
+    "Q_TILT_RATE_DN": 15
+   }
+  },
+  "sources": [
+   "https://ardupilot.org/plane/docs/guide-tilt-rotor.html",
+   "https://ardupilot.org/plane/docs/tilt-rotor-tips.html",
+   "https://github.com/ArduPilot/ardupilot/blob/master/ArduPlane/tiltrotor.cpp"
+  ]
+ },
+ "aircraft": [
+  {
+   "name": "T2 Cruza VTOL PNP",
+   "manufacturer": "Heewing",
+   "span_mm": 1200,
+   "wing_area_dm2": null,
+   "mean_chord_mm": null,
+   "length_mm": 1110,
+   "auw_g": 2500,
+   "max_takeoff_g": 3500,
+   "battery": "6S LiPo 4000-8000 mAh or 6S2P Li-ion (retailer); XT60",
+   "motors": "3x FX-3110 680KV (2 tilt, 1 rear)",
+   "props": "3x 1060 glass fibre",
+   "tilt_mechanism": "Motor-only tilt, 2x Heewing V95-S metal-gear digital servos, independent L/R (vectored yaw, SERVO 75/76)",
+   "tilt_range_deg": 106,
+   "rear_motor": "Fixed lift motor (Motor 4); not tilting; stops in forward flight (ArduPilot behaviour)",
+   "flight_time_min": "15-20 (manufacturer)",
+   "cruise_speed_ms": 12,
+   "top_speed_ms": 22,
+   "notes": "Closest match. Factory params: Q_FRAME_CLASS 7, Q_TILT_TYPE 2, MASK 3, YAW_ANGLE 16, MAX 80, RATE 45/45, FIX_ANGLE 5, FIX_GAIN 0.5, TRANSITION_MS 3500, TRANS_FAIL 3, BACKTRANS_MS 8000, Q_OPTIONS 524320 (bits 5+19). Speeds are TRIM_ARSPD_CM / ARSPD_FBW_MAX param values, not measurements. Some retailers list 2812 motors, conflicting with manual.",
+   "sources": [
+    "https://www.rotorama.com/assets/docs/40398d534c89e876dfcd8308fdb3e43b/53138-1/manual-t2-cruza-vtol-pnp-en.pdf",
+    "https://www.rotorama.com/cms/assets/docs/7626023362215c412bc1c009c084ed56/32542-1/t2-vtol-pnp-fc.param",
+    "https://www.rotorama.com/product/heewing-t2-cruza-vtol-pnp",
+    "https://www.fpv24.com/en/heewing/heewing-t2-cruza-vtol-fpv-glider-airplane-pnp-black"
+   ],
+   "estimates": [
+    "auw_g",
+    "tilt_range_deg",
+    "cruise_speed_ms",
+    "top_speed_ms"
+   ]
+  },
+  {
+   "name": "T2 Cruza PNP (non-VTOL)",
+   "manufacturer": "Heewing",
+   "span_mm": 1220,
+   "wing_area_dm2": null,
+   "mean_chord_mm": null,
+   "length_mm": 1090,
+   "auw_g": 2000,
+   "max_takeoff_g": 2500,
+   "battery": "6S 2800-3800 mAh LiPo / 6S2P Li-ion",
+   "motors": "2x 2216",
+   "props": "2x 8055",
+   "tilt_mechanism": null,
+   "tilt_range_deg": null,
+   "rear_motor": null,
+   "flight_time_min": 25,
+   "cruise_speed_ms": null,
+   "top_speed_ms": 33.3,
+   "notes": "Twin-motor baseline; min speed ~35 km/h (9.7 m/s).",
+   "sources": [
+    "https://www.rotorama.com/product/heewing-t2-cruza-pnp"
+   ],
+   "estimates": [
+    "auw_g"
+   ]
+  },
+  {
+   "name": "T1 Ranger VTOL / T1-S Ranger VTOL",
+   "manufacturer": "Heewing",
+   "span_mm": 730,
+   "wing_area_dm2": null,
+   "mean_chord_mm": null,
+   "length_mm": 645,
+   "auw_g": 730,
+   "max_takeoff_g": 750,
+   "battery": "4S 1300-5000 mAh LiPo (T1); T1-S 4S 1300-2200 LiPo or 4S 3000-4000 Li-ion",
+   "motors": "3x FX-1806-2000KV",
+   "props": "3x 5126",
+   "tilt_mechanism": "Motor-only tilt; T1-S uses 2x Heewing V39 metal-gear servos; vectored yaw (SERVO 75/76)",
+   "tilt_range_deg": null,
+   "rear_motor": "Fixed rear lift motor (Motor 4)",
+   "flight_time_min": null,
+   "cruise_speed_ms": null,
+   "top_speed_ms": 33.3,
+   "notes": "T1-S: 790 mm span, 715 mm length, 600-950 g.",
+   "sources": [
+    "https://hobbyrc.co.uk/hee-wing-t1-ranger-vtol-fpv-plane-pnp",
+    "https://www.readymaderc.com/products/details/87154-hee-wing-t1-s-ranger-vtol-pnp-fpv-airplane-790mm-epp-fpv-gray",
+    "https://discuss.ardupilot.org/t/heewing-t-1-s-vtol-on-4-7-1-parameters/145545",
+    "https://discuss.ardupilot.org/t/heewing-t1-ranger-vtol/88335"
+   ],
+   "estimates": []
+  },
+  {
+   "name": "Altus FPV VTOL",
+   "manufacturer": "ZOHD",
+   "span_mm": 980,
+   "wing_area_dm2": null,
+   "mean_chord_mm": null,
+   "length_mm": 770,
+   "auw_g": 1200,
+   "max_takeoff_g": 1300,
+   "battery": "4S 2200-3700 mAh LiPo or 4S2P 7000 mAh Li-ion",
+   "motors": "2x 2204-1870KV tilting + 1 tail motor (2204)",
+   "props": "3-blade 5x4.2x3",
+   "tilt_mechanism": "Wing motors on tilt servos (kit lists 15 kg metal-gear servos)",
+   "tilt_range_deg": 90,
+   "rear_motor": "Fixed tail lift motor; shuts off in cruise",
+   "flight_time_min": "40+ (cruise, Li-ion, retailer claim)",
+   "cruise_speed_ms": 19.4,
+   "top_speed_ms": 33.3,
+   "notes": "Speeds are for the base twin-motor Altus (ZOHD manual). No 'Altus Pro' found.",
+   "sources": [
+    "https://cdn.shopify.com/s/files/1/1349/4827/files/20240318045512AltusManual.pdf",
+    "https://www.readymaderc.com/products/details/86192-zohd-altus-fpv-vtol-pnp",
+    "https://www.unmannedtechshop.co.uk/blogs/knowledge-base/zohd-altus-vtol-tilt-rotor-plane-guide"
+   ],
+   "estimates": [
+    "tilt_range_deg"
+   ]
+  },
+  {
+   "name": "Convergence VTOL",
+   "manufacturer": "E-flite (Horizon Hobby)",
+   "span_mm": 650,
+   "wing_area_dm2": 18.83,
+   "mean_chord_mm": 290,
+   "length_mm": 680,
+   "auw_g": 771,
+   "max_takeoff_g": null,
+   "battery": "3S 2200-3000 mAh LiPo",
+   "motors": "2x 2210-1450KV wing (tilting), 1x 2730-1550KV tail",
+   "props": null,
+   "tilt_mechanism": "Wing-motor tilt, independent L/R servos (Q_TILT_TYPE 2, SERVO 75/76)",
+   "tilt_range_deg": 100,
+   "rear_motor": "Fixed tail lift motor",
+   "flight_time_min": null,
+   "cruise_speed_ms": null,
+   "top_speed_ms": null,
+   "notes": "ArduPilot frame params: Q_FRAME_CLASS 7, TILT_MASK 3, TILT_MAX 55, RATE_UP 25, RATE_DN 15, YAW_ANGLE 10. Delta with elevons. Discontinued.",
+   "sources": [
+    "https://github.com/ArduPilot/ardupilot/blob/master/Tools/Frame_params/EFlight_Convergence.param",
+    "https://www.skyraccoon.com/aircraft/E-flite_Convergence_EFL11075",
+    "https://www.modelairplanenews.com/?p=247447"
+   ],
+   "estimates": [
+    "mean_chord_mm",
+    "tilt_range_deg"
+   ]
+  }
+ ]
+}

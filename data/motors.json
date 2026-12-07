@@ -1,0 +1,1044 @@
+{
+ "_meta": {
+  "compiled": "2026-12-06",
+  "units": {
+   "rm_ohm": "ohm, usually phase-to-phase (line-line) as published",
+   "io_a": "no-load current at io_test_v"
+  },
+  "caveats": [
+   "Hobbywing Io measured at 24 V; others at 10 V",
+   "T-Motor AT, SunnySky X, Scorpion SII are rated 3-4S/5S, not 6S",
+   "fields listed in each entry's 'estimates' are inferred or from third-party sources"
+  ]
+ },
+ "motors": [
+  {
+   "name": "XRotor 2812 900KV",
+   "manufacturer": "Hobbywing",
+   "role": "front_tilt",
+   "kv": 900,
+   "weight_g": 83.4,
+   "rm_ohm": 0.0639,
+   "io_a": 1.5,
+   "io_test_v": 24,
+   "max_current_a": 49.6,
+   "max_current_duration_s": 9,
+   "max_power_w": 1191,
+   "cells": "4-6S",
+   "shaft_mm": 5,
+   "mount": "19mm circle, 4xM3",
+   "stator": "28x12",
+   "recommended_props_6s": [
+    "HQ8x4.5x3",
+    "HQ9x5x3"
+   ],
+   "thrust_data": [
+    {
+     "prop": "HQ9x5x3",
+     "voltage": 24,
+     "throttle_pct": 40,
+     "thrust_g": 705,
+     "current_a": 5.2,
+     "power_w": 126
+    },
+    {
+     "prop": "HQ9x5x3",
+     "voltage": 24,
+     "throttle_pct": 50,
+     "thrust_g": 1073,
+     "current_a": 9.2,
+     "power_w": 220
+    },
+    {
+     "prop": "HQ9x5x3",
+     "voltage": 24,
+     "throttle_pct": 60,
+     "thrust_g": 1483,
+     "current_a": 14.4,
+     "power_w": 346
+    },
+    {
+     "prop": "HQ9x5x3",
+     "voltage": 24,
+     "throttle_pct": 100,
+     "thrust_g": 3355,
+     "current_a": 49.6,
+     "power_w": 1191
+    },
+    {
+     "prop": "HQ8x4.5x3",
+     "voltage": 24,
+     "throttle_pct": 50,
+     "thrust_g": 842,
+     "current_a": 6.9,
+     "power_w": 166
+    }
+   ],
+   "sources": [
+    "https://www.hobbywing.com/en/products/xrotor2812",
+    "https://www.hobbywing.com/en/uploads/file/20251117/da1a17c4080428af56d6c19403382ff7.pdf"
+   ],
+   "estimates": [
+    "stator"
+   ],
+   "notes": "Rm phase-to-phase. Weight incl. 250mm leads. 9x5x3 at 100% only ~14 s recommended."
+  },
+  {
+   "name": "XRotor 3110 900KV",
+   "manufacturer": "Hobbywing",
+   "role": "front_tilt",
+   "kv": 900,
+   "weight_g": 89,
+   "rm_ohm": 0.059,
+   "io_a": 2.2,
+   "io_test_v": 24,
+   "max_current_a": 63,
+   "max_current_duration_s": 10,
+   "max_power_w": 1500,
+   "cells": "4-6S",
+   "shaft_mm": 5,
+   "mount": "19mm circle, 4xM3",
+   "stator": "31x10",
+   "recommended_props_6s": [
+    "HQ8x4.5x3",
+    "HQ9x4x3",
+    "HQ9x5x3"
+   ],
+   "thrust_data": [
+    {
+     "prop": "HQ9x4x3",
+     "voltage": 24,
+     "throttle_pct": 50,
+     "thrust_g": 944,
+     "current_a": 7.4,
+     "power_w": 179
+    },
+    {
+     "prop": "HQ9x5x3",
+     "voltage": 24,
+     "throttle_pct": 40,
+     "thrust_g": 794,
+     "current_a": 6.7,
+     "power_w": 161
+    },
+    {
+     "prop": "HQ9x5x3",
+     "voltage": 24,
+     "throttle_pct": 50,
+     "thrust_g": 1282,
+     "current_a": 11.1,
+     "power_w": 267
+    },
+    {
+     "prop": "HQ9x5x3",
+     "voltage": 24,
+     "throttle_pct": 60,
+     "thrust_g": 1757,
+     "current_a": 17.8,
+     "power_w": 428
+    },
+    {
+     "prop": "HQ9x5x3",
+     "voltage": 24,
+     "throttle_pct": 100,
+     "thrust_g": 3626,
+     "current_a": 62.9,
+     "power_w": 1507
+    }
+   ],
+   "sources": [
+    "https://www.hobbywing.com/uploads/file/20251117/9ed040bd60f16d8a1a07344f9cac7265.pdf"
+   ],
+   "estimates": [
+    "stator"
+   ],
+   "notes": "Rm phase-to-phase."
+  },
+  {
+   "name": "XRotor 3115 900KV",
+   "manufacturer": "Hobbywing",
+   "role": "either",
+   "kv": 900,
+   "weight_g": 125,
+   "rm_ohm": 0.041,
+   "io_a": 2.0,
+   "io_test_v": 24,
+   "max_current_a": 81,
+   "max_current_duration_s": 10,
+   "max_power_w": 1940,
+   "cells": "4-6S",
+   "shaft_mm": 5,
+   "mount": "19mm circle, 4xM3",
+   "stator": "31x15",
+   "recommended_props_6s": [
+    "HQ9x4x3",
+    "HQ9x5x3",
+    "HQ10x4.5x3",
+    "HQ10x5x3"
+   ],
+   "thrust_data": [
+    {
+     "prop": "HQ10x4.5x3",
+     "voltage": 24,
+     "throttle_pct": 40,
+     "thrust_g": 761,
+     "current_a": 5.1,
+     "power_w": 124
+    },
+    {
+     "prop": "HQ10x4.5x3",
+     "voltage": 24,
+     "throttle_pct": 50,
+     "thrust_g": 1336,
+     "current_a": 10.9,
+     "power_w": 262
+    },
+    {
+     "prop": "HQ10x4.5x3",
+     "voltage": 24,
+     "throttle_pct": 60,
+     "thrust_g": 1871,
+     "current_a": 17.5,
+     "power_w": 421
+    },
+    {
+     "prop": "HQ10x4.5x3",
+     "voltage": 24,
+     "throttle_pct": 100,
+     "thrust_g": 4648,
+     "current_a": 61.6,
+     "power_w": 1477
+    },
+    {
+     "prop": "HQ9x5x3",
+     "voltage": 24,
+     "throttle_pct": 50,
+     "thrust_g": 1263,
+     "current_a": 11.1,
+     "power_w": 267
+    },
+    {
+     "prop": "HQ10x5x3",
+     "voltage": 24,
+     "throttle_pct": 50,
+     "thrust_g": 1728,
+     "current_a": 14.2,
+     "power_w": 341
+    }
+   ],
+   "sources": [
+    "https://www.hobbywing.com/en/products/xrotor3115",
+    "https://www.hobbywing.com/en/uploads/file/20251117/d033a5d81f23ba27cb86ab0c6b29bc31.pdf"
+   ],
+   "estimates": [
+    "stator"
+   ],
+   "notes": "Max current 81A/10s (PDF) vs 81A/9s (product page). Weight incl. 300mm 16AWG leads."
+  },
+  {
+   "name": "Avenger 3110 900KV",
+   "manufacturer": "BrotherHobby",
+   "role": "front_tilt",
+   "kv": 900,
+   "weight_g": 76,
+   "rm_ohm": 0.08,
+   "io_a": 1.02,
+   "io_test_v": 10,
+   "max_current_a": 47.3,
+   "max_current_duration_s": 120,
+   "max_power_w": 1177.77,
+   "cells": "6S",
+   "shaft_mm": 5,
+   "mount": "19mm circle, M3",
+   "stator": "31x10",
+   "recommended_props_6s": [
+    "HQ9x5x3"
+   ],
+   "thrust_data": [
+    {
+     "prop": "HQ9x5x3",
+     "voltage": 25.0,
+     "throttle_pct": 30,
+     "thrust_g": 892,
+     "current_a": 5.4,
+     "power_w": 135
+    },
+    {
+     "prop": "HQ9x5x3",
+     "voltage": 25.0,
+     "throttle_pct": 40,
+     "thrust_g": 1199,
+     "current_a": 8.9,
+     "power_w": 222.5
+    },
+    {
+     "prop": "HQ9x5x3",
+     "voltage": 25.0,
+     "throttle_pct": 50,
+     "thrust_g": 1497,
+     "current_a": 12.8,
+     "power_w": 320
+    },
+    {
+     "prop": "HQ9x5x3",
+     "voltage": 25.0,
+     "throttle_pct": 70,
+     "thrust_g": 1998,
+     "current_a": 20.5,
+     "power_w": 512.5
+    },
+    {
+     "prop": "HQ9x5x3",
+     "voltage": 24.9,
+     "throttle_pct": 100,
+     "thrust_g": 3203,
+     "current_a": 47.3,
+     "power_w": 1177.77
+    }
+   ],
+   "sources": [
+    "https://www.brotherhobby.com/avenger-3110-p00211p1.html",
+    "https://ueeshop.ly200-cdn.com/u_file/UPAI/UPAI594/2410/photo/c16eda610a.jpg"
+   ],
+   "estimates": [
+    "max_current_duration_s"
+   ],
+   "notes": "Max current from 2-min 100% run (copper reached 113C). Weight incl. cable."
+  },
+  {
+   "name": "XING 2814 880KV",
+   "manufacturer": "iFlight",
+   "role": "front_tilt",
+   "kv": 880,
+   "weight_g": 88.3,
+   "rm_ohm": 0.0573,
+   "io_a": null,
+   "io_test_v": null,
+   "max_current_a": 50.9,
+   "max_current_duration_s": null,
+   "max_power_w": 1221.6,
+   "cells": "2-6S",
+   "shaft_mm": 5,
+   "mount": "19x19, M3",
+   "stator": "28x14",
+   "recommended_props_6s": [
+    "9x5x3",
+    "10x5x3"
+   ],
+   "thrust_data": [
+    {
+     "prop": "9x5x3",
+     "voltage": 24,
+     "throttle_pct": 50,
+     "thrust_g": 811,
+     "current_a": 5.5,
+     "power_w": 132
+    },
+    {
+     "prop": "9x5x3",
+     "voltage": 24,
+     "throttle_pct": 70,
+     "thrust_g": 1404,
+     "current_a": 12.9,
+     "power_w": 309.6
+    },
+    {
+     "prop": "9x5x3",
+     "voltage": 24,
+     "throttle_pct": 100,
+     "thrust_g": 2361,
+     "current_a": 33.9,
+     "power_w": 813.6
+    },
+    {
+     "prop": "10x5x3",
+     "voltage": 24,
+     "throttle_pct": 50,
+     "thrust_g": 1259,
+     "current_a": 8.2,
+     "power_w": 196.8
+    },
+    {
+     "prop": "10x5x3",
+     "voltage": 24,
+     "throttle_pct": 60,
+     "thrust_g": 1689,
+     "current_a": 13.1,
+     "power_w": 314.4
+    },
+    {
+     "prop": "10x5x3",
+     "voltage": 24,
+     "throttle_pct": 100,
+     "thrust_g": 2761,
+     "current_a": 50.9,
+     "power_w": 1221.6
+    }
+   ],
+   "sources": [
+    "https://shop.iflight.com/xing-x2814-fpv-nextgen-motor-pro838",
+    "https://shop.iflight.com/image/catalog/TEST%20REPORT/XING-2814-880.png"
+   ],
+   "estimates": [
+    "stator",
+    "recommended_props_6s"
+   ],
+   "notes": "Io not published. Rm labelled interphase. 1100KV version: Rm 48.6 mOhm, peak 43.9A/816W."
+  },
+  {
+   "name": "XING2 3110 900KV",
+   "manufacturer": "iFlight",
+   "role": "front_tilt",
+   "kv": 900,
+   "weight_g": 77,
+   "rm_ohm": 0.078,
+   "io_a": null,
+   "io_test_v": null,
+   "max_current_a": 65.54,
+   "max_current_duration_s": null,
+   "max_power_w": 2143.8,
+   "cells": "up to 33.6V (8S)",
+   "shaft_mm": 5,
+   "mount": "19x19, M3",
+   "stator": "31x10",
+   "recommended_props_6s": null,
+   "thrust_data": [
+    {
+     "prop": "HQ10x5x3",
+     "voltage": 24.91,
+     "throttle_pct": 50,
+     "thrust_g": 789,
+     "current_a": 9.95,
+     "power_w": 247.9
+    },
+    {
+     "prop": "HQ10x5x3",
+     "voltage": 24.36,
+     "throttle_pct": 60,
+     "thrust_g": 1191,
+     "current_a": 16.38,
+     "power_w": 399
+    },
+    {
+     "prop": "HQ10x5x3",
+     "voltage": 23.73,
+     "throttle_pct": 70,
+     "thrust_g": 1639,
+     "current_a": 23.85,
+     "power_w": 566
+    },
+    {
+     "prop": "HQ10x5x3",
+     "voltage": 21.86,
+     "throttle_pct": 100,
+     "thrust_g": 2906,
+     "current_a": 49.85,
+     "power_w": 1089.7
+    }
+   ],
+   "sources": [
+    "https://shop.iflight.com/XING2-3110-FPV-Cinelifter-Motor-Unibell-Pro1683",
+    "https://shop.iflight.com/image/catalog/TEST%20REPORT/XING2-3110-900KV-1.png"
+   ],
+   "estimates": [
+    "stator"
+   ],
+   "notes": "Max current/power measured at 33V (8S) with 9x5x3; 10x5x3 rows are the only near-6S data, with heavy sag. Io not published."
+  },
+  {
+   "name": "Velox V3115 900KV",
+   "manufacturer": "T-Motor",
+   "role": "either",
+   "kv": 900,
+   "weight_g": 111.2,
+   "rm_ohm": 0.04271,
+   "io_a": 1.4,
+   "io_test_v": 10,
+   "max_current_a": 64.37,
+   "max_current_duration_s": null,
+   "max_power_w": 787,
+   "cells": "6S",
+   "shaft_mm": 5,
+   "mount": "19mm circle, 4xM3",
+   "stator": "31x15",
+   "recommended_props_6s": [
+    "C10.5x5x3"
+   ],
+   "thrust_data": [
+    {
+     "prop": "C10.5x5x3",
+     "voltage": 22.13,
+     "throttle_pct": 40,
+     "thrust_g": 1009,
+     "current_a": 7.91,
+     "power_w": null
+    },
+    {
+     "prop": "C10.5x5x3",
+     "voltage": 22.02,
+     "throttle_pct": 50,
+     "thrust_g": 1475,
+     "current_a": 13.69,
+     "power_w": null
+    },
+    {
+     "prop": "C10.5x5x3",
+     "voltage": 21.71,
+     "throttle_pct": 70,
+     "thrust_g": 2427,
+     "current_a": 30.46,
+     "power_w": null
+    },
+    {
+     "prop": "C10.5x5x3",
+     "voltage": 21.07,
+     "throttle_pct": 100,
+     "thrust_g": 3496,
+     "current_a": 64.37,
+     "power_w": null
+    }
+   ],
+   "sources": [
+    "https://uav-en.tmotor.com/2026/Motor_0126/1338.html"
+   ],
+   "estimates": [
+    "stator"
+   ],
+   "notes": "Page power column != V x I (787W listed vs ~1356W input), possibly shaft power. Retailers list Rm 38.08 mOhm, Io 1.57A@10V."
+  },
+  {
+   "name": "AT2814 Long Shaft 900KV",
+   "manufacturer": "T-Motor",
+   "role": "front_tilt",
+   "kv": 900,
+   "weight_g": 108,
+   "rm_ohm": 0.082,
+   "io_a": 1.2,
+   "io_test_v": 10,
+   "max_current_a": 45,
+   "max_current_duration_s": 180,
+   "max_power_w": 650,
+   "cells": "3-4S",
+   "shaft_mm": 5,
+   "mount": null,
+   "stator": "28x14",
+   "recommended_props_6s": null,
+   "thrust_data": [
+    {
+     "prop": "APC10x5.5",
+     "voltage": 15.15,
+     "throttle_pct": 50,
+     "thrust_g": 857,
+     "current_a": 8.96,
+     "power_w": 135.73
+    },
+    {
+     "prop": "APC10x5.5",
+     "voltage": 15.0,
+     "throttle_pct": 75,
+     "thrust_g": 1375,
+     "current_a": 17.28,
+     "power_w": 259.18
+    },
+    {
+     "prop": "APC10x5.5",
+     "voltage": 14.79,
+     "throttle_pct": 100,
+     "thrust_g": 1976,
+     "current_a": 29.81,
+     "power_w": 440.87
+    },
+    {
+     "prop": "APC11x5.5",
+     "voltage": 14.72,
+     "throttle_pct": 100,
+     "thrust_g": 2216,
+     "current_a": 34.23,
+     "power_w": 503.64
+    }
+   ],
+   "sources": [
+    "https://store.tmotor.com/product/at2814-long-shaft-fixed-wing-motor.html"
+   ],
+   "estimates": [
+    "stator"
+   ],
+   "notes": "NOT rated for 6S. 1050KV: Rm 35 mOhm/Io 1.5A; 1200KV: 26 mOhm/1.8A. Weight incl. cable."
+  },
+  {
+   "name": "AT2820 Long Shaft 880KV",
+   "manufacturer": "T-Motor",
+   "role": "front_tilt",
+   "kv": 880,
+   "weight_g": 139,
+   "rm_ohm": 0.039,
+   "io_a": 1.6,
+   "io_test_v": 10,
+   "max_current_a": 45,
+   "max_current_duration_s": 180,
+   "max_power_w": 700,
+   "cells": "3-4S",
+   "shaft_mm": 5,
+   "mount": null,
+   "stator": "28x20",
+   "recommended_props_6s": null,
+   "thrust_data": [
+    {
+     "prop": "APC11x7",
+     "voltage": 15.1,
+     "throttle_pct": 50,
+     "thrust_g": 1064,
+     "current_a": 11.91,
+     "power_w": 179.75
+    },
+    {
+     "prop": "APC11x7",
+     "voltage": 14.91,
+     "throttle_pct": 75,
+     "thrust_g": 1707,
+     "current_a": 23.03,
+     "power_w": 343.28
+    },
+    {
+     "prop": "APC11x7",
+     "voltage": 14.64,
+     "throttle_pct": 100,
+     "thrust_g": 2362,
+     "current_a": 39.03,
+     "power_w": 571.3
+    }
+   ],
+   "sources": [
+    "https://store.tmotor.com/goods.php?id=792"
+   ],
+   "estimates": [
+    "stator"
+   ],
+   "notes": "NOT rated for 6S. Another T-Motor listing gives 34 mOhm / 136g."
+  },
+  {
+   "name": "X2814 V3 900KV",
+   "manufacturer": "SunnySky",
+   "role": "front_tilt",
+   "kv": 900,
+   "weight_g": 108,
+   "rm_ohm": 0.0336,
+   "io_a": 1.2,
+   "io_test_v": 10,
+   "max_current_a": 50,
+   "max_current_duration_s": 30,
+   "max_power_w": 680,
+   "cells": "3-4S",
+   "shaft_mm": null,
+   "mount": null,
+   "stator": "28x14",
+   "recommended_props_6s": null,
+   "thrust_data": [],
+   "sources": [
+    "https://www.readymaderc.com/products/details/sunny-sky-x-series-v3-x2814-brushless-motor-900kv"
+   ],
+   "estimates": [
+    "rm_ohm",
+    "io_a"
+   ],
+   "notes": "Retailer values, not SunnySky. NOT rated for 6S."
+  },
+  {
+   "name": "SII-3020-780",
+   "manufacturer": "Scorpion",
+   "role": "front_tilt",
+   "kv": 780,
+   "weight_g": 166,
+   "rm_ohm": 0.03,
+   "io_a": 1.21,
+   "io_test_v": 10,
+   "max_current_a": 40,
+   "max_current_duration_s": null,
+   "max_power_w": 800,
+   "cells": "data to 5S (18.5V)",
+   "shaft_mm": 4.98,
+   "mount": null,
+   "stator": "30x20",
+   "recommended_props_6s": null,
+   "thrust_data": [
+    {
+     "prop": "APC9x6-E",
+     "voltage": 18.5,
+     "throttle_pct": 100,
+     "thrust_g": 1883.9,
+     "current_a": 29.27,
+     "power_w": 541.6
+    },
+    {
+     "prop": "APC10x5-E",
+     "voltage": 18.5,
+     "throttle_pct": 100,
+     "thrust_g": 2354.3,
+     "current_a": 35.17,
+     "power_w": 650.6
+    },
+    {
+     "prop": "APC11x7-E",
+     "voltage": 14.8,
+     "throttle_pct": 100,
+     "thrust_g": 2363.6,
+     "current_a": 39.1,
+     "power_w": 578.6
+    }
+   ],
+   "sources": [
+    "https://www.scorpionsystem.com/files/i1,075_data_chart.pdf"
+   ],
+   "estimates": [
+    "stator",
+    "cells"
+   ],
+   "notes": "Manufacturer data chart; 6S rating unconfirmed."
+  },
+  {
+   "name": "Avenger 3110 730KV",
+   "manufacturer": "BrotherHobby",
+   "role": "rear_lift",
+   "kv": 730,
+   "weight_g": 76,
+   "rm_ohm": 0.106,
+   "io_a": 0.73,
+   "io_test_v": 10,
+   "max_current_a": 38.7,
+   "max_current_duration_s": 120,
+   "max_power_w": 967.5,
+   "cells": "6S",
+   "shaft_mm": 5,
+   "mount": "19mm circle, M3",
+   "stator": "31x10",
+   "recommended_props_6s": [
+    "HQ10x5x3",
+    "GF11x7x3"
+   ],
+   "thrust_data": [
+    {
+     "prop": "HQ10x5x3",
+     "voltage": 25.2,
+     "throttle_pct": 30,
+     "thrust_g": 764,
+     "current_a": 3.5,
+     "power_w": 88.2
+    },
+    {
+     "prop": "HQ10x5x3",
+     "voltage": 25.2,
+     "throttle_pct": 40,
+     "thrust_g": 1059,
+     "current_a": 6.2,
+     "power_w": 156.24
+    },
+    {
+     "prop": "HQ10x5x3",
+     "voltage": 25.1,
+     "throttle_pct": 50,
+     "thrust_g": 1395,
+     "current_a": 10.9,
+     "power_w": 273.59
+    },
+    {
+     "prop": "HQ10x5x3",
+     "voltage": 25.0,
+     "throttle_pct": 100,
+     "thrust_g": 3017,
+     "current_a": 37.6,
+     "power_w": 940
+    },
+    {
+     "prop": "GF11x7x3",
+     "voltage": 25.2,
+     "throttle_pct": 30,
+     "thrust_g": 866,
+     "current_a": 4.1,
+     "power_w": 103.32
+    },
+    {
+     "prop": "GF11x7x3",
+     "voltage": 25.2,
+     "throttle_pct": 40,
+     "thrust_g": 1249,
+     "current_a": 7.5,
+     "power_w": 189
+    },
+    {
+     "prop": "GF11x7x3",
+     "voltage": 25.1,
+     "throttle_pct": 50,
+     "thrust_g": 1596,
+     "current_a": 11.4,
+     "power_w": 286.14
+    },
+    {
+     "prop": "GF11x7x3",
+     "voltage": 25.0,
+     "throttle_pct": 100,
+     "thrust_g": 3347,
+     "current_a": 38.7,
+     "power_w": 967.5
+    }
+   ],
+   "sources": [
+    "https://www.brotherhobby.com/avenger-3110-p00211p1.html",
+    "https://ueeshop.ly200-cdn.com/u_file/UPAI/UPAI594/2410/photo/7b422ed41b.jpg",
+    "https://ueeshop.ly200-cdn.com/u_file/UPAI/UPAI594/2410/photo/dac4b1ad15.jpg"
+   ],
+   "estimates": [
+    "max_current_duration_s"
+   ],
+   "notes": "Also viable as front motor with 11x7. Weight incl. cable."
+  },
+  {
+   "name": "MN3508 KV380",
+   "manufacturer": "T-Motor",
+   "role": "rear_lift",
+   "kv": 380,
+   "weight_g": 103,
+   "rm_ohm": 0.205,
+   "io_a": 0.4,
+   "io_test_v": 10,
+   "max_current_a": 14,
+   "max_current_duration_s": 180,
+   "max_power_w": 310,
+   "cells": "3-6S",
+   "shaft_mm": 4,
+   "mount": null,
+   "stator": "35x8",
+   "recommended_props_6s": [
+    "P15x5"
+   ],
+   "thrust_data": [
+    {
+     "prop": "13x4.4CF",
+     "voltage": 22.2,
+     "throttle_pct": 50,
+     "thrust_g": 550,
+     "current_a": 2.1,
+     "power_w": 46.62
+    },
+    {
+     "prop": "13x4.4CF",
+     "voltage": 22.2,
+     "throttle_pct": 75,
+     "thrust_g": 1000,
+     "current_a": 5.5,
+     "power_w": 122.1
+    },
+    {
+     "prop": "13x4.4CF",
+     "voltage": 22.2,
+     "throttle_pct": 100,
+     "thrust_g": 1380,
+     "current_a": 8.4,
+     "power_w": 186.48
+    },
+    {
+     "prop": "14x4.8CF",
+     "voltage": 22.2,
+     "throttle_pct": 75,
+     "thrust_g": 1350,
+     "current_a": 7.5,
+     "power_w": 166.5
+    },
+    {
+     "prop": "15x5CF",
+     "voltage": 22.2,
+     "throttle_pct": 75,
+     "thrust_g": 1500,
+     "current_a": 9.5,
+     "power_w": 210.9
+    }
+   ],
+   "sources": [
+    "https://store.tmotor.com/goods-354-MN3508.html"
+   ],
+   "estimates": [],
+   "notes": "Efficient but needs 14-15in props; 580/700KV versions only 3-4S. 82g without cables."
+  },
+  {
+   "name": "MN3110 KV470",
+   "manufacturer": "T-Motor",
+   "role": "rear_lift",
+   "kv": 470,
+   "weight_g": 98,
+   "rm_ohm": 0.135,
+   "io_a": 0.3,
+   "io_test_v": 10,
+   "max_current_a": 15,
+   "max_current_duration_s": 180,
+   "max_power_w": 330,
+   "cells": "3-6S",
+   "shaft_mm": 4,
+   "mount": null,
+   "stator": "31x10",
+   "recommended_props_6s": [
+    "P15x5"
+   ],
+   "thrust_data": [
+    {
+     "prop": "11x3.7CF",
+     "voltage": 22.2,
+     "throttle_pct": 50,
+     "thrust_g": 430,
+     "current_a": 1.9,
+     "power_w": 42.18
+    },
+    {
+     "prop": "11x3.7CF",
+     "voltage": 22.2,
+     "throttle_pct": 75,
+     "thrust_g": 860,
+     "current_a": 5.0,
+     "power_w": 111
+    },
+    {
+     "prop": "11x3.7CF",
+     "voltage": 22.2,
+     "throttle_pct": 100,
+     "thrust_g": 1110,
+     "current_a": 7.4,
+     "power_w": 164.28
+    }
+   ],
+   "sources": [
+    "https://store.tmotor.com/goods.php?id=334"
+   ],
+   "estimates": [],
+   "notes": "Too weak at 11in; needs 13-15in. 80g without cables."
+  },
+  {
+   "name": "MN3110 KV700",
+   "manufacturer": "T-Motor",
+   "role": "rear_lift",
+   "kv": 700,
+   "weight_g": 99,
+   "rm_ohm": 0.092,
+   "io_a": 0.3,
+   "io_test_v": 10,
+   "max_current_a": 21,
+   "max_current_duration_s": 180,
+   "max_power_w": 466,
+   "cells": "3-6S",
+   "shaft_mm": 4,
+   "mount": null,
+   "stator": "31x10",
+   "recommended_props_6s": null,
+   "thrust_data": [
+    {
+     "prop": "12x4CF",
+     "voltage": 14.8,
+     "throttle_pct": 75,
+     "thrust_g": 930,
+     "current_a": 8.5,
+     "power_w": 125.8
+    },
+    {
+     "prop": "12x4CF",
+     "voltage": 14.8,
+     "throttle_pct": 100,
+     "thrust_g": 1290,
+     "current_a": 14.0,
+     "power_w": 207.2
+    }
+   ],
+   "sources": [
+    "https://store.tmotor.com/goods.php?id=334"
+   ],
+   "estimates": [],
+   "notes": "No 6S test published; would exceed 21A near full throttle on 6S with 11-12in."
+  },
+  {
+   "name": "AT3520 Long Shaft KV550",
+   "manufacturer": "T-Motor",
+   "role": "rear_lift",
+   "kv": 550,
+   "weight_g": 218,
+   "rm_ohm": 0.031,
+   "io_a": 1.1,
+   "io_test_v": 10,
+   "max_current_a": 50,
+   "max_current_duration_s": 180,
+   "max_power_w": 1100,
+   "cells": "4-6S",
+   "shaft_mm": 5,
+   "mount": null,
+   "stator": "35x20",
+   "recommended_props_6s": [
+    "T13x6.5"
+   ],
+   "thrust_data": [
+    {
+     "prop": "APC13x6.5",
+     "voltage": 22.45,
+     "throttle_pct": 50,
+     "thrust_g": 1208,
+     "current_a": 7.26,
+     "power_w": 163.08
+    },
+    {
+     "prop": "APC13x6.5",
+     "voltage": 22.25,
+     "throttle_pct": 75,
+     "thrust_g": 2412,
+     "current_a": 19.27,
+     "power_w": 428.67
+    },
+    {
+     "prop": "APC13x6.5",
+     "voltage": 21.99,
+     "throttle_pct": 100,
+     "thrust_g": 3575,
+     "current_a": 34.89,
+     "power_w": 767.14
+    },
+    {
+     "prop": "APC14x7",
+     "voltage": 22.43,
+     "throttle_pct": 50,
+     "thrust_g": 1408,
+     "current_a": 8.5,
+     "power_w": 190.74
+    }
+   ],
+   "sources": [
+    "https://store.tmotor.com/goods.php?id=794"
+   ],
+   "estimates": [
+    "stator"
+   ],
+   "notes": "Heavy (218g) but robust; oversized for rear role."
+  },
+  {
+   "name": "X3520 520KV",
+   "manufacturer": "SunnySky",
+   "role": "rear_lift",
+   "kv": 520,
+   "weight_g": null,
+   "rm_ohm": 0.03,
+   "io_a": 1.1,
+   "io_test_v": 10,
+   "max_current_a": 70,
+   "max_current_duration_s": 30,
+   "max_power_w": null,
+   "cells": "4-6S",
+   "shaft_mm": null,
+   "mount": null,
+   "stator": "35x20",
+   "recommended_props_6s": null,
+   "thrust_data": [],
+   "sources": [
+    "https://buddyrc.com/products/sunnysky-x3520-brushless-motor"
+   ],
+   "estimates": [
+    "rm_ohm",
+    "io_a",
+    "max_current_a",
+    "stator"
+   ],
+   "notes": "UNVERIFIED: values seen only in a search-result summary of a retailer page."
+  }
+ ]
+}

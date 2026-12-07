@@ -1,0 +1,14 @@
+# vtol_starter_lipo.param -- load AFTER vtol_starter.param when flying a 6S LiPo instead of 6S Li-ion.
+# Only the battery-specific lines. Pack mass/CG: mass_cg.py "LiPo 6S 5000" (battery CG x=-52) or
+# "LiPo 6S 8000" (x=-12) -- use the matching end-stop in the bay.
+BATT_CAPACITY,5000         # 6S 5000 mAh (set 8000 for the 8 Ah pack)
+BATT_ARM_VOLT,23.4         # 3.9 V/cell: do not take off on a half-empty LiPo
+BATT_LOW_VOLT,21.0         # 3.5 V/cell under hover load
+BATT_CRT_VOLT,19.8         # 3.3 V/cell
+BATT_LOW_MAH,1500          # 5000 mAh: ~30 % reserve for a QRTL + hover landing (26-33 A hover)
+BATT_CRT_MAH,750
+BATT_FS_VOLTSRC,1          # sag-compensated
+Q_M_BAT_VOLT_MAX,25.2
+Q_M_BAT_VOLT_MIN,19.8      # thrust-compensation floor matches BATT_CRT_VOLT
+Q_M_BAT_CURR_MAX,120       # 5000 mAh 50C+ pack and XT90: limit set by wiring/connector (XT90 90 A cont.,
+                           # short bursts ok); use 100 for a 25-35C pack

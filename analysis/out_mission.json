@@ -1,0 +1,5593 @@
+{
+ "_doc": "\nTime-stepped mission simulation for the tilt-tricopter VTOL with the recommended propulsion set\n(read from out_propulsion.json; run propulsion_trade.py first).\n\n    python3 analysis/mission_sim.py      -> analysis/out_mission.json, analysis/plots/mission_*.png\n\nMission (out-and-back, still air, sea-level ISA):\n    1  takeoff hover 30 s (all three motors, hover thrust x1.05 for manoeuvring/climb to ~10 m)\n    2  transition 8 s: 0 -> V_tr = 1.3 Vs; wing lift ~ (V/V_tr)^2, rotors carry the rest with induced power\n       reduced by forward flow (momentum theory, v_i/v_h from the Glauert relation), front pair also\n       accelerates the aircraft and overcomes drag (eta_prop x eta_motor from the cruise model)\n    3  climb to 120 m at 3 m/s at the cruise speed (T = D + W sin(gamma))\n    4  cruise out at best-range speed (min P_bat/V, V >= 1.3 Vs), time t_out (solved)\n    5  dash 36 m/s for 60 s (continuing outbound)\n    6  cruise back at best-range speed over the whole outbound ground distance\n    7  descend 120 m at 2 m/s at cruise speed (T = D - W sin(gamma), >= 0)\n    8  back-transition 8 s (V_tr -> 0, rotor lift ramps in, no acceleration power)\n    9  hover landing 45 s\n    Reserve: 20 % of rated capacity (SoC >= 0.20 at touchdown). t_out solved so SoC_end = 0.20.\n    Avionics 11 W always (FC+GPS+RX 2.5 W, Walksnail VTX 7 W @ 500 mW, servos ~1.5 W avg).\n    Battery: OCV(SoC) and R(SoC) from propulsion_model; current = P / V_terminal each 0.5 s step.\n    A 22 m/s cruise variant is also run (more realistic for wind / FPV), plus pure loiter endurance.\n",
+ "propulsion": {
+  "front": "XRotor 2812 900KV + APC 10x8E",
+  "rear": "XRotor 2812 900KV + APC 12x6E"
+ },
+ "assumptions": {
+  "empty_kg_excl_battery": 1.639,
+  "mass_source": "design/mass_cg.py ITEMS (imported)",
+  "margin_case_kg": 0.06,
+  "rear_prop_stopped": "random angle, CdA 0.0013 m^2 (in out_aero.json polar; added explicitly to parabolic cases)",
+  "avionics_W": 11.0,
+  "reserve_soc": 0.2,
+  "dt_s": 0.5,
+  "alt_m": 120.0,
+  "climb_rate": 3.0,
+  "sink_rate": 2.0,
+  "drag": "out_aero.json polar_vs_speed (trimmed, CD vs V at 2.6/3.0 kg; D interpolated in m^2)",
+  "battery_masses_g": {
+   "liion_6s2p_p45b": 900.0,
+   "liion_6s2p_p50b": 900.0,
+   "liion_6s3p_p45b": 1350.0,
+   "liion_6s3p_p50b": 1350.0,
+   "lipo_6s_5000": 750,
+   "lipo_6s_8000": 1150
+  },
+  "lipo_note": "6S 5000 ~750 g, 6S 8000 ~1150 g (typical 25-30C packs)",
+  "still_air": true,
+  "drag_modes": {
+   "aero": "out_aero.json trimmed polar (CD ~0.028 at 22 m/s, L/D max 13.6)",
+   "conservative": "parabolic CD0=0.033, e=0.8, AR=8 (L/D max ~12)",
+   "pessimistic": "parabolic CD0=0.040, e=0.70 (L/D max ~10.5) and forward-flight electrical power x1.15"
+  }
+ },
+ "results": {
+  "aero": {
+   "liion_6s2p_p45b": {
+    "label": "Li-ion 6S2P P45B",
+    "drag_mode": "aero",
+    "battery_mass_g": 900.0,
+    "auw_kg": 2.54,
+    "Wh_nom": 199.8,
+    "Vs_ms": 11.24,
+    "V_transition_ms": 14.61,
+    "hover_P_bat_W": 512.0,
+    "V_best_range_ms": 15.01,
+    "V_best_endurance_ms": 14.64,
+    "P_cruise_best_range_W": 62.6,
+    "P_cruise_22_W": 110.3,
+    "P_dash_36_W": 335.3,
+    "best_range": {
+     "V_cruise_ms": 15.01,
+     "t_out_cruise_s": 4013.0,
+     "endurance_min": 140.0,
+     "range_km": 126.1,
+     "radius_km": 63.1,
+     "energy_used_Wh": 162.1,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.184,
+     "peak_pack_A": 26.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 549.8,
+       "Wh": 4.58,
+       "soc_used": 0.0215
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 367.8,
+       "Wh": 0.82,
+       "soc_used": 0.0038
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 186.0,
+       "Wh": 2.07,
+       "soc_used": 0.0094
+      },
+      "cruise_out": {
+       "t_s": 4012.6,
+       "P_avg_W": 62.6,
+       "Wh": 69.82,
+       "soc_used": 0.3272
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 335.3,
+       "Wh": 5.59,
+       "soc_used": 0.0282
+      },
+      "cruise_back": {
+       "t_s": 4136.2,
+       "P_avg_W": 62.6,
+       "Wh": 71.97,
+       "soc_used": 0.3685
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.001
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 288.6,
+       "Wh": 0.64,
+       "soc_used": 0.0036
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 511.8,
+       "Wh": 6.4,
+       "soc_used": 0.037
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 2246.0,
+     "endurance_min": 80.4,
+     "range_km": 105.0,
+     "radius_km": 52.5,
+     "energy_used_Wh": 161.3,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.184,
+     "peak_pack_A": 26.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 549.8,
+       "Wh": 4.58,
+       "soc_used": 0.0215
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 367.8,
+       "Wh": 0.82,
+       "soc_used": 0.0038
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 217.5,
+       "Wh": 2.42,
+       "soc_used": 0.011
+      },
+      "cruise_out": {
+       "t_s": 2246.0,
+       "P_avg_W": 110.3,
+       "Wh": 68.84,
+       "soc_used": 0.3241
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 335.3,
+       "Wh": 5.59,
+       "soc_used": 0.0282
+      },
+      "cruise_back": {
+       "t_s": 2324.1,
+       "P_avg_W": 110.3,
+       "Wh": 71.23,
+       "soc_used": 0.3666
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 47.3,
+       "Wh": 0.79,
+       "soc_used": 0.0042
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 288.6,
+       "Wh": 0.64,
+       "soc_used": 0.0036
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 511.8,
+       "Wh": 6.4,
+       "soc_used": 0.037
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.64,
+     "endurance_min": 146.9,
+     "range_km": 127.8
+    }
+   },
+   "liion_6s2p_p50b": {
+    "label": "Li-ion 6S2P P50B",
+    "drag_mode": "aero",
+    "battery_mass_g": 900.0,
+    "auw_kg": 2.54,
+    "Wh_nom": 222.0,
+    "Vs_ms": 11.24,
+    "V_transition_ms": 14.61,
+    "hover_P_bat_W": 512.0,
+    "V_best_range_ms": 15.01,
+    "V_best_endurance_ms": 14.64,
+    "P_cruise_best_range_W": 62.6,
+    "P_cruise_22_W": 110.3,
+    "P_dash_36_W": 335.3,
+    "best_range": {
+     "V_cruise_ms": 15.01,
+     "t_out_cruise_s": 4537.0,
+     "endurance_min": 157.5,
+     "range_km": 141.8,
+     "radius_km": 70.9,
+     "energy_used_Wh": 180.3,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.2,
+     "peak_pack_A": 26.7,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 549.8,
+       "Wh": 4.58,
+       "soc_used": 0.0193
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 367.8,
+       "Wh": 0.82,
+       "soc_used": 0.0034
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 186.0,
+       "Wh": 2.07,
+       "soc_used": 0.0084
+      },
+      "cruise_out": {
+       "t_s": 4536.6,
+       "P_avg_W": 62.6,
+       "Wh": 78.94,
+       "soc_used": 0.3327
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 335.3,
+       "Wh": 5.59,
+       "soc_used": 0.0253
+      },
+      "cruise_back": {
+       "t_s": 4660.2,
+       "P_avg_W": 62.6,
+       "Wh": 81.09,
+       "soc_used": 0.3736
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0009
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 288.6,
+       "Wh": 0.64,
+       "soc_used": 0.0032
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 511.8,
+       "Wh": 6.4,
+       "soc_used": 0.0331
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 2543.0,
+     "endurance_min": 90.2,
+     "range_km": 118.1,
+     "radius_km": 59.0,
+     "energy_used_Wh": 179.5,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.2,
+     "peak_pack_A": 26.7,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 549.8,
+       "Wh": 4.58,
+       "soc_used": 0.0193
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 367.8,
+       "Wh": 0.82,
+       "soc_used": 0.0034
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 217.5,
+       "Wh": 2.42,
+       "soc_used": 0.0099
+      },
+      "cruise_out": {
+       "t_s": 2542.9,
+       "P_avg_W": 110.3,
+       "Wh": 77.94,
+       "soc_used": 0.33
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 335.3,
+       "Wh": 5.59,
+       "soc_used": 0.0253
+      },
+      "cruise_back": {
+       "t_s": 2621.0,
+       "P_avg_W": 110.3,
+       "Wh": 80.33,
+       "soc_used": 0.372
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 47.3,
+       "Wh": 0.79,
+       "soc_used": 0.0038
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 288.6,
+       "Wh": 0.64,
+       "soc_used": 0.0032
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 511.8,
+       "Wh": 6.4,
+       "soc_used": 0.0331
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.64,
+     "endurance_min": 164.7,
+     "range_km": 143.4
+    }
+   },
+   "liion_6s3p_p45b": {
+    "label": "Li-ion 6S3P P45B",
+    "drag_mode": "aero",
+    "battery_mass_g": 1350.0,
+    "auw_kg": 2.99,
+    "Wh_nom": 299.7,
+    "Vs_ms": 12.19,
+    "V_transition_ms": 15.85,
+    "hover_P_bat_W": 651.0,
+    "V_best_range_ms": 16.99,
+    "V_best_endurance_ms": 15.88,
+    "P_cruise_best_range_W": 78.0,
+    "P_cruise_22_W": 114.5,
+    "P_dash_36_W": 337.4,
+    "best_range": {
+     "V_cruise_ms": 16.99,
+     "t_out_cruise_s": 5015.0,
+     "endurance_min": 173.1,
+     "range_km": 176.2,
+     "radius_km": 88.1,
+     "energy_used_Wh": 243.7,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.212,
+     "peak_pack_A": 33.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 699.5,
+       "Wh": 5.83,
+       "soc_used": 0.0181
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 479.4,
+       "Wh": 1.07,
+       "soc_used": 0.0033
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 219.5,
+       "Wh": 2.44,
+       "soc_used": 0.0074
+      },
+      "cruise_out": {
+       "t_s": 5015.1,
+       "P_avg_W": 78.0,
+       "Wh": 108.66,
+       "soc_used": 0.3392
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 337.4,
+       "Wh": 5.62,
+       "soc_used": 0.0187
+      },
+      "cruise_back": {
+       "t_s": 5122.0,
+       "P_avg_W": 78.0,
+       "Wh": 110.98,
+       "soc_used": 0.3786
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 366.5,
+       "Wh": 0.81,
+       "soc_used": 0.003
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 650.7,
+       "Wh": 8.13,
+       "soc_used": 0.0311
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 3400.0,
+     "endurance_min": 118.8,
+     "range_km": 155.8,
+     "radius_km": 77.9,
+     "energy_used_Wh": 243.1,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.212,
+     "peak_pack_A": 33.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 699.5,
+       "Wh": 5.83,
+       "soc_used": 0.0181
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 479.4,
+       "Wh": 1.07,
+       "soc_used": 0.0033
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 242.9,
+       "Wh": 2.7,
+       "soc_used": 0.0082
+      },
+      "cruise_out": {
+       "t_s": 3400.3,
+       "P_avg_W": 114.5,
+       "Wh": 108.13,
+       "soc_used": 0.3384
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 337.4,
+       "Wh": 5.62,
+       "soc_used": 0.0187
+      },
+      "cruise_back": {
+       "t_s": 3478.4,
+       "P_avg_W": 114.5,
+       "Wh": 110.61,
+       "soc_used": 0.3785
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 366.5,
+       "Wh": 0.81,
+       "soc_used": 0.003
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 650.7,
+       "Wh": 8.13,
+       "soc_used": 0.0311
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 15.88,
+     "endurance_min": 187.3,
+     "range_km": 177.1
+    }
+   },
+   "liion_6s3p_p50b": {
+    "label": "Li-ion 6S3P P50B",
+    "drag_mode": "aero",
+    "battery_mass_g": 1350.0,
+    "auw_kg": 2.99,
+    "Wh_nom": 333.0,
+    "Vs_ms": 12.19,
+    "V_transition_ms": 15.85,
+    "hover_P_bat_W": 651.0,
+    "V_best_range_ms": 16.99,
+    "V_best_endurance_ms": 15.88,
+    "P_cruise_best_range_W": 78.0,
+    "P_cruise_22_W": 114.5,
+    "P_dash_36_W": 337.4,
+    "best_range": {
+     "V_cruise_ms": 16.99,
+     "t_out_cruise_s": 5646.0,
+     "endurance_min": 194.2,
+     "range_km": 197.7,
+     "radius_km": 98.8,
+     "energy_used_Wh": 271.1,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.226,
+     "peak_pack_A": 33.6,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 699.5,
+       "Wh": 5.83,
+       "soc_used": 0.0162
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 479.4,
+       "Wh": 1.07,
+       "soc_used": 0.0029
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 219.5,
+       "Wh": 2.44,
+       "soc_used": 0.0066
+      },
+      "cruise_out": {
+       "t_s": 5645.8,
+       "P_avg_W": 78.0,
+       "Wh": 122.33,
+       "soc_used": 0.3435
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 337.4,
+       "Wh": 5.62,
+       "soc_used": 0.0168
+      },
+      "cruise_back": {
+       "t_s": 5752.7,
+       "P_avg_W": 78.0,
+       "Wh": 124.64,
+       "soc_used": 0.3827
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 366.5,
+       "Wh": 0.81,
+       "soc_used": 0.0027
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 650.7,
+       "Wh": 8.13,
+       "soc_used": 0.0279
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 3830.0,
+     "endurance_min": 133.1,
+     "range_km": 174.7,
+     "radius_km": 87.3,
+     "energy_used_Wh": 270.4,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.226,
+     "peak_pack_A": 33.6,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 699.5,
+       "Wh": 5.83,
+       "soc_used": 0.0162
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 479.4,
+       "Wh": 1.07,
+       "soc_used": 0.0029
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 242.9,
+       "Wh": 2.7,
+       "soc_used": 0.0073
+      },
+      "cruise_out": {
+       "t_s": 3829.5,
+       "P_avg_W": 114.5,
+       "Wh": 121.77,
+       "soc_used": 0.3428
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 337.4,
+       "Wh": 5.62,
+       "soc_used": 0.0168
+      },
+      "cruise_back": {
+       "t_s": 3907.6,
+       "P_avg_W": 114.5,
+       "Wh": 124.26,
+       "soc_used": 0.3826
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 366.5,
+       "Wh": 0.81,
+       "soc_used": 0.0027
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 650.7,
+       "Wh": 8.13,
+       "soc_used": 0.0279
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 15.88,
+     "endurance_min": 209.6,
+     "range_km": 198.3
+    }
+   },
+   "lipo_6s_5000": {
+    "label": "LiPo 6S 5000",
+    "drag_mode": "aero",
+    "battery_mass_g": 750,
+    "auw_kg": 2.39,
+    "Wh_nom": 115.5,
+    "Vs_ms": 10.9,
+    "V_transition_ms": 14.17,
+    "hover_P_bat_W": 468.0,
+    "V_best_range_ms": 15.0,
+    "V_best_endurance_ms": 14.2,
+    "P_cruise_best_range_W": 60.2,
+    "P_cruise_22_W": 109.1,
+    "P_dash_36_W": 334.7,
+    "best_range": {
+     "V_cruise_ms": 15.0,
+     "t_out_cruise_s": 2159.0,
+     "endurance_min": 78.2,
+     "range_km": 70.4,
+     "radius_km": 35.2,
+     "energy_used_Wh": 93.3,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.618,
+     "peak_pack_A": 21.6,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 502.9,
+       "Wh": 4.19,
+       "soc_used": 0.0341
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 333.7,
+       "Wh": 0.74,
+       "soc_used": 0.006
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 174.9,
+       "Wh": 1.94,
+       "soc_used": 0.0157
+      },
+      "cruise_out": {
+       "t_s": 2158.8,
+       "P_avg_W": 60.2,
+       "Wh": 36.08,
+       "soc_used": 0.3002
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 334.7,
+       "Wh": 5.58,
+       "soc_used": 0.0486
+      },
+      "cruise_back": {
+       "t_s": 2282.6,
+       "P_avg_W": 60.2,
+       "Wh": 38.15,
+       "soc_used": 0.3347
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0016
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 264.3,
+       "Wh": 0.59,
+       "soc_used": 0.0053
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 468.3,
+       "Wh": 5.85,
+       "soc_used": 0.0537
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1166.0,
+     "endurance_min": 44.3,
+     "range_km": 57.5,
+     "radius_km": 28.7,
+     "energy_used_Wh": 93.1,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.618,
+     "peak_pack_A": 21.6,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 502.9,
+       "Wh": 4.19,
+       "soc_used": 0.0341
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 333.7,
+       "Wh": 0.74,
+       "soc_used": 0.006
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 209.4,
+       "Wh": 2.33,
+       "soc_used": 0.0188
+      },
+      "cruise_out": {
+       "t_s": 1165.7,
+       "P_avg_W": 109.1,
+       "Wh": 35.33,
+       "soc_used": 0.2946
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 334.7,
+       "Wh": 5.58,
+       "soc_used": 0.0485
+      },
+      "cruise_back": {
+       "t_s": 1243.7,
+       "P_avg_W": 109.1,
+       "Wh": 37.7,
+       "soc_used": 0.3314
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 49.7,
+       "Wh": 0.83,
+       "soc_used": 0.0074
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 264.3,
+       "Wh": 0.59,
+       "soc_used": 0.0053
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 468.3,
+       "Wh": 5.85,
+       "soc_used": 0.0537
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.2,
+     "endurance_min": 86.7,
+     "range_km": 72.6
+    }
+   },
+   "lipo_6s_8000": {
+    "label": "LiPo 6S 8000",
+    "drag_mode": "aero",
+    "battery_mass_g": 1150,
+    "auw_kg": 2.79,
+    "Wh_nom": 184.8,
+    "Vs_ms": 11.78,
+    "V_transition_ms": 15.31,
+    "hover_P_bat_W": 588.0,
+    "V_best_range_ms": 16.0,
+    "V_best_endurance_ms": 15.34,
+    "P_cruise_best_range_W": 70.5,
+    "P_cruise_22_W": 112.5,
+    "P_dash_36_W": 336.4,
+    "best_range": {
+     "V_cruise_ms": 16.0,
+     "t_out_cruise_s": 3190.0,
+     "endurance_min": 112.4,
+     "range_km": 107.8,
+     "radius_km": 53.9,
+     "energy_used_Wh": 149.5,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.622,
+     "peak_pack_A": 27.0,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 631.4,
+       "Wh": 5.26,
+       "soc_used": 0.0267
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 428.1,
+       "Wh": 0.95,
+       "soc_used": 0.0048
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 204.4,
+       "Wh": 2.27,
+       "soc_used": 0.0114
+      },
+      "cruise_out": {
+       "t_s": 3190.0,
+       "P_avg_W": 70.5,
+       "Wh": 62.45,
+       "soc_used": 0.3245
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 336.4,
+       "Wh": 5.61,
+       "soc_used": 0.0304
+      },
+      "cruise_back": {
+       "t_s": 3304.8,
+       "P_avg_W": 70.5,
+       "Wh": 64.7,
+       "soc_used": 0.3547
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.001
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 331.0,
+       "Wh": 0.74,
+       "soc_used": 0.0042
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 587.5,
+       "Wh": 7.34,
+       "soc_used": 0.0421
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1987.0,
+     "endurance_min": 71.7,
+     "range_km": 93.6,
+     "radius_km": 46.8,
+     "energy_used_Wh": 149.3,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.622,
+     "peak_pack_A": 27.0,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 631.4,
+       "Wh": 5.26,
+       "soc_used": 0.0267
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 428.1,
+       "Wh": 0.95,
+       "soc_used": 0.0048
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 231.4,
+       "Wh": 2.57,
+       "soc_used": 0.013
+      },
+      "cruise_out": {
+       "t_s": 1986.6,
+       "P_avg_W": 112.5,
+       "Wh": 62.11,
+       "soc_used": 0.3233
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 336.4,
+       "Wh": 5.61,
+       "soc_used": 0.0304
+      },
+      "cruise_back": {
+       "t_s": 2064.7,
+       "P_avg_W": 112.5,
+       "Wh": 64.55,
+       "soc_used": 0.3545
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.001
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 331.0,
+       "Wh": 0.74,
+       "soc_used": 0.0042
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 587.5,
+       "Wh": 7.34,
+       "soc_used": 0.0421
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 15.34,
+     "endurance_min": 119.9,
+     "range_km": 109.1
+    }
+   }
+  },
+  "conservative": {
+   "liion_6s2p_p45b": {
+    "label": "Li-ion 6S2P P45B",
+    "drag_mode": "conservative",
+    "battery_mass_g": 900.0,
+    "auw_kg": 2.54,
+    "Wh_nom": 199.8,
+    "Vs_ms": 11.24,
+    "V_transition_ms": 14.61,
+    "hover_P_bat_W": 512.0,
+    "V_best_range_ms": 14.62,
+    "V_best_endurance_ms": 14.64,
+    "P_cruise_best_range_W": 69.2,
+    "P_cruise_22_W": 145.9,
+    "P_dash_36_W": 519.4,
+    "best_range": {
+     "V_cruise_ms": 14.62,
+     "t_out_cruise_s": 3528.0,
+     "endurance_min": 123.9,
+     "range_km": 108.8,
+     "radius_km": 54.4,
+     "energy_used_Wh": 161.6,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.174,
+     "peak_pack_A": 32.0,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 549.8,
+       "Wh": 4.58,
+       "soc_used": 0.0215
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 396.1,
+       "Wh": 0.88,
+       "soc_used": 0.0041
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 196.6,
+       "Wh": 2.18,
+       "soc_used": 0.0099
+      },
+      "cruise_out": {
+       "t_s": 3528.0,
+       "P_avg_W": 69.2,
+       "Wh": 67.81,
+       "soc_used": 0.3177
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 519.4,
+       "Wh": 8.66,
+       "soc_used": 0.0447
+      },
+      "cruise_back": {
+       "t_s": 3655.4,
+       "P_avg_W": 69.2,
+       "Wh": 70.26,
+       "soc_used": 0.3603
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.001
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 307.9,
+       "Wh": 0.68,
+       "soc_used": 0.0039
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 511.8,
+       "Wh": 6.4,
+       "soc_used": 0.037
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1628.0,
+     "endurance_min": 59.7,
+     "range_km": 77.8,
+     "radius_km": 38.9,
+     "energy_used_Wh": 160.4,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.174,
+     "peak_pack_A": 32.0,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 549.8,
+       "Wh": 4.58,
+       "soc_used": 0.0215
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 396.1,
+       "Wh": 0.88,
+       "soc_used": 0.0041
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 258.1,
+       "Wh": 2.87,
+       "soc_used": 0.0131
+      },
+      "cruise_out": {
+       "t_s": 1627.5,
+       "P_avg_W": 145.9,
+       "Wh": 65.95,
+       "soc_used": 0.3114
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 519.4,
+       "Wh": 8.66,
+       "soc_used": 0.0446
+      },
+      "cruise_back": {
+       "t_s": 1705.6,
+       "P_avg_W": 145.9,
+       "Wh": 69.11,
+       "soc_used": 0.3574
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 79.2,
+       "Wh": 1.32,
+       "soc_used": 0.0071
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 307.9,
+       "Wh": 0.68,
+       "soc_used": 0.0039
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 511.8,
+       "Wh": 6.4,
+       "soc_used": 0.037
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.64,
+     "endurance_min": 130.7,
+     "range_km": 113.5
+    }
+   },
+   "liion_6s2p_p50b": {
+    "label": "Li-ion 6S2P P50B",
+    "drag_mode": "conservative",
+    "battery_mass_g": 900.0,
+    "auw_kg": 2.54,
+    "Wh_nom": 222.0,
+    "Vs_ms": 11.24,
+    "V_transition_ms": 14.61,
+    "hover_P_bat_W": 512.0,
+    "V_best_range_ms": 14.62,
+    "V_best_endurance_ms": 14.64,
+    "P_cruise_best_range_W": 69.2,
+    "P_cruise_22_W": 145.9,
+    "P_dash_36_W": 519.4,
+    "best_range": {
+     "V_cruise_ms": 14.62,
+     "t_out_cruise_s": 4003.0,
+     "endurance_min": 139.7,
+     "range_km": 122.7,
+     "radius_km": 61.3,
+     "energy_used_Wh": 179.9,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.189,
+     "peak_pack_A": 31.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 549.8,
+       "Wh": 4.58,
+       "soc_used": 0.0193
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 396.1,
+       "Wh": 0.88,
+       "soc_used": 0.0037
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 196.6,
+       "Wh": 2.18,
+       "soc_used": 0.0089
+      },
+      "cruise_out": {
+       "t_s": 4002.8,
+       "P_avg_W": 69.2,
+       "Wh": 76.94,
+       "soc_used": 0.3242
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 519.4,
+       "Wh": 8.66,
+       "soc_used": 0.0401
+      },
+      "cruise_back": {
+       "t_s": 4130.2,
+       "P_avg_W": 69.2,
+       "Wh": 79.39,
+       "soc_used": 0.3664
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0009
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 307.9,
+       "Wh": 0.68,
+       "soc_used": 0.0035
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 511.8,
+       "Wh": 6.4,
+       "soc_used": 0.0331
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1852.0,
+     "endurance_min": 67.2,
+     "range_km": 87.7,
+     "radius_km": 43.8,
+     "energy_used_Wh": 178.6,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.189,
+     "peak_pack_A": 31.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 549.8,
+       "Wh": 4.58,
+       "soc_used": 0.0193
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 396.1,
+       "Wh": 0.88,
+       "soc_used": 0.0037
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 258.1,
+       "Wh": 2.87,
+       "soc_used": 0.0118
+      },
+      "cruise_out": {
+       "t_s": 1851.8,
+       "P_avg_W": 145.9,
+       "Wh": 75.03,
+       "soc_used": 0.3185
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 519.4,
+       "Wh": 8.66,
+       "soc_used": 0.04
+      },
+      "cruise_back": {
+       "t_s": 1929.8,
+       "P_avg_W": 145.9,
+       "Wh": 78.2,
+       "soc_used": 0.3637
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 79.2,
+       "Wh": 1.32,
+       "soc_used": 0.0064
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 307.9,
+       "Wh": 0.68,
+       "soc_used": 0.0035
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 511.8,
+       "Wh": 6.4,
+       "soc_used": 0.0331
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.64,
+     "endurance_min": 146.5,
+     "range_km": 127.4
+    }
+   },
+   "liion_6s3p_p45b": {
+    "label": "Li-ion 6S3P P45B",
+    "drag_mode": "conservative",
+    "battery_mass_g": 1350.0,
+    "auw_kg": 2.99,
+    "Wh_nom": 299.7,
+    "Vs_ms": 12.19,
+    "V_transition_ms": 15.85,
+    "hover_P_bat_W": 651.0,
+    "V_best_range_ms": 15.88,
+    "V_best_endurance_ms": 15.88,
+    "P_cruise_best_range_W": 84.0,
+    "P_cruise_22_W": 150.3,
+    "P_dash_36_W": 522.1,
+    "best_range": {
+     "V_cruise_ms": 15.88,
+     "t_out_cruise_s": 4569.0,
+     "endurance_min": 158.4,
+     "range_km": 150.8,
+     "radius_km": 75.4,
+     "energy_used_Wh": 243.4,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.201,
+     "peak_pack_A": 40.4,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 699.5,
+       "Wh": 5.83,
+       "soc_used": 0.0181
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 513.0,
+       "Wh": 1.14,
+       "soc_used": 0.0035
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 233.2,
+       "Wh": 2.59,
+       "soc_used": 0.0078
+      },
+      "cruise_out": {
+       "t_s": 4569.3,
+       "P_avg_W": 84.0,
+       "Wh": 106.63,
+       "soc_used": 0.3328
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 522.1,
+       "Wh": 8.7,
+       "soc_used": 0.0294
+      },
+      "cruise_back": {
+       "t_s": 4685.1,
+       "P_avg_W": 84.0,
+       "Wh": 109.33,
+       "soc_used": 0.3733
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 388.9,
+       "Wh": 0.86,
+       "soc_used": 0.0032
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 650.7,
+       "Wh": 8.13,
+       "soc_used": 0.0311
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 2514.0,
+     "endurance_min": 89.3,
+     "range_km": 116.8,
+     "radius_km": 58.4,
+     "energy_used_Wh": 242.3,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.201,
+     "peak_pack_A": 40.4,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 699.5,
+       "Wh": 5.83,
+       "soc_used": 0.0181
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 513.0,
+       "Wh": 1.14,
+       "soc_used": 0.0035
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 284.5,
+       "Wh": 3.16,
+       "soc_used": 0.0096
+      },
+      "cruise_out": {
+       "t_s": 2514.4,
+       "P_avg_W": 150.3,
+       "Wh": 104.99,
+       "soc_used": 0.3292
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 522.1,
+       "Wh": 8.7,
+       "soc_used": 0.0294
+      },
+      "cruise_back": {
+       "t_s": 2592.5,
+       "P_avg_W": 150.3,
+       "Wh": 108.25,
+       "soc_used": 0.3716
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 71.9,
+       "Wh": 1.2,
+       "soc_used": 0.0043
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 388.9,
+       "Wh": 0.86,
+       "soc_used": 0.0032
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 650.7,
+       "Wh": 8.13,
+       "soc_used": 0.0311
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 15.88,
+     "endurance_min": 163.9,
+     "range_km": 154.8
+    }
+   },
+   "liion_6s3p_p50b": {
+    "label": "Li-ion 6S3P P50B",
+    "drag_mode": "conservative",
+    "battery_mass_g": 1350.0,
+    "auw_kg": 2.99,
+    "Wh_nom": 333.0,
+    "Vs_ms": 12.19,
+    "V_transition_ms": 15.85,
+    "hover_P_bat_W": 651.0,
+    "V_best_range_ms": 15.88,
+    "V_best_endurance_ms": 15.88,
+    "P_cruise_best_range_W": 84.0,
+    "P_cruise_22_W": 150.3,
+    "P_dash_36_W": 522.1,
+    "best_range": {
+     "V_cruise_ms": 15.88,
+     "t_out_cruise_s": 5155.0,
+     "endurance_min": 178.0,
+     "range_km": 169.4,
+     "radius_km": 84.7,
+     "energy_used_Wh": 270.7,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.212,
+     "peak_pack_A": 40.2,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 699.5,
+       "Wh": 5.83,
+       "soc_used": 0.0162
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 513.0,
+       "Wh": 1.14,
+       "soc_used": 0.0032
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 233.2,
+       "Wh": 2.59,
+       "soc_used": 0.007
+      },
+      "cruise_out": {
+       "t_s": 5155.2,
+       "P_avg_W": 84.0,
+       "Wh": 120.3,
+       "soc_used": 0.3378
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 522.1,
+       "Wh": 8.7,
+       "soc_used": 0.0264
+      },
+      "cruise_back": {
+       "t_s": 5271.0,
+       "P_avg_W": 84.0,
+       "Wh": 123.0,
+       "soc_used": 0.378
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 388.9,
+       "Wh": 0.86,
+       "soc_used": 0.0029
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 650.7,
+       "Wh": 8.13,
+       "soc_used": 0.0279
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 2841.0,
+     "endurance_min": 100.2,
+     "range_km": 131.2,
+     "radius_km": 65.6,
+     "energy_used_Wh": 269.5,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.213,
+     "peak_pack_A": 40.2,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 699.5,
+       "Wh": 5.83,
+       "soc_used": 0.0162
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 513.0,
+       "Wh": 1.14,
+       "soc_used": 0.0032
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 284.5,
+       "Wh": 3.16,
+       "soc_used": 0.0086
+      },
+      "cruise_out": {
+       "t_s": 2840.8,
+       "P_avg_W": 150.3,
+       "Wh": 118.61,
+       "soc_used": 0.3345
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 522.1,
+       "Wh": 8.7,
+       "soc_used": 0.0264
+      },
+      "cruise_back": {
+       "t_s": 2918.9,
+       "P_avg_W": 150.3,
+       "Wh": 121.87,
+       "soc_used": 0.3764
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 71.9,
+       "Wh": 1.2,
+       "soc_used": 0.0038
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 388.9,
+       "Wh": 0.86,
+       "soc_used": 0.0029
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 650.7,
+       "Wh": 8.13,
+       "soc_used": 0.0279
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 15.88,
+     "endurance_min": 183.4,
+     "range_km": 173.4
+    }
+   },
+   "lipo_6s_5000": {
+    "label": "LiPo 6S 5000",
+    "drag_mode": "conservative",
+    "battery_mass_g": 750,
+    "auw_kg": 2.39,
+    "Wh_nom": 115.5,
+    "Vs_ms": 10.9,
+    "V_transition_ms": 14.17,
+    "hover_P_bat_W": 468.0,
+    "V_best_range_ms": 14.19,
+    "V_best_endurance_ms": 14.2,
+    "P_cruise_best_range_W": 64.5,
+    "P_cruise_22_W": 144.6,
+    "P_dash_36_W": 518.6,
+    "best_range": {
+     "V_cruise_ms": 14.19,
+     "t_out_cruise_s": 1910.0,
+     "endurance_min": 70.0,
+     "range_km": 59.7,
+     "radius_km": 29.9,
+     "energy_used_Wh": 93.2,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.618,
+     "peak_pack_A": 27.4,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 502.9,
+       "Wh": 4.19,
+       "soc_used": 0.0341
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 360.2,
+       "Wh": 0.8,
+       "soc_used": 0.0065
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 184.8,
+       "Wh": 2.05,
+       "soc_used": 0.0166
+      },
+      "cruise_out": {
+       "t_s": 1909.6,
+       "P_avg_W": 64.5,
+       "Wh": 34.23,
+       "soc_used": 0.2845
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 518.6,
+       "Wh": 8.64,
+       "soc_used": 0.0759
+      },
+      "cruise_back": {
+       "t_s": 2041.5,
+       "P_avg_W": 64.5,
+       "Wh": 36.59,
+       "soc_used": 0.3213
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0016
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 282.5,
+       "Wh": 0.63,
+       "soc_used": 0.0057
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 468.3,
+       "Wh": 5.85,
+       "soc_used": 0.0537
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 816.0,
+     "endurance_min": 32.7,
+     "range_km": 42.1,
+     "radius_km": 21.0,
+     "energy_used_Wh": 92.9,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.618,
+     "peak_pack_A": 27.4,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 502.9,
+       "Wh": 4.19,
+       "soc_used": 0.0341
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 360.2,
+       "Wh": 0.8,
+       "soc_used": 0.0065
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 249.6,
+       "Wh": 2.77,
+       "soc_used": 0.0225
+      },
+      "cruise_out": {
+       "t_s": 815.7,
+       "P_avg_W": 144.6,
+       "Wh": 32.75,
+       "soc_used": 0.2733
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 518.6,
+       "Wh": 8.64,
+       "soc_used": 0.0758
+      },
+      "cruise_back": {
+       "t_s": 893.7,
+       "P_avg_W": 144.6,
+       "Wh": 35.89,
+       "soc_used": 0.3161
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 81.7,
+       "Wh": 1.36,
+       "soc_used": 0.0122
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 282.5,
+       "Wh": 0.63,
+       "soc_used": 0.0057
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 468.3,
+       "Wh": 5.85,
+       "soc_used": 0.0537
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.2,
+     "endurance_min": 77.2,
+     "range_km": 64.5
+    }
+   },
+   "lipo_6s_8000": {
+    "label": "LiPo 6S 8000",
+    "drag_mode": "conservative",
+    "battery_mass_g": 1150,
+    "auw_kg": 2.79,
+    "Wh_nom": 184.8,
+    "Vs_ms": 11.78,
+    "V_transition_ms": 15.31,
+    "hover_P_bat_W": 588.0,
+    "V_best_range_ms": 15.34,
+    "V_best_endurance_ms": 15.34,
+    "P_cruise_best_range_W": 77.3,
+    "P_cruise_22_W": 148.2,
+    "P_dash_36_W": 520.8,
+    "best_range": {
+     "V_cruise_ms": 15.34,
+     "t_out_cruise_s": 2818.0,
+     "endurance_min": 100.1,
+     "range_km": 92.1,
+     "radius_km": 46.1,
+     "energy_used_Wh": 149.4,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.622,
+     "peak_pack_A": 34.7,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 631.4,
+       "Wh": 5.26,
+       "soc_used": 0.0267
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 459.4,
+       "Wh": 1.02,
+       "soc_used": 0.0052
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 216.8,
+       "Wh": 2.41,
+       "soc_used": 0.0121
+      },
+      "cruise_out": {
+       "t_s": 2818.0,
+       "P_avg_W": 77.3,
+       "Wh": 60.55,
+       "soc_used": 0.3145
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 520.8,
+       "Wh": 8.68,
+       "soc_used": 0.0474
+      },
+      "cruise_back": {
+       "t_s": 2938.6,
+       "P_avg_W": 77.3,
+       "Wh": 63.14,
+       "soc_used": 0.3464
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.001
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 352.1,
+       "Wh": 0.78,
+       "soc_used": 0.0045
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 587.5,
+       "Wh": 7.34,
+       "soc_used": 0.0421
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1438.0,
+     "endurance_min": 53.4,
+     "range_km": 69.5,
+     "radius_km": 34.7,
+     "energy_used_Wh": 149.0,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.622,
+     "peak_pack_A": 34.7,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 631.4,
+       "Wh": 5.26,
+       "soc_used": 0.0267
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 459.4,
+       "Wh": 1.02,
+       "soc_used": 0.0052
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 272.6,
+       "Wh": 3.03,
+       "soc_used": 0.0153
+      },
+      "cruise_out": {
+       "t_s": 1438.4,
+       "P_avg_W": 148.2,
+       "Wh": 59.23,
+       "soc_used": 0.3084
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 520.8,
+       "Wh": 8.68,
+       "soc_used": 0.0474
+      },
+      "cruise_back": {
+       "t_s": 1516.4,
+       "P_avg_W": 148.2,
+       "Wh": 62.44,
+       "soc_used": 0.3434
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 75.0,
+       "Wh": 1.25,
+       "soc_used": 0.007
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 352.1,
+       "Wh": 0.78,
+       "soc_used": 0.0045
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 587.5,
+       "Wh": 7.34,
+       "soc_used": 0.0421
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 15.34,
+     "endurance_min": 106.0,
+     "range_km": 96.3
+    }
+   }
+  },
+  "pessimistic": {
+   "liion_6s2p_p45b": {
+    "label": "Li-ion 6S2P P45B",
+    "drag_mode": "pessimistic",
+    "battery_mass_g": 900.0,
+    "auw_kg": 2.54,
+    "Wh_nom": 199.8,
+    "Vs_ms": 11.24,
+    "V_transition_ms": 14.61,
+    "hover_P_bat_W": 512.0,
+    "V_best_range_ms": 14.62,
+    "V_best_endurance_ms": 14.64,
+    "P_cruise_best_range_W": 87.4,
+    "P_cruise_22_W": 189.1,
+    "P_dash_36_W": 691.2,
+    "best_range": {
+     "V_cruise_ms": 14.62,
+     "t_out_cruise_s": 2694.0,
+     "endurance_min": 96.1,
+     "range_km": 84.4,
+     "radius_km": 42.2,
+     "energy_used_Wh": 160.9,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.141,
+     "peak_pack_A": 35.4,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 549.8,
+       "Wh": 4.58,
+       "soc_used": 0.0215
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 423.2,
+       "Wh": 0.94,
+       "soc_used": 0.0044
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 236.7,
+       "Wh": 2.63,
+       "soc_used": 0.012
+      },
+      "cruise_out": {
+       "t_s": 2693.8,
+       "P_avg_W": 87.4,
+       "Wh": 65.43,
+       "soc_used": 0.3069
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 691.2,
+       "Wh": 11.52,
+       "soc_used": 0.0608
+      },
+      "cruise_back": {
+       "t_s": 2821.2,
+       "P_avg_W": 87.4,
+       "Wh": 68.52,
+       "soc_used": 0.3525
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.001
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 319.5,
+       "Wh": 0.71,
+       "soc_used": 0.004
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 511.8,
+       "Wh": 6.4,
+       "soc_used": 0.037
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1197.0,
+     "endurance_min": 45.4,
+     "range_km": 58.8,
+     "radius_km": 29.4,
+     "energy_used_Wh": 159.4,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.14,
+     "peak_pack_A": 35.4,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 549.8,
+       "Wh": 4.58,
+       "soc_used": 0.0215
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 423.2,
+       "Wh": 0.94,
+       "soc_used": 0.0044
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 321.0,
+       "Wh": 3.57,
+       "soc_used": 0.0164
+      },
+      "cruise_out": {
+       "t_s": 1196.5,
+       "P_avg_W": 189.1,
+       "Wh": 62.86,
+       "soc_used": 0.2979
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 691.2,
+       "Wh": 11.52,
+       "soc_used": 0.0608
+      },
+      "cruise_back": {
+       "t_s": 1274.6,
+       "P_avg_W": 189.1,
+       "Wh": 66.96,
+       "soc_used": 0.3483
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 110.1,
+       "Wh": 1.83,
+       "soc_used": 0.0099
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 319.5,
+       "Wh": 0.71,
+       "soc_used": 0.004
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 511.8,
+       "Wh": 6.4,
+       "soc_used": 0.037
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.64,
+     "endurance_min": 103.5,
+     "range_km": 89.7
+    }
+   },
+   "liion_6s2p_p50b": {
+    "label": "Li-ion 6S2P P50B",
+    "drag_mode": "pessimistic",
+    "battery_mass_g": 900.0,
+    "auw_kg": 2.54,
+    "Wh_nom": 222.0,
+    "Vs_ms": 11.24,
+    "V_transition_ms": 14.61,
+    "hover_P_bat_W": 512.0,
+    "V_best_range_ms": 14.62,
+    "V_best_endurance_ms": 14.64,
+    "P_cruise_best_range_W": 87.4,
+    "P_cruise_22_W": 189.1,
+    "P_dash_36_W": 691.2,
+    "best_range": {
+     "V_cruise_ms": 14.62,
+     "t_out_cruise_s": 3070.0,
+     "endurance_min": 108.6,
+     "range_km": 95.4,
+     "radius_km": 47.7,
+     "energy_used_Wh": 179.2,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.157,
+     "peak_pack_A": 35.2,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 549.8,
+       "Wh": 4.58,
+       "soc_used": 0.0193
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 423.2,
+       "Wh": 0.94,
+       "soc_used": 0.004
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 236.7,
+       "Wh": 2.63,
+       "soc_used": 0.0108
+      },
+      "cruise_out": {
+       "t_s": 3069.7,
+       "P_avg_W": 87.4,
+       "Wh": 74.56,
+       "soc_used": 0.3145
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 691.2,
+       "Wh": 11.52,
+       "soc_used": 0.0545
+      },
+      "cruise_back": {
+       "t_s": 3197.2,
+       "P_avg_W": 87.4,
+       "Wh": 77.65,
+       "soc_used": 0.3594
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0009
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 319.5,
+       "Wh": 0.71,
+       "soc_used": 0.0036
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 511.8,
+       "Wh": 6.4,
+       "soc_used": 0.0331
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1369.0,
+     "endurance_min": 51.1,
+     "range_km": 66.4,
+     "radius_km": 33.2,
+     "energy_used_Wh": 177.5,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.157,
+     "peak_pack_A": 35.2,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 549.8,
+       "Wh": 4.58,
+       "soc_used": 0.0193
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 423.2,
+       "Wh": 0.94,
+       "soc_used": 0.004
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 321.0,
+       "Wh": 3.57,
+       "soc_used": 0.0148
+      },
+      "cruise_out": {
+       "t_s": 1369.0,
+       "P_avg_W": 189.1,
+       "Wh": 71.92,
+       "soc_used": 0.3064
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 691.2,
+       "Wh": 11.52,
+       "soc_used": 0.0544
+      },
+      "cruise_back": {
+       "t_s": 1447.1,
+       "P_avg_W": 189.1,
+       "Wh": 76.03,
+       "soc_used": 0.3556
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 110.1,
+       "Wh": 1.83,
+       "soc_used": 0.0089
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 319.5,
+       "Wh": 0.71,
+       "soc_used": 0.0036
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 511.8,
+       "Wh": 6.4,
+       "soc_used": 0.0331
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.64,
+     "endurance_min": 116.0,
+     "range_km": 100.6
+    }
+   },
+   "liion_6s3p_p45b": {
+    "label": "Li-ion 6S3P P45B",
+    "drag_mode": "pessimistic",
+    "battery_mass_g": 1350.0,
+    "auw_kg": 2.99,
+    "Wh_nom": 299.7,
+    "Vs_ms": 12.19,
+    "V_transition_ms": 15.85,
+    "hover_P_bat_W": 651.0,
+    "V_best_range_ms": 15.88,
+    "V_best_endurance_ms": 15.88,
+    "P_cruise_best_range_W": 107.1,
+    "P_cruise_22_W": 195.0,
+    "P_dash_36_W": 695.0,
+    "best_range": {
+     "V_cruise_ms": 15.88,
+     "t_out_cruise_s": 3499.0,
+     "endurance_min": 122.8,
+     "range_km": 116.8,
+     "radius_km": 58.4,
+     "energy_used_Wh": 242.7,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.17,
+     "peak_pack_A": 45.5,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 699.5,
+       "Wh": 5.83,
+       "soc_used": 0.0181
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 549.5,
+       "Wh": 1.22,
+       "soc_used": 0.0038
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 282.0,
+       "Wh": 3.13,
+       "soc_used": 0.0095
+      },
+      "cruise_out": {
+       "t_s": 3499.5,
+       "P_avg_W": 107.1,
+       "Wh": 104.13,
+       "soc_used": 0.3254
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 695.0,
+       "Wh": 11.58,
+       "soc_used": 0.0397
+      },
+      "cruise_back": {
+       "t_s": 3615.3,
+       "P_avg_W": 107.1,
+       "Wh": 107.58,
+       "soc_used": 0.3683
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 403.7,
+       "Wh": 0.9,
+       "soc_used": 0.0034
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 650.7,
+       "Wh": 8.13,
+       "soc_used": 0.0311
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1880.0,
+     "endurance_min": 68.1,
+     "range_km": 88.9,
+     "radius_km": 44.5,
+     "energy_used_Wh": 241.2,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.17,
+     "peak_pack_A": 45.5,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 699.5,
+       "Wh": 5.83,
+       "soc_used": 0.0181
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 549.5,
+       "Wh": 1.22,
+       "soc_used": 0.0038
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 353.1,
+       "Wh": 3.92,
+       "soc_used": 0.012
+      },
+      "cruise_out": {
+       "t_s": 1879.8,
+       "P_avg_W": 195.0,
+       "Wh": 101.84,
+       "soc_used": 0.3203
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 695.0,
+       "Wh": 11.58,
+       "soc_used": 0.0397
+      },
+      "cruise_back": {
+       "t_s": 1957.8,
+       "P_avg_W": 195.0,
+       "Wh": 106.07,
+       "soc_used": 0.3656
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 102.2,
+       "Wh": 1.7,
+       "soc_used": 0.0061
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 403.7,
+       "Wh": 0.9,
+       "soc_used": 0.0034
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 650.7,
+       "Wh": 8.13,
+       "soc_used": 0.0311
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 15.88,
+     "endurance_min": 128.6,
+     "range_km": 121.2
+    }
+   },
+   "liion_6s3p_p50b": {
+    "label": "Li-ion 6S3P P50B",
+    "drag_mode": "pessimistic",
+    "battery_mass_g": 1350.0,
+    "auw_kg": 2.99,
+    "Wh_nom": 333.0,
+    "Vs_ms": 12.19,
+    "V_transition_ms": 15.85,
+    "hover_P_bat_W": 651.0,
+    "V_best_range_ms": 15.88,
+    "V_best_endurance_ms": 15.88,
+    "P_cruise_best_range_W": 107.1,
+    "P_cruise_22_W": 195.0,
+    "P_dash_36_W": 695.0,
+    "best_range": {
+     "V_cruise_ms": 15.88,
+     "t_out_cruise_s": 3959.0,
+     "endurance_min": 138.1,
+     "range_km": 131.4,
+     "radius_km": 65.7,
+     "energy_used_Wh": 270.0,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.184,
+     "peak_pack_A": 45.3,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 699.5,
+       "Wh": 5.83,
+       "soc_used": 0.0162
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 549.5,
+       "Wh": 1.22,
+       "soc_used": 0.0034
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 282.0,
+       "Wh": 3.13,
+       "soc_used": 0.0085
+      },
+      "cruise_out": {
+       "t_s": 3958.8,
+       "P_avg_W": 107.1,
+       "Wh": 117.8,
+       "soc_used": 0.3312
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 695.0,
+       "Wh": 11.58,
+       "soc_used": 0.0357
+      },
+      "cruise_back": {
+       "t_s": 4074.6,
+       "P_avg_W": 107.1,
+       "Wh": 121.25,
+       "soc_used": 0.3735
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 403.7,
+       "Wh": 0.9,
+       "soc_used": 0.003
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 650.7,
+       "Wh": 8.13,
+       "soc_used": 0.0279
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 2131.0,
+     "endurance_min": 76.5,
+     "range_km": 100.0,
+     "radius_km": 50.0,
+     "energy_used_Wh": 268.4,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.184,
+     "peak_pack_A": 45.3,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 699.5,
+       "Wh": 5.83,
+       "soc_used": 0.0162
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 549.5,
+       "Wh": 1.22,
+       "soc_used": 0.0034
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 353.1,
+       "Wh": 3.92,
+       "soc_used": 0.0107
+      },
+      "cruise_out": {
+       "t_s": 2131.1,
+       "P_avg_W": 195.0,
+       "Wh": 115.45,
+       "soc_used": 0.3265
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 695.0,
+       "Wh": 11.58,
+       "soc_used": 0.0356
+      },
+      "cruise_back": {
+       "t_s": 2209.1,
+       "P_avg_W": 195.0,
+       "Wh": 119.68,
+       "soc_used": 0.3711
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 102.2,
+       "Wh": 1.7,
+       "soc_used": 0.0055
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 403.7,
+       "Wh": 0.9,
+       "soc_used": 0.003
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 650.7,
+       "Wh": 8.13,
+       "soc_used": 0.0279
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 15.88,
+     "endurance_min": 143.9,
+     "range_km": 135.7
+    }
+   },
+   "lipo_6s_5000": {
+    "label": "LiPo 6S 5000",
+    "drag_mode": "pessimistic",
+    "battery_mass_g": 750,
+    "auw_kg": 2.39,
+    "Wh_nom": 115.5,
+    "Vs_ms": 10.9,
+    "V_transition_ms": 14.17,
+    "hover_P_bat_W": 468.0,
+    "V_best_range_ms": 14.19,
+    "V_best_endurance_ms": 14.2,
+    "P_cruise_best_range_W": 81.2,
+    "P_cruise_22_W": 187.4,
+    "P_dash_36_W": 690.1,
+    "best_range": {
+     "V_cruise_ms": 14.19,
+     "t_out_cruise_s": 1424.0,
+     "endurance_min": 53.8,
+     "range_km": 45.9,
+     "radius_km": 23.0,
+     "energy_used_Wh": 92.9,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.614,
+     "peak_pack_A": 30.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 502.9,
+       "Wh": 4.19,
+       "soc_used": 0.0341
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 384.5,
+       "Wh": 0.85,
+       "soc_used": 0.007
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 222.0,
+       "Wh": 2.47,
+       "soc_used": 0.02
+      },
+      "cruise_out": {
+       "t_s": 1423.8,
+       "P_avg_W": 81.2,
+       "Wh": 32.13,
+       "soc_used": 0.267
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 690.1,
+       "Wh": 11.5,
+       "soc_used": 0.1019
+      },
+      "cruise_back": {
+       "t_s": 1555.7,
+       "P_avg_W": 81.2,
+       "Wh": 35.11,
+       "soc_used": 0.3087
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0016
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 293.1,
+       "Wh": 0.65,
+       "soc_used": 0.0059
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 468.3,
+       "Wh": 5.85,
+       "soc_used": 0.0537
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 578.0,
+     "endurance_min": 24.7,
+     "range_km": 31.6,
+     "radius_km": 15.8,
+     "energy_used_Wh": 92.6,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.614,
+     "peak_pack_A": 30.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 502.9,
+       "Wh": 4.19,
+       "soc_used": 0.0341
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 384.5,
+       "Wh": 0.85,
+       "soc_used": 0.007
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 310.8,
+       "Wh": 3.45,
+       "soc_used": 0.0281
+      },
+      "cruise_out": {
+       "t_s": 577.7,
+       "P_avg_W": 187.4,
+       "Wh": 30.07,
+       "soc_used": 0.2511
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 690.1,
+       "Wh": 11.5,
+       "soc_used": 0.1018
+      },
+      "cruise_back": {
+       "t_s": 655.7,
+       "P_avg_W": 187.4,
+       "Wh": 34.13,
+       "soc_used": 0.3014
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 112.9,
+       "Wh": 1.88,
+       "soc_used": 0.0168
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 293.1,
+       "Wh": 0.65,
+       "soc_used": 0.0059
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 468.3,
+       "Wh": 5.85,
+       "soc_used": 0.0537
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.2,
+     "endurance_min": 61.5,
+     "range_km": 51.2
+    }
+   },
+   "lipo_6s_8000": {
+    "label": "LiPo 6S 8000",
+    "drag_mode": "pessimistic",
+    "battery_mass_g": 1150,
+    "auw_kg": 2.79,
+    "Wh_nom": 184.8,
+    "Vs_ms": 11.78,
+    "V_transition_ms": 15.31,
+    "hover_P_bat_W": 588.0,
+    "V_best_range_ms": 15.34,
+    "V_best_endurance_ms": 15.34,
+    "P_cruise_best_range_W": 98.3,
+    "P_cruise_22_W": 192.3,
+    "P_dash_36_W": 693.2,
+    "best_range": {
+     "V_cruise_ms": 15.34,
+     "t_out_cruise_s": 2138.0,
+     "endurance_min": 77.4,
+     "range_km": 71.2,
+     "radius_km": 35.6,
+     "energy_used_Wh": 149.1,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.614,
+     "peak_pack_A": 38.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 631.4,
+       "Wh": 5.26,
+       "soc_used": 0.0267
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 491.5,
+       "Wh": 1.09,
+       "soc_used": 0.0056
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 261.7,
+       "Wh": 2.91,
+       "soc_used": 0.0147
+      },
+      "cruise_out": {
+       "t_s": 2137.7,
+       "P_avg_W": 98.3,
+       "Wh": 58.35,
+       "soc_used": 0.3032
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 693.2,
+       "Wh": 11.55,
+       "soc_used": 0.0635
+      },
+      "cruise_back": {
+       "t_s": 2258.2,
+       "P_avg_W": 98.3,
+       "Wh": 61.64,
+       "soc_used": 0.3386
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.001
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 365.4,
+       "Wh": 0.81,
+       "soc_used": 0.0046
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 587.5,
+       "Wh": 7.34,
+       "soc_used": 0.0421
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1057.0,
+     "endurance_min": 40.7,
+     "range_km": 52.7,
+     "radius_km": 26.4,
+     "energy_used_Wh": 148.7,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.614,
+     "peak_pack_A": 38.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 631.4,
+       "Wh": 5.26,
+       "soc_used": 0.0267
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 491.5,
+       "Wh": 1.09,
+       "soc_used": 0.0056
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 338.6,
+       "Wh": 3.76,
+       "soc_used": 0.0191
+      },
+      "cruise_out": {
+       "t_s": 1057.5,
+       "P_avg_W": 192.3,
+       "Wh": 56.48,
+       "soc_used": 0.2944
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 693.2,
+       "Wh": 11.55,
+       "soc_used": 0.0634
+      },
+      "cruise_back": {
+       "t_s": 1135.5,
+       "P_avg_W": 192.3,
+       "Wh": 60.65,
+       "soc_used": 0.3342
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 105.6,
+       "Wh": 1.76,
+       "soc_used": 0.0098
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 365.4,
+       "Wh": 0.81,
+       "soc_used": 0.0046
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 587.5,
+       "Wh": 7.34,
+       "soc_used": 0.0421
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 15.34,
+     "endurance_min": 83.7,
+     "range_km": 75.7
+    }
+   }
+  },
+  "aero_margin60g": {
+   "liion_6s2p_p45b": {
+    "label": "Li-ion 6S2P P45B",
+    "drag_mode": "aero_margin60g",
+    "battery_mass_g": 900.0,
+    "auw_kg": 2.6,
+    "Wh_nom": 199.8,
+    "Vs_ms": 11.37,
+    "V_transition_ms": 14.78,
+    "hover_P_bat_W": 530.0,
+    "V_best_range_ms": 16.0,
+    "V_best_endurance_ms": 14.8,
+    "P_cruise_best_range_W": 67.6,
+    "P_cruise_22_W": 110.8,
+    "P_dash_36_W": 335.5,
+    "best_range": {
+     "V_cruise_ms": 16.0,
+     "t_out_cruise_s": 3702.0,
+     "endurance_min": 129.5,
+     "range_km": 124.2,
+     "radius_km": 62.1,
+     "energy_used_Wh": 161.9,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.174,
+     "peak_pack_A": 27.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 569.0,
+       "Wh": 4.74,
+       "soc_used": 0.0223
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 381.9,
+       "Wh": 0.85,
+       "soc_used": 0.0039
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 190.8,
+       "Wh": 2.12,
+       "soc_used": 0.0096
+      },
+      "cruise_out": {
+       "t_s": 3702.0,
+       "P_avg_W": 67.6,
+       "Wh": 69.5,
+       "soc_used": 0.3259
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 335.5,
+       "Wh": 5.59,
+       "soc_used": 0.0282
+      },
+      "cruise_back": {
+       "t_s": 3816.7,
+       "P_avg_W": 67.6,
+       "Wh": 71.65,
+       "soc_used": 0.367
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.001
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 298.6,
+       "Wh": 0.66,
+       "soc_used": 0.0037
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 529.7,
+       "Wh": 6.62,
+       "soc_used": 0.0384
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 2236.0,
+     "endurance_min": 80.0,
+     "range_km": 104.6,
+     "radius_km": 52.3,
+     "energy_used_Wh": 161.2,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.174,
+     "peak_pack_A": 27.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 569.0,
+       "Wh": 4.74,
+       "soc_used": 0.0223
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 381.9,
+       "Wh": 0.85,
+       "soc_used": 0.0039
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 220.8,
+       "Wh": 2.45,
+       "soc_used": 0.0112
+      },
+      "cruise_out": {
+       "t_s": 2236.4,
+       "P_avg_W": 110.8,
+       "Wh": 68.86,
+       "soc_used": 0.3243
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 335.5,
+       "Wh": 5.59,
+       "soc_used": 0.0282
+      },
+      "cruise_back": {
+       "t_s": 2314.4,
+       "P_avg_W": 110.8,
+       "Wh": 71.26,
+       "soc_used": 0.3669
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.001
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 298.6,
+       "Wh": 0.66,
+       "soc_used": 0.0037
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 529.7,
+       "Wh": 6.62,
+       "soc_used": 0.0384
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.8,
+     "endurance_min": 142.9,
+     "range_km": 125.7
+    }
+   },
+   "liion_6s2p_p50b": {
+    "label": "Li-ion 6S2P P50B",
+    "drag_mode": "aero_margin60g",
+    "battery_mass_g": 900.0,
+    "auw_kg": 2.6,
+    "Wh_nom": 222.0,
+    "Vs_ms": 11.37,
+    "V_transition_ms": 14.78,
+    "hover_P_bat_W": 530.0,
+    "V_best_range_ms": 16.0,
+    "V_best_endurance_ms": 14.8,
+    "P_cruise_best_range_W": 67.6,
+    "P_cruise_22_W": 110.8,
+    "P_dash_36_W": 335.5,
+    "best_range": {
+     "V_cruise_ms": 16.0,
+     "t_out_cruise_s": 4188.0,
+     "endurance_min": 145.7,
+     "range_km": 139.7,
+     "radius_km": 69.9,
+     "energy_used_Wh": 180.2,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.19,
+     "peak_pack_A": 27.7,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 569.0,
+       "Wh": 4.74,
+       "soc_used": 0.02
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 381.9,
+       "Wh": 0.85,
+       "soc_used": 0.0035
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 190.8,
+       "Wh": 2.12,
+       "soc_used": 0.0087
+      },
+      "cruise_out": {
+       "t_s": 4187.8,
+       "P_avg_W": 67.6,
+       "Wh": 78.62,
+       "soc_used": 0.3316
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 335.5,
+       "Wh": 5.59,
+       "soc_used": 0.0253
+      },
+      "cruise_back": {
+       "t_s": 4302.5,
+       "P_avg_W": 67.6,
+       "Wh": 80.78,
+       "soc_used": 0.3723
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0009
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 298.6,
+       "Wh": 0.66,
+       "soc_used": 0.0034
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 529.7,
+       "Wh": 6.62,
+       "soc_used": 0.0344
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 2532.0,
+     "endurance_min": 89.9,
+     "range_km": 117.6,
+     "radius_km": 58.8,
+     "energy_used_Wh": 179.4,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.19,
+     "peak_pack_A": 27.7,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 569.0,
+       "Wh": 4.74,
+       "soc_used": 0.02
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 381.9,
+       "Wh": 0.85,
+       "soc_used": 0.0035
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 220.8,
+       "Wh": 2.45,
+       "soc_used": 0.01
+      },
+      "cruise_out": {
+       "t_s": 2532.0,
+       "P_avg_W": 110.8,
+       "Wh": 77.96,
+       "soc_used": 0.3302
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 335.5,
+       "Wh": 5.59,
+       "soc_used": 0.0253
+      },
+      "cruise_back": {
+       "t_s": 2610.0,
+       "P_avg_W": 110.8,
+       "Wh": 80.36,
+       "soc_used": 0.3723
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0009
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 298.6,
+       "Wh": 0.66,
+       "soc_used": 0.0034
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 529.7,
+       "Wh": 6.62,
+       "soc_used": 0.0344
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.8,
+     "endurance_min": 160.3,
+     "range_km": 141.1
+    }
+   },
+   "liion_6s3p_p45b": {
+    "label": "Li-ion 6S3P P45B",
+    "drag_mode": "aero_margin60g",
+    "battery_mass_g": 1350.0,
+    "auw_kg": 3.05,
+    "Wh_nom": 299.7,
+    "Vs_ms": 12.31,
+    "V_transition_ms": 16.01,
+    "hover_P_bat_W": 670.0,
+    "V_best_range_ms": 17.0,
+    "V_best_endurance_ms": 16.03,
+    "P_cruise_best_range_W": 78.9,
+    "P_cruise_22_W": 115.1,
+    "P_dash_36_W": 337.7,
+    "best_range": {
+     "V_cruise_ms": 17.0,
+     "t_out_cruise_s": 4942.0,
+     "endurance_min": 170.7,
+     "range_km": 173.8,
+     "radius_km": 86.9,
+     "energy_used_Wh": 243.7,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.204,
+     "peak_pack_A": 34.9,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 720.4,
+       "Wh": 6.0,
+       "soc_used": 0.0187
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 495.3,
+       "Wh": 1.1,
+       "soc_used": 0.0034
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 223.8,
+       "Wh": 2.49,
+       "soc_used": 0.0075
+      },
+      "cruise_out": {
+       "t_s": 4942.0,
+       "P_avg_W": 78.9,
+       "Wh": 108.35,
+       "soc_used": 0.3383
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 337.7,
+       "Wh": 5.63,
+       "soc_used": 0.0187
+      },
+      "cruise_back": {
+       "t_s": 5048.8,
+       "P_avg_W": 78.9,
+       "Wh": 110.69,
+       "soc_used": 0.3776
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 377.4,
+       "Wh": 0.84,
+       "soc_used": 0.0031
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 670.1,
+       "Wh": 8.38,
+       "soc_used": 0.0321
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 3373.0,
+     "endurance_min": 117.9,
+     "range_km": 154.6,
+     "radius_km": 77.3,
+     "energy_used_Wh": 243.0,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.204,
+     "peak_pack_A": 34.9,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 720.4,
+       "Wh": 6.0,
+       "soc_used": 0.0187
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 495.3,
+       "Wh": 1.1,
+       "soc_used": 0.0034
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 246.4,
+       "Wh": 2.74,
+       "soc_used": 0.0083
+      },
+      "cruise_out": {
+       "t_s": 3373.0,
+       "P_avg_W": 115.1,
+       "Wh": 107.82,
+       "soc_used": 0.3375
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 337.7,
+       "Wh": 5.63,
+       "soc_used": 0.0187
+      },
+      "cruise_back": {
+       "t_s": 3451.0,
+       "P_avg_W": 115.1,
+       "Wh": 110.32,
+       "soc_used": 0.3775
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 377.4,
+       "Wh": 0.84,
+       "soc_used": 0.0031
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 670.1,
+       "Wh": 8.38,
+       "soc_used": 0.0321
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 16.03,
+     "endurance_min": 183.2,
+     "range_km": 174.8
+    }
+   },
+   "liion_6s3p_p50b": {
+    "label": "Li-ion 6S3P P50B",
+    "drag_mode": "aero_margin60g",
+    "battery_mass_g": 1350.0,
+    "auw_kg": 3.05,
+    "Wh_nom": 333.0,
+    "Vs_ms": 12.31,
+    "V_transition_ms": 16.01,
+    "hover_P_bat_W": 670.0,
+    "V_best_range_ms": 17.0,
+    "V_best_endurance_ms": 16.03,
+    "P_cruise_best_range_W": 78.9,
+    "P_cruise_22_W": 115.1,
+    "P_dash_36_W": 337.7,
+    "best_range": {
+     "V_cruise_ms": 17.0,
+     "t_out_cruise_s": 5565.0,
+     "endurance_min": 191.5,
+     "range_km": 195.0,
+     "radius_km": 97.5,
+     "energy_used_Wh": 271.0,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.218,
+     "peak_pack_A": 34.7,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 720.4,
+       "Wh": 6.0,
+       "soc_used": 0.0168
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 495.3,
+       "Wh": 1.1,
+       "soc_used": 0.0031
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 223.8,
+       "Wh": 2.49,
+       "soc_used": 0.0067
+      },
+      "cruise_out": {
+       "t_s": 5565.3,
+       "P_avg_W": 78.9,
+       "Wh": 122.01,
+       "soc_used": 0.3427
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 337.7,
+       "Wh": 5.63,
+       "soc_used": 0.0168
+      },
+      "cruise_back": {
+       "t_s": 5672.2,
+       "P_avg_W": 78.9,
+       "Wh": 124.35,
+       "soc_used": 0.3818
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 377.4,
+       "Wh": 0.84,
+       "soc_used": 0.0028
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 670.1,
+       "Wh": 8.38,
+       "soc_used": 0.0288
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 3800.0,
+     "endurance_min": 132.1,
+     "range_km": 173.4,
+     "radius_km": 86.7,
+     "energy_used_Wh": 270.3,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.218,
+     "peak_pack_A": 34.7,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 720.4,
+       "Wh": 6.0,
+       "soc_used": 0.0168
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 495.3,
+       "Wh": 1.1,
+       "soc_used": 0.0031
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 246.4,
+       "Wh": 2.74,
+       "soc_used": 0.0074
+      },
+      "cruise_out": {
+       "t_s": 3800.0,
+       "P_avg_W": 115.1,
+       "Wh": 121.47,
+       "soc_used": 0.342
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 337.7,
+       "Wh": 5.63,
+       "soc_used": 0.0168
+      },
+      "cruise_back": {
+       "t_s": 3878.0,
+       "P_avg_W": 115.1,
+       "Wh": 123.97,
+       "soc_used": 0.3817
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 377.4,
+       "Wh": 0.84,
+       "soc_used": 0.0028
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 670.1,
+       "Wh": 8.38,
+       "soc_used": 0.0288
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 16.03,
+     "endurance_min": 205.0,
+     "range_km": 195.9
+    }
+   },
+   "lipo_6s_5000": {
+    "label": "LiPo 6S 5000",
+    "drag_mode": "aero_margin60g",
+    "battery_mass_g": 750,
+    "auw_kg": 2.45,
+    "Wh_nom": 115.5,
+    "Vs_ms": 11.04,
+    "V_transition_ms": 14.35,
+    "hover_P_bat_W": 486.0,
+    "V_best_range_ms": 15.01,
+    "V_best_endurance_ms": 14.38,
+    "P_cruise_best_range_W": 61.1,
+    "P_cruise_22_W": 109.6,
+    "P_dash_36_W": 334.9,
+    "best_range": {
+     "V_cruise_ms": 15.01,
+     "t_out_cruise_s": 2109.0,
+     "endurance_min": 76.5,
+     "range_km": 68.9,
+     "radius_km": 34.4,
+     "energy_used_Wh": 93.3,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.614,
+     "peak_pack_A": 22.4,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 521.5,
+       "Wh": 4.35,
+       "soc_used": 0.0354
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 347.1,
+       "Wh": 0.77,
+       "soc_used": 0.0063
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 179.3,
+       "Wh": 1.99,
+       "soc_used": 0.0161
+      },
+      "cruise_out": {
+       "t_s": 2108.6,
+       "P_avg_W": 61.1,
+       "Wh": 35.81,
+       "soc_used": 0.2981
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 334.9,
+       "Wh": 5.58,
+       "soc_used": 0.0486
+      },
+      "cruise_back": {
+       "t_s": 2232.3,
+       "P_avg_W": 61.1,
+       "Wh": 37.91,
+       "soc_used": 0.3326
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0016
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 273.9,
+       "Wh": 0.61,
+       "soc_used": 0.0055
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 485.5,
+       "Wh": 6.07,
+       "soc_used": 0.0558
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1153.0,
+     "endurance_min": 43.9,
+     "range_km": 56.9,
+     "radius_km": 28.4,
+     "energy_used_Wh": 93.1,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.614,
+     "peak_pack_A": 22.4,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 521.5,
+       "Wh": 4.35,
+       "soc_used": 0.0354
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 347.1,
+       "Wh": 0.77,
+       "soc_used": 0.0063
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 212.6,
+       "Wh": 2.36,
+       "soc_used": 0.0191
+      },
+      "cruise_out": {
+       "t_s": 1152.8,
+       "P_avg_W": 109.6,
+       "Wh": 35.09,
+       "soc_used": 0.2927
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 334.9,
+       "Wh": 5.58,
+       "soc_used": 0.0486
+      },
+      "cruise_back": {
+       "t_s": 1230.8,
+       "P_avg_W": 109.6,
+       "Wh": 37.47,
+       "soc_used": 0.3293
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 48.7,
+       "Wh": 0.81,
+       "soc_used": 0.0072
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 273.9,
+       "Wh": 0.61,
+       "soc_used": 0.0055
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 485.5,
+       "Wh": 6.07,
+       "soc_used": 0.0558
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.38,
+     "endurance_min": 83.7,
+     "range_km": 71.0
+    }
+   },
+   "lipo_6s_8000": {
+    "label": "LiPo 6S 8000",
+    "drag_mode": "aero_margin60g",
+    "battery_mass_g": 1150,
+    "auw_kg": 2.85,
+    "Wh_nom": 184.8,
+    "Vs_ms": 11.9,
+    "V_transition_ms": 15.47,
+    "hover_P_bat_W": 606.0,
+    "V_best_range_ms": 17.0,
+    "V_best_endurance_ms": 15.5,
+    "P_cruise_best_range_W": 76.0,
+    "P_cruise_22_W": 113.1,
+    "P_dash_36_W": 336.7,
+    "best_range": {
+     "V_cruise_ms": 17.0,
+     "t_out_cruise_s": 2945.0,
+     "endurance_min": 104.1,
+     "range_km": 105.9,
+     "radius_km": 52.9,
+     "energy_used_Wh": 149.5,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.619,
+     "peak_pack_A": 27.9,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 651.5,
+       "Wh": 5.43,
+       "soc_used": 0.0276
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 443.2,
+       "Wh": 0.98,
+       "soc_used": 0.005
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 209.7,
+       "Wh": 2.33,
+       "soc_used": 0.0117
+      },
+      "cruise_out": {
+       "t_s": 2944.6,
+       "P_avg_W": 76.0,
+       "Wh": 62.16,
+       "soc_used": 0.3232
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 336.7,
+       "Wh": 5.61,
+       "soc_used": 0.0304
+      },
+      "cruise_back": {
+       "t_s": 3051.5,
+       "P_avg_W": 76.0,
+       "Wh": 64.42,
+       "soc_used": 0.3532
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.001
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 341.5,
+       "Wh": 0.76,
+       "soc_used": 0.0043
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 606.3,
+       "Wh": 7.58,
+       "soc_used": 0.0435
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1968.0,
+     "endurance_min": 71.1,
+     "range_km": 92.8,
+     "radius_km": 46.4,
+     "energy_used_Wh": 149.3,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.619,
+     "peak_pack_A": 27.9,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 651.5,
+       "Wh": 5.43,
+       "soc_used": 0.0276
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 443.2,
+       "Wh": 0.98,
+       "soc_used": 0.005
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 234.8,
+       "Wh": 2.61,
+       "soc_used": 0.0132
+      },
+      "cruise_out": {
+       "t_s": 1968.1,
+       "P_avg_W": 113.1,
+       "Wh": 61.84,
+       "soc_used": 0.3219
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 336.7,
+       "Wh": 5.61,
+       "soc_used": 0.0304
+      },
+      "cruise_back": {
+       "t_s": 2046.2,
+       "P_avg_W": 113.1,
+       "Wh": 64.29,
+       "soc_used": 0.3531
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.001
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 341.5,
+       "Wh": 0.76,
+       "soc_used": 0.0043
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 606.3,
+       "Wh": 7.58,
+       "soc_used": 0.0435
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 15.5,
+     "endurance_min": 116.7,
+     "range_km": 107.3
+    }
+   }
+  },
+  "conservative_margin60g": {
+   "liion_6s2p_p45b": {
+    "label": "Li-ion 6S2P P45B",
+    "drag_mode": "conservative_margin60g",
+    "battery_mass_g": 900.0,
+    "auw_kg": 2.6,
+    "Wh_nom": 199.8,
+    "Vs_ms": 11.37,
+    "V_transition_ms": 14.78,
+    "hover_P_bat_W": 530.0,
+    "V_best_range_ms": 14.81,
+    "V_best_endurance_ms": 14.81,
+    "P_cruise_best_range_W": 71.2,
+    "P_cruise_22_W": 146.4,
+    "P_dash_36_W": 519.7,
+    "best_range": {
+     "V_cruise_ms": 14.81,
+     "t_out_cruise_s": 3413.0,
+     "endurance_min": 120.0,
+     "range_km": 106.7,
+     "radius_km": 53.3,
+     "energy_used_Wh": 161.6,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.164,
+     "peak_pack_A": 33.2,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 569.0,
+       "Wh": 4.74,
+       "soc_used": 0.0223
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 410.9,
+       "Wh": 0.91,
+       "soc_used": 0.0043
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 201.4,
+       "Wh": 2.24,
+       "soc_used": 0.0102
+      },
+      "cruise_out": {
+       "t_s": 3412.8,
+       "P_avg_W": 71.2,
+       "Wh": 67.5,
+       "soc_used": 0.3163
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 519.7,
+       "Wh": 8.66,
+       "soc_used": 0.0447
+      },
+      "cruise_back": {
+       "t_s": 3538.3,
+       "P_avg_W": 71.2,
+       "Wh": 69.98,
+       "soc_used": 0.3589
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.001
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 318.3,
+       "Wh": 0.71,
+       "soc_used": 0.004
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 529.7,
+       "Wh": 6.62,
+       "soc_used": 0.0384
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1615.0,
+     "endurance_min": 59.3,
+     "range_km": 77.2,
+     "radius_km": 38.6,
+     "energy_used_Wh": 160.4,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.164,
+     "peak_pack_A": 33.2,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 569.0,
+       "Wh": 4.74,
+       "soc_used": 0.0223
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 410.9,
+       "Wh": 0.91,
+       "soc_used": 0.0043
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 261.5,
+       "Wh": 2.91,
+       "soc_used": 0.0133
+      },
+      "cruise_out": {
+       "t_s": 1614.7,
+       "P_avg_W": 146.4,
+       "Wh": 65.67,
+       "soc_used": 0.3101
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 519.7,
+       "Wh": 8.66,
+       "soc_used": 0.0447
+      },
+      "cruise_back": {
+       "t_s": 1692.8,
+       "P_avg_W": 146.4,
+       "Wh": 68.85,
+       "soc_used": 0.356
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 78.1,
+       "Wh": 1.3,
+       "soc_used": 0.007
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 318.3,
+       "Wh": 0.71,
+       "soc_used": 0.004
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 529.7,
+       "Wh": 6.62,
+       "soc_used": 0.0384
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.81,
+     "endurance_min": 126.8,
+     "range_km": 111.4
+    }
+   },
+   "liion_6s2p_p50b": {
+    "label": "Li-ion 6S2P P50B",
+    "drag_mode": "conservative_margin60g",
+    "battery_mass_g": 900.0,
+    "auw_kg": 2.6,
+    "Wh_nom": 222.0,
+    "Vs_ms": 11.37,
+    "V_transition_ms": 14.78,
+    "hover_P_bat_W": 530.0,
+    "V_best_range_ms": 14.81,
+    "V_best_endurance_ms": 14.81,
+    "P_cruise_best_range_W": 71.2,
+    "P_cruise_22_W": 146.4,
+    "P_dash_36_W": 519.7,
+    "best_range": {
+     "V_cruise_ms": 14.81,
+     "t_out_cruise_s": 3874.0,
+     "endurance_min": 135.4,
+     "range_km": 120.4,
+     "radius_km": 60.2,
+     "energy_used_Wh": 179.8,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.179,
+     "peak_pack_A": 33.0,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 569.0,
+       "Wh": 4.74,
+       "soc_used": 0.02
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 410.9,
+       "Wh": 0.91,
+       "soc_used": 0.0038
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 201.4,
+       "Wh": 2.24,
+       "soc_used": 0.0092
+      },
+      "cruise_out": {
+       "t_s": 3874.3,
+       "P_avg_W": 71.2,
+       "Wh": 76.63,
+       "soc_used": 0.323
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 519.7,
+       "Wh": 8.66,
+       "soc_used": 0.0401
+      },
+      "cruise_back": {
+       "t_s": 3999.9,
+       "P_avg_W": 71.2,
+       "Wh": 79.11,
+       "soc_used": 0.3651
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0009
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 318.3,
+       "Wh": 0.71,
+       "soc_used": 0.0036
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 529.7,
+       "Wh": 6.62,
+       "soc_used": 0.0344
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1838.0,
+     "endurance_min": 66.8,
+     "range_km": 87.1,
+     "radius_km": 43.5,
+     "energy_used_Wh": 178.6,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.179,
+     "peak_pack_A": 33.0,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 569.0,
+       "Wh": 4.74,
+       "soc_used": 0.02
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 410.9,
+       "Wh": 0.91,
+       "soc_used": 0.0038
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 261.5,
+       "Wh": 2.91,
+       "soc_used": 0.0119
+      },
+      "cruise_out": {
+       "t_s": 1838.2,
+       "P_avg_W": 146.4,
+       "Wh": 74.76,
+       "soc_used": 0.3174
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 519.7,
+       "Wh": 8.66,
+       "soc_used": 0.0401
+      },
+      "cruise_back": {
+       "t_s": 1916.2,
+       "P_avg_W": 146.4,
+       "Wh": 77.94,
+       "soc_used": 0.3625
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 78.1,
+       "Wh": 1.3,
+       "soc_used": 0.0063
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 318.3,
+       "Wh": 0.71,
+       "soc_used": 0.0036
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 529.7,
+       "Wh": 6.62,
+       "soc_used": 0.0344
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.81,
+     "endurance_min": 142.1,
+     "range_km": 125.0
+    }
+   },
+   "liion_6s3p_p45b": {
+    "label": "Li-ion 6S3P P45B",
+    "drag_mode": "conservative_margin60g",
+    "battery_mass_g": 1350.0,
+    "auw_kg": 3.05,
+    "Wh_nom": 299.7,
+    "Vs_ms": 12.31,
+    "V_transition_ms": 16.01,
+    "hover_P_bat_W": 670.0,
+    "V_best_range_ms": 16.04,
+    "V_best_endurance_ms": 16.03,
+    "P_cruise_best_range_W": 86.0,
+    "P_cruise_22_W": 151.0,
+    "P_dash_36_W": 522.5,
+    "best_range": {
+     "V_cruise_ms": 16.04,
+     "t_out_cruise_s": 4448.0,
+     "endurance_min": 154.3,
+     "range_km": 148.4,
+     "radius_km": 74.2,
+     "energy_used_Wh": 243.3,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.192,
+     "peak_pack_A": 41.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 720.4,
+       "Wh": 6.0,
+       "soc_used": 0.0187
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 529.6,
+       "Wh": 1.18,
+       "soc_used": 0.0037
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 238.2,
+       "Wh": 2.65,
+       "soc_used": 0.008
+      },
+      "cruise_out": {
+       "t_s": 4447.5,
+       "P_avg_W": 86.0,
+       "Wh": 106.3,
+       "soc_used": 0.3318
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 522.5,
+       "Wh": 8.71,
+       "soc_used": 0.0294
+      },
+      "cruise_back": {
+       "t_s": 4562.0,
+       "P_avg_W": 86.0,
+       "Wh": 109.03,
+       "soc_used": 0.3724
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 400.3,
+       "Wh": 0.89,
+       "soc_used": 0.0033
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 670.1,
+       "Wh": 8.38,
+       "soc_used": 0.0321
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 2497.0,
+     "endurance_min": 88.7,
+     "range_km": 116.0,
+     "radius_km": 58.0,
+     "energy_used_Wh": 242.2,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.192,
+     "peak_pack_A": 41.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 720.4,
+       "Wh": 6.0,
+       "soc_used": 0.0187
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 529.6,
+       "Wh": 1.18,
+       "soc_used": 0.0037
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 288.2,
+       "Wh": 3.2,
+       "soc_used": 0.0097
+      },
+      "cruise_out": {
+       "t_s": 2496.5,
+       "P_avg_W": 151.0,
+       "Wh": 104.69,
+       "soc_used": 0.3283
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 522.5,
+       "Wh": 8.71,
+       "soc_used": 0.0294
+      },
+      "cruise_back": {
+       "t_s": 2574.6,
+       "P_avg_W": 151.0,
+       "Wh": 107.96,
+       "soc_used": 0.3706
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 71.0,
+       "Wh": 1.18,
+       "soc_used": 0.0042
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 400.3,
+       "Wh": 0.89,
+       "soc_used": 0.0033
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 670.1,
+       "Wh": 8.38,
+       "soc_used": 0.0321
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 16.03,
+     "endurance_min": 159.7,
+     "range_km": 152.3
+    }
+   },
+   "liion_6s3p_p50b": {
+    "label": "Li-ion 6S3P P50B",
+    "drag_mode": "conservative_margin60g",
+    "battery_mass_g": 1350.0,
+    "auw_kg": 3.05,
+    "Wh_nom": 333.0,
+    "Vs_ms": 12.31,
+    "V_transition_ms": 16.01,
+    "hover_P_bat_W": 670.0,
+    "V_best_range_ms": 16.04,
+    "V_best_endurance_ms": 16.03,
+    "P_cruise_best_range_W": 86.0,
+    "P_cruise_22_W": 151.0,
+    "P_dash_36_W": 522.5,
+    "best_range": {
+     "V_cruise_ms": 16.04,
+     "t_out_cruise_s": 5019.0,
+     "endurance_min": 173.4,
+     "range_km": 166.7,
+     "radius_km": 83.4,
+     "energy_used_Wh": 270.6,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.205,
+     "peak_pack_A": 41.6,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 720.4,
+       "Wh": 6.0,
+       "soc_used": 0.0168
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 529.6,
+       "Wh": 1.18,
+       "soc_used": 0.0033
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 238.2,
+       "Wh": 2.65,
+       "soc_used": 0.0072
+      },
+      "cruise_out": {
+       "t_s": 5019.4,
+       "P_avg_W": 86.0,
+       "Wh": 119.96,
+       "soc_used": 0.3369
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 522.5,
+       "Wh": 8.71,
+       "soc_used": 0.0264
+      },
+      "cruise_back": {
+       "t_s": 5133.8,
+       "P_avg_W": 86.0,
+       "Wh": 122.7,
+       "soc_used": 0.3771
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 400.3,
+       "Wh": 0.89,
+       "soc_used": 0.003
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 670.1,
+       "Wh": 8.38,
+       "soc_used": 0.0288
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 2822.0,
+     "endurance_min": 99.5,
+     "range_km": 130.3,
+     "radius_km": 65.2,
+     "energy_used_Wh": 269.4,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.205,
+     "peak_pack_A": 41.6,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 720.4,
+       "Wh": 6.0,
+       "soc_used": 0.0168
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 529.6,
+       "Wh": 1.18,
+       "soc_used": 0.0033
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 288.2,
+       "Wh": 3.2,
+       "soc_used": 0.0087
+      },
+      "cruise_out": {
+       "t_s": 2821.5,
+       "P_avg_W": 151.0,
+       "Wh": 118.32,
+       "soc_used": 0.3337
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 522.5,
+       "Wh": 8.71,
+       "soc_used": 0.0264
+      },
+      "cruise_back": {
+       "t_s": 2899.6,
+       "P_avg_W": 151.0,
+       "Wh": 121.59,
+       "soc_used": 0.3755
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 71.0,
+       "Wh": 1.18,
+       "soc_used": 0.0038
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 400.3,
+       "Wh": 0.89,
+       "soc_used": 0.003
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 670.1,
+       "Wh": 8.38,
+       "soc_used": 0.0288
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 16.03,
+     "endurance_min": 178.7,
+     "range_km": 170.6
+    }
+   },
+   "lipo_6s_5000": {
+    "label": "LiPo 6S 5000",
+    "drag_mode": "conservative_margin60g",
+    "battery_mass_g": 750,
+    "auw_kg": 2.45,
+    "Wh_nom": 115.5,
+    "Vs_ms": 11.04,
+    "V_transition_ms": 14.35,
+    "hover_P_bat_W": 486.0,
+    "V_best_range_ms": 14.36,
+    "V_best_endurance_ms": 14.38,
+    "P_cruise_best_range_W": 66.4,
+    "P_cruise_22_W": 145.1,
+    "P_dash_36_W": 518.9,
+    "best_range": {
+     "V_cruise_ms": 14.36,
+     "t_out_cruise_s": 1841.0,
+     "endurance_min": 67.7,
+     "range_km": 58.5,
+     "radius_km": 29.2,
+     "energy_used_Wh": 93.1,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.614,
+     "peak_pack_A": 28.5,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 521.5,
+       "Wh": 4.35,
+       "soc_used": 0.0354
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 374.4,
+       "Wh": 0.83,
+       "soc_used": 0.0068
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 189.5,
+       "Wh": 2.11,
+       "soc_used": 0.0171
+      },
+      "cruise_out": {
+       "t_s": 1841.4,
+       "P_avg_W": 66.4,
+       "Wh": 33.95,
+       "soc_used": 0.2823
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 518.9,
+       "Wh": 8.65,
+       "soc_used": 0.076
+      },
+      "cruise_back": {
+       "t_s": 1971.5,
+       "P_avg_W": 66.4,
+       "Wh": 36.35,
+       "soc_used": 0.3192
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0016
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 292.5,
+       "Wh": 0.65,
+       "soc_used": 0.0059
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 485.5,
+       "Wh": 6.07,
+       "soc_used": 0.0558
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 807.0,
+     "endurance_min": 32.4,
+     "range_km": 41.7,
+     "radius_km": 20.8,
+     "energy_used_Wh": 92.9,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.614,
+     "peak_pack_A": 28.5,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 521.5,
+       "Wh": 4.35,
+       "soc_used": 0.0354
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 374.4,
+       "Wh": 0.83,
+       "soc_used": 0.0068
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 253.0,
+       "Wh": 2.81,
+       "soc_used": 0.0228
+      },
+      "cruise_out": {
+       "t_s": 806.8,
+       "P_avg_W": 145.1,
+       "Wh": 32.51,
+       "soc_used": 0.2713
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 518.9,
+       "Wh": 8.65,
+       "soc_used": 0.0759
+      },
+      "cruise_back": {
+       "t_s": 884.8,
+       "P_avg_W": 145.1,
+       "Wh": 35.66,
+       "soc_used": 0.3141
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 80.7,
+       "Wh": 1.34,
+       "soc_used": 0.012
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 292.5,
+       "Wh": 0.65,
+       "soc_used": 0.0059
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 485.5,
+       "Wh": 6.07,
+       "soc_used": 0.0558
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.38,
+     "endurance_min": 74.6,
+     "range_km": 63.2
+    }
+   },
+   "lipo_6s_8000": {
+    "label": "LiPo 6S 8000",
+    "drag_mode": "conservative_margin60g",
+    "battery_mass_g": 1150,
+    "auw_kg": 2.85,
+    "Wh_nom": 184.8,
+    "Vs_ms": 11.9,
+    "V_transition_ms": 15.47,
+    "hover_P_bat_W": 606.0,
+    "V_best_range_ms": 15.5,
+    "V_best_endurance_ms": 15.5,
+    "P_cruise_best_range_W": 79.3,
+    "P_cruise_22_W": 148.8,
+    "P_dash_36_W": 521.2,
+    "best_range": {
+     "V_cruise_ms": 15.5,
+     "t_out_cruise_s": 2734.0,
+     "endurance_min": 97.3,
+     "range_km": 90.5,
+     "radius_km": 45.2,
+     "energy_used_Wh": 149.3,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.619,
+     "peak_pack_A": 36.0,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 651.5,
+       "Wh": 5.43,
+       "soc_used": 0.0276
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 475.2,
+       "Wh": 1.06,
+       "soc_used": 0.0054
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 221.7,
+       "Wh": 2.46,
+       "soc_used": 0.0124
+      },
+      "cruise_out": {
+       "t_s": 2734.5,
+       "P_avg_W": 79.3,
+       "Wh": 60.25,
+       "soc_used": 0.3131
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 521.2,
+       "Wh": 8.69,
+       "soc_used": 0.0474
+      },
+      "cruise_back": {
+       "t_s": 2853.5,
+       "P_avg_W": 79.3,
+       "Wh": 62.88,
+       "soc_used": 0.345
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.001
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 363.0,
+       "Wh": 0.81,
+       "soc_used": 0.0046
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 606.3,
+       "Wh": 7.58,
+       "soc_used": 0.0435
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1426.0,
+     "endurance_min": 53.0,
+     "range_km": 68.9,
+     "radius_km": 34.5,
+     "energy_used_Wh": 149.0,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.619,
+     "peak_pack_A": 36.0,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 651.5,
+       "Wh": 5.43,
+       "soc_used": 0.0276
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 475.2,
+       "Wh": 1.06,
+       "soc_used": 0.0054
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 276.1,
+       "Wh": 3.07,
+       "soc_used": 0.0155
+      },
+      "cruise_out": {
+       "t_s": 1426.2,
+       "P_avg_W": 148.8,
+       "Wh": 58.97,
+       "soc_used": 0.3071
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 521.2,
+       "Wh": 8.69,
+       "soc_used": 0.0474
+      },
+      "cruise_back": {
+       "t_s": 1504.2,
+       "P_avg_W": 148.8,
+       "Wh": 62.19,
+       "soc_used": 0.342
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 74.1,
+       "Wh": 1.23,
+       "soc_used": 0.0069
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 363.0,
+       "Wh": 0.81,
+       "soc_used": 0.0046
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 606.3,
+       "Wh": 7.58,
+       "soc_used": 0.0435
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 15.5,
+     "endurance_min": 103.0,
+     "range_km": 94.5
+    }
+   }
+  },
+  "pessimistic_margin60g": {
+   "liion_6s2p_p45b": {
+    "label": "Li-ion 6S2P P45B",
+    "drag_mode": "pessimistic_margin60g",
+    "battery_mass_g": 900.0,
+    "auw_kg": 2.6,
+    "Wh_nom": 199.8,
+    "Vs_ms": 11.37,
+    "V_transition_ms": 14.78,
+    "hover_P_bat_W": 530.0,
+    "V_best_range_ms": 14.81,
+    "V_best_endurance_ms": 14.81,
+    "P_cruise_best_range_W": 90.1,
+    "P_cruise_22_W": 189.9,
+    "P_dash_36_W": 691.7,
+    "best_range": {
+     "V_cruise_ms": 14.81,
+     "t_out_cruise_s": 2601.0,
+     "endurance_min": 93.0,
+     "range_km": 82.6,
+     "radius_km": 41.3,
+     "energy_used_Wh": 160.8,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.129,
+     "peak_pack_A": 36.9,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 569.0,
+       "Wh": 4.74,
+       "soc_used": 0.0223
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 439.2,
+       "Wh": 0.98,
+       "soc_used": 0.0046
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 242.7,
+       "Wh": 2.7,
+       "soc_used": 0.0123
+      },
+      "cruise_out": {
+       "t_s": 2600.9,
+       "P_avg_W": 90.1,
+       "Wh": 65.09,
+       "soc_used": 0.3054
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 691.7,
+       "Wh": 11.53,
+       "soc_used": 0.0609
+      },
+      "cruise_back": {
+       "t_s": 2726.5,
+       "P_avg_W": 90.1,
+       "Wh": 68.23,
+       "soc_used": 0.3511
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.001
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 330.3,
+       "Wh": 0.73,
+       "soc_used": 0.0042
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 529.7,
+       "Wh": 6.62,
+       "soc_used": 0.0384
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1186.0,
+     "endurance_min": 45.0,
+     "range_km": 58.4,
+     "radius_km": 29.2,
+     "energy_used_Wh": 159.3,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.129,
+     "peak_pack_A": 36.9,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 569.0,
+       "Wh": 4.74,
+       "soc_used": 0.0223
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 439.2,
+       "Wh": 0.98,
+       "soc_used": 0.0046
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 325.2,
+       "Wh": 3.61,
+       "soc_used": 0.0167
+      },
+      "cruise_out": {
+       "t_s": 1186.4,
+       "P_avg_W": 189.9,
+       "Wh": 62.57,
+       "soc_used": 0.2966
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 691.7,
+       "Wh": 11.53,
+       "soc_used": 0.0608
+      },
+      "cruise_back": {
+       "t_s": 1264.4,
+       "P_avg_W": 189.9,
+       "Wh": 66.68,
+       "soc_used": 0.3469
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 109.0,
+       "Wh": 1.82,
+       "soc_used": 0.0097
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 330.3,
+       "Wh": 0.73,
+       "soc_used": 0.0042
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 529.7,
+       "Wh": 6.62,
+       "soc_used": 0.0384
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.81,
+     "endurance_min": 100.3,
+     "range_km": 87.8
+    }
+   },
+   "liion_6s2p_p50b": {
+    "label": "Li-ion 6S2P P50B",
+    "drag_mode": "pessimistic_margin60g",
+    "battery_mass_g": 900.0,
+    "auw_kg": 2.6,
+    "Wh_nom": 222.0,
+    "Vs_ms": 11.37,
+    "V_transition_ms": 14.78,
+    "hover_P_bat_W": 530.0,
+    "V_best_range_ms": 14.81,
+    "V_best_endurance_ms": 14.81,
+    "P_cruise_best_range_W": 90.1,
+    "P_cruise_22_W": 189.9,
+    "P_dash_36_W": 691.7,
+    "best_range": {
+     "V_cruise_ms": 14.81,
+     "t_out_cruise_s": 2966.0,
+     "endurance_min": 105.1,
+     "range_km": 93.5,
+     "radius_km": 46.7,
+     "energy_used_Wh": 179.1,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.146,
+     "peak_pack_A": 36.6,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 569.0,
+       "Wh": 4.74,
+       "soc_used": 0.02
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 439.2,
+       "Wh": 0.98,
+       "soc_used": 0.0041
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 242.7,
+       "Wh": 2.7,
+       "soc_used": 0.0111
+      },
+      "cruise_out": {
+       "t_s": 2965.8,
+       "P_avg_W": 90.1,
+       "Wh": 74.22,
+       "soc_used": 0.3133
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 691.7,
+       "Wh": 11.53,
+       "soc_used": 0.0545
+      },
+      "cruise_back": {
+       "t_s": 3091.3,
+       "P_avg_W": 90.1,
+       "Wh": 77.37,
+       "soc_used": 0.3581
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0009
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 330.3,
+       "Wh": 0.73,
+       "soc_used": 0.0037
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 529.7,
+       "Wh": 6.62,
+       "soc_used": 0.0344
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1358.0,
+     "endurance_min": 50.8,
+     "range_km": 66.0,
+     "radius_km": 33.0,
+     "energy_used_Wh": 177.4,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.146,
+     "peak_pack_A": 36.6,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 569.0,
+       "Wh": 4.74,
+       "soc_used": 0.02
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 439.2,
+       "Wh": 0.98,
+       "soc_used": 0.0041
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 325.2,
+       "Wh": 3.61,
+       "soc_used": 0.015
+      },
+      "cruise_out": {
+       "t_s": 1358.5,
+       "P_avg_W": 189.9,
+       "Wh": 71.64,
+       "soc_used": 0.3053
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 691.7,
+       "Wh": 11.53,
+       "soc_used": 0.0545
+      },
+      "cruise_back": {
+       "t_s": 1436.5,
+       "P_avg_W": 189.9,
+       "Wh": 75.76,
+       "soc_used": 0.3543
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 109.0,
+       "Wh": 1.82,
+       "soc_used": 0.0088
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 330.3,
+       "Wh": 0.73,
+       "soc_used": 0.0037
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 529.7,
+       "Wh": 6.62,
+       "soc_used": 0.0344
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.81,
+     "endurance_min": 112.4,
+     "range_km": 98.6
+    }
+   },
+   "liion_6s3p_p45b": {
+    "label": "Li-ion 6S3P P45B",
+    "drag_mode": "pessimistic_margin60g",
+    "battery_mass_g": 1350.0,
+    "auw_kg": 3.05,
+    "Wh_nom": 299.7,
+    "Vs_ms": 12.31,
+    "V_transition_ms": 16.01,
+    "hover_P_bat_W": 670.0,
+    "V_best_range_ms": 16.04,
+    "V_best_endurance_ms": 16.03,
+    "P_cruise_best_range_W": 109.8,
+    "P_cruise_22_W": 195.9,
+    "P_dash_36_W": 695.6,
+    "best_range": {
+     "V_cruise_ms": 16.04,
+     "t_out_cruise_s": 3401.0,
+     "endurance_min": 119.5,
+     "range_km": 114.8,
+     "radius_km": 57.4,
+     "energy_used_Wh": 242.6,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.161,
+     "peak_pack_A": 47.1,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 720.4,
+       "Wh": 6.0,
+       "soc_used": 0.0187
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 567.5,
+       "Wh": 1.26,
+       "soc_used": 0.0039
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 288.1,
+       "Wh": 3.2,
+       "soc_used": 0.0097
+      },
+      "cruise_out": {
+       "t_s": 3401.2,
+       "P_avg_W": 109.8,
+       "Wh": 103.78,
+       "soc_used": 0.3244
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 695.6,
+       "Wh": 11.59,
+       "soc_used": 0.0398
+      },
+      "cruise_back": {
+       "t_s": 3515.6,
+       "P_avg_W": 109.8,
+       "Wh": 107.27,
+       "soc_used": 0.3673
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 415.4,
+       "Wh": 0.92,
+       "soc_used": 0.0035
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 670.1,
+       "Wh": 8.38,
+       "soc_used": 0.0321
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1866.0,
+     "endurance_min": 67.7,
+     "range_km": 88.3,
+     "radius_km": 44.1,
+     "energy_used_Wh": 241.1,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.161,
+     "peak_pack_A": 47.1,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 720.4,
+       "Wh": 6.0,
+       "soc_used": 0.0187
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 567.5,
+       "Wh": 1.26,
+       "soc_used": 0.0039
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 357.6,
+       "Wh": 3.97,
+       "soc_used": 0.0121
+      },
+      "cruise_out": {
+       "t_s": 1865.8,
+       "P_avg_W": 195.9,
+       "Wh": 101.53,
+       "soc_used": 0.3193
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 695.6,
+       "Wh": 11.59,
+       "soc_used": 0.0398
+      },
+      "cruise_back": {
+       "t_s": 1943.8,
+       "P_avg_W": 195.9,
+       "Wh": 105.78,
+       "soc_used": 0.3646
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 101.2,
+       "Wh": 1.69,
+       "soc_used": 0.006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 415.4,
+       "Wh": 0.92,
+       "soc_used": 0.0035
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 670.1,
+       "Wh": 8.38,
+       "soc_used": 0.0321
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 16.03,
+     "endurance_min": 125.2,
+     "range_km": 119.0
+    }
+   },
+   "liion_6s3p_p50b": {
+    "label": "Li-ion 6S3P P50B",
+    "drag_mode": "pessimistic_margin60g",
+    "battery_mass_g": 1350.0,
+    "auw_kg": 3.05,
+    "Wh_nom": 333.0,
+    "Vs_ms": 12.31,
+    "V_transition_ms": 16.01,
+    "hover_P_bat_W": 670.0,
+    "V_best_range_ms": 16.04,
+    "V_best_endurance_ms": 16.03,
+    "P_cruise_best_range_W": 109.8,
+    "P_cruise_22_W": 195.9,
+    "P_dash_36_W": 695.6,
+    "best_range": {
+     "V_cruise_ms": 16.04,
+     "t_out_cruise_s": 3849.0,
+     "endurance_min": 134.4,
+     "range_km": 129.2,
+     "radius_km": 64.6,
+     "energy_used_Wh": 269.9,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.175,
+     "peak_pack_A": 46.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 720.4,
+       "Wh": 6.0,
+       "soc_used": 0.0168
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 567.5,
+       "Wh": 1.26,
+       "soc_used": 0.0035
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 288.1,
+       "Wh": 3.2,
+       "soc_used": 0.0087
+      },
+      "cruise_out": {
+       "t_s": 3849.1,
+       "P_avg_W": 109.8,
+       "Wh": 117.44,
+       "soc_used": 0.3302
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 695.6,
+       "Wh": 11.59,
+       "soc_used": 0.0357
+      },
+      "cruise_back": {
+       "t_s": 3963.5,
+       "P_avg_W": 109.8,
+       "Wh": 120.94,
+       "soc_used": 0.3726
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0006
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 415.4,
+       "Wh": 0.92,
+       "soc_used": 0.0031
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 670.1,
+       "Wh": 8.38,
+       "soc_used": 0.0288
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 2116.0,
+     "endurance_min": 76.0,
+     "range_km": 99.3,
+     "radius_km": 49.6,
+     "energy_used_Wh": 268.4,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.175,
+     "peak_pack_A": 46.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 720.4,
+       "Wh": 6.0,
+       "soc_used": 0.0168
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 567.5,
+       "Wh": 1.26,
+       "soc_used": 0.0035
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 357.6,
+       "Wh": 3.97,
+       "soc_used": 0.0109
+      },
+      "cruise_out": {
+       "t_s": 2116.0,
+       "P_avg_W": 195.9,
+       "Wh": 115.14,
+       "soc_used": 0.3257
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 695.6,
+       "Wh": 11.59,
+       "soc_used": 0.0357
+      },
+      "cruise_back": {
+       "t_s": 2194.1,
+       "P_avg_W": 195.9,
+       "Wh": 119.39,
+       "soc_used": 0.3702
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 101.2,
+       "Wh": 1.69,
+       "soc_used": 0.0054
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 415.4,
+       "Wh": 0.92,
+       "soc_used": 0.0031
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 670.1,
+       "Wh": 8.38,
+       "soc_used": 0.0288
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 16.03,
+     "endurance_min": 140.1,
+     "range_km": 133.4
+    }
+   },
+   "lipo_6s_5000": {
+    "label": "LiPo 6S 5000",
+    "drag_mode": "pessimistic_margin60g",
+    "battery_mass_g": 750,
+    "auw_kg": 2.45,
+    "Wh_nom": 115.5,
+    "Vs_ms": 11.04,
+    "V_transition_ms": 14.35,
+    "hover_P_bat_W": 486.0,
+    "V_best_range_ms": 14.36,
+    "V_best_endurance_ms": 14.38,
+    "P_cruise_best_range_W": 83.7,
+    "P_cruise_22_W": 188.1,
+    "P_dash_36_W": 690.5,
+    "best_range": {
+     "V_cruise_ms": 14.36,
+     "t_out_cruise_s": 1370.0,
+     "endurance_min": 52.0,
+     "range_km": 44.9,
+     "radius_km": 22.4,
+     "energy_used_Wh": 92.9,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.61,
+     "peak_pack_A": 31.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 521.5,
+       "Wh": 4.35,
+       "soc_used": 0.0354
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 399.8,
+       "Wh": 0.89,
+       "soc_used": 0.0073
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 227.9,
+       "Wh": 2.53,
+       "soc_used": 0.0205
+      },
+      "cruise_out": {
+       "t_s": 1369.5,
+       "P_avg_W": 83.7,
+       "Wh": 31.84,
+       "soc_used": 0.2647
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 690.5,
+       "Wh": 11.51,
+       "soc_used": 0.102
+      },
+      "cruise_back": {
+       "t_s": 1499.6,
+       "P_avg_W": 83.7,
+       "Wh": 34.86,
+       "soc_used": 0.3066
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.0016
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 303.6,
+       "Wh": 0.67,
+       "soc_used": 0.0061
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 485.5,
+       "Wh": 6.07,
+       "soc_used": 0.0558
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 571.0,
+     "endurance_min": 24.5,
+     "range_km": 31.3,
+     "radius_km": 15.6,
+     "energy_used_Wh": 92.6,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.61,
+     "peak_pack_A": 31.8,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 521.5,
+       "Wh": 4.35,
+       "soc_used": 0.0354
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 399.8,
+       "Wh": 0.89,
+       "soc_used": 0.0073
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 314.9,
+       "Wh": 3.5,
+       "soc_used": 0.0285
+      },
+      "cruise_out": {
+       "t_s": 570.8,
+       "P_avg_W": 188.1,
+       "Wh": 29.82,
+       "soc_used": 0.2491
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 690.5,
+       "Wh": 11.51,
+       "soc_used": 0.1018
+      },
+      "cruise_back": {
+       "t_s": 648.9,
+       "P_avg_W": 188.1,
+       "Wh": 33.9,
+       "soc_used": 0.2993
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 111.8,
+       "Wh": 1.86,
+       "soc_used": 0.0167
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 303.6,
+       "Wh": 0.67,
+       "soc_used": 0.0061
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 485.5,
+       "Wh": 6.07,
+       "soc_used": 0.0558
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 14.38,
+     "endurance_min": 59.4,
+     "range_km": 50.1
+    }
+   },
+   "lipo_6s_8000": {
+    "label": "LiPo 6S 8000",
+    "drag_mode": "pessimistic_margin60g",
+    "battery_mass_g": 1150,
+    "auw_kg": 2.85,
+    "Wh_nom": 184.8,
+    "Vs_ms": 11.9,
+    "V_transition_ms": 15.47,
+    "hover_P_bat_W": 606.0,
+    "V_best_range_ms": 15.5,
+    "V_best_endurance_ms": 15.5,
+    "P_cruise_best_range_W": 100.9,
+    "P_cruise_22_W": 193.1,
+    "P_dash_36_W": 693.8,
+    "best_range": {
+     "V_cruise_ms": 15.5,
+     "t_out_cruise_s": 2071.0,
+     "endurance_min": 75.2,
+     "range_km": 69.9,
+     "radius_km": 34.9,
+     "energy_used_Wh": 149.1,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.61,
+     "peak_pack_A": 40.2,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 651.5,
+       "Wh": 5.43,
+       "soc_used": 0.0276
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 508.6,
+       "Wh": 1.13,
+       "soc_used": 0.0058
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 267.7,
+       "Wh": 2.97,
+       "soc_used": 0.015
+      },
+      "cruise_out": {
+       "t_s": 2070.7,
+       "P_avg_W": 100.9,
+       "Wh": 58.03,
+       "soc_used": 0.3016
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 693.8,
+       "Wh": 11.56,
+       "soc_used": 0.0635
+      },
+      "cruise_back": {
+       "t_s": 2189.7,
+       "P_avg_W": 100.9,
+       "Wh": 61.37,
+       "soc_used": 0.3371
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 11.0,
+       "Wh": 0.18,
+       "soc_used": 0.001
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 376.7,
+       "Wh": 0.84,
+       "soc_used": 0.0048
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 606.3,
+       "Wh": 7.58,
+       "soc_used": 0.0435
+      }
+     }
+    },
+    "cruise_22ms": {
+     "V_cruise_ms": 22.0,
+     "t_out_cruise_s": 1048.0,
+     "endurance_min": 40.4,
+     "range_km": 52.3,
+     "radius_km": 26.1,
+     "energy_used_Wh": 148.7,
+     "soc_end": 0.2,
+     "min_loaded_cell_V": 3.61,
+     "peak_pack_A": 40.2,
+     "segments": {
+      "hover_takeoff": {
+       "t_s": 30.0,
+       "P_avg_W": 651.5,
+       "Wh": 5.43,
+       "soc_used": 0.0276
+      },
+      "transition": {
+       "t_s": 8.0,
+       "P_avg_W": 508.6,
+       "Wh": 1.13,
+       "soc_used": 0.0058
+      },
+      "climb": {
+       "t_s": 40.0,
+       "P_avg_W": 342.9,
+       "Wh": 3.81,
+       "soc_used": 0.0193
+      },
+      "cruise_out": {
+       "t_s": 1048.0,
+       "P_avg_W": 193.1,
+       "Wh": 56.21,
+       "soc_used": 0.2931
+      },
+      "dash_36ms": {
+       "t_s": 60.0,
+       "P_avg_W": 693.8,
+       "Wh": 11.56,
+       "soc_used": 0.0635
+      },
+      "cruise_back": {
+       "t_s": 1126.0,
+       "P_avg_W": 193.1,
+       "Wh": 60.39,
+       "soc_used": 0.3327
+      },
+      "descent": {
+       "t_s": 60.0,
+       "P_avg_W": 104.5,
+       "Wh": 1.74,
+       "soc_used": 0.0097
+      },
+      "back_transition": {
+       "t_s": 8.0,
+       "P_avg_W": 376.7,
+       "Wh": 0.84,
+       "soc_used": 0.0048
+      },
+      "hover_land": {
+       "t_s": 45.0,
+       "P_avg_W": 606.3,
+       "Wh": 7.58,
+       "soc_used": 0.0435
+      }
+     }
+    },
+    "loiter_best_endurance": {
+     "V_ms": 15.5,
+     "endurance_min": 81.3,
+     "range_km": 74.3
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,473 @@
+{
+ "self_test_typical_section_UF_over_b_wtheta": 2.184,
+ "self_test_reference": "Hodges & Pierce typical section, 2.17",
+ "requirement_V": 50.4,
+ "cases": {
+  "CAD | XPS_33 | 1x49(45)": {
+   "GJ_root_Nm2": 66.76,
+   "GJ_tip_Nm2": 8.419,
+   "GJ_70pct": 16.76,
+   "xea_frac": 0.2913,
+   "xcg_frac": 0.4089,
+   "modes_Hz": [
+    27.35,
+    42.25,
+    115.6,
+    208.1,
+    282.7
+   ],
+   "mode_type": [
+    "bending",
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "V_flutter": 143.4,
+   "f_flutter_Hz": 104.1,
+   "V_flutter_g003": 145.4,
+   "V_divergence": 163.2,
+   "V_aileron_reversal": null,
+   "aileron_eff_42": 1.05,
+   "V_tn4197": 58.06,
+   "tn4197": {
+    "G_equiv_MPa": 78.92,
+    "AR_panel": 3.808,
+    "taper": 0.6451,
+    "V_flutter": 58.06
+   },
+   "margin_flutter_vs_VD": 3.413
+  },
+  "CAD | XPS_33 | 1x80(45)": {
+   "GJ_root_Nm2": 90.44,
+   "GJ_tip_Nm2": 13.53,
+   "GJ_70pct": 26.14,
+   "xea_frac": 0.2913,
+   "xcg_frac": 0.4177,
+   "modes_Hz": [
+    27.48,
+    46.03,
+    116.3,
+    226.5,
+    285.6
+   ],
+   "mode_type": [
+    "bending",
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "V_flutter": 165.7,
+   "f_flutter_Hz": 112.2,
+   "V_flutter_g003": 167.4,
+   "V_divergence": 194.5,
+   "V_aileron_reversal": null,
+   "aileron_eff_42": 1.035,
+   "V_tn4197": 72.51,
+   "tn4197": {
+    "G_equiv_MPa": 123.1,
+    "AR_panel": 3.808,
+    "taper": 0.6451,
+    "V_flutter": 72.51
+   },
+   "margin_flutter_vs_VD": 3.945
+  },
+  "CAD | XPS_33 | 1x105(45)": {
+   "GJ_root_Nm2": 109.5,
+   "GJ_tip_Nm2": 17.66,
+   "GJ_70pct": 33.7,
+   "xea_frac": 0.2913,
+   "xcg_frac": 0.4235,
+   "modes_Hz": [
+    27.38,
+    48.79,
+    116.8,
+    235.5,
+    287.7
+   ],
+   "mode_type": [
+    "bending",
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "V_flutter": 179.7,
+   "f_flutter_Hz": 115.8,
+   "V_flutter_g003": 181.3,
+   "V_divergence": 215.8,
+   "V_aileron_reversal": null,
+   "aileron_eff_42": 1.028,
+   "V_tn4197": 82.34,
+   "tn4197": {
+    "G_equiv_MPa": 158.7,
+    "AR_panel": 3.808,
+    "taper": 0.6451,
+    "V_flutter": 82.34
+   },
+   "margin_flutter_vs_VD": 4.279
+  },
+  "CAD | XPS_33 | 49(45)+25(0/90)": {
+   "GJ_root_Nm2": 73.61,
+   "GJ_tip_Nm2": 9.897,
+   "GJ_70pct": 19.47,
+   "xea_frac": 0.2913,
+   "xcg_frac": 0.4161,
+   "modes_Hz": [
+    27.95,
+    43.3,
+    119.5,
+    205.1,
+    291.5
+   ],
+   "mode_type": [
+    "bending",
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "V_flutter": 144.0,
+   "f_flutter_Hz": 105.1,
+   "V_flutter_g003": 146.0,
+   "V_divergence": 173.0,
+   "V_aileron_reversal": null,
+   "aileron_eff_42": 1.045,
+   "V_tn4197": 62.58,
+   "tn4197": {
+    "G_equiv_MPa": 91.69,
+    "AR_panel": 3.808,
+    "taper": 0.6451,
+    "V_flutter": 62.58
+   },
+   "margin_flutter_vs_VD": 3.427
+  },
+  "CAD | XPS_33 | 80(0/90)+49(45)": {
+   "GJ_root_Nm2": 88.66,
+   "GJ_tip_Nm2": 13.15,
+   "GJ_70pct": 25.43,
+   "xea_frac": 0.2913,
+   "xcg_frac": 0.4283,
+   "modes_Hz": [
+    28.85,
+    45.52,
+    124.4,
+    201.1,
+    303.1
+   ],
+   "mode_type": [
+    "bending",
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "V_flutter": 148.8,
+   "f_flutter_Hz": 106.8,
+   "V_flutter_g003": 150.9,
+   "V_divergence": 192.3,
+   "V_aileron_reversal": null,
+   "aileron_eff_42": 1.036,
+   "V_tn4197": 71.53,
+   "tn4197": {
+    "G_equiv_MPa": 119.8,
+    "AR_panel": 3.808,
+    "taper": 0.6451,
+    "V_flutter": 71.53
+   },
+   "margin_flutter_vs_VD": 3.542
+  },
+  "CAD | XPS_33 | 80(0/90)+80(45)": {
+   "GJ_root_Nm2": 112.3,
+   "GJ_tip_Nm2": 18.26,
+   "GJ_70pct": 34.81,
+   "xea_frac": 0.2913,
+   "xcg_frac": 0.4336,
+   "modes_Hz": [
+    28.73,
+    49.24,
+    124.5,
+    216.4,
+    304.0
+   ],
+   "mode_type": [
+    "bending",
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "V_flutter": 166.9,
+   "f_flutter_Hz": 111.1,
+   "V_flutter_g003": 169.1,
+   "V_divergence": 218.7,
+   "V_aileron_reversal": null,
+   "aileron_eff_42": 1.028,
+   "V_tn4197": 83.69,
+   "tn4197": {
+    "G_equiv_MPa": 164.0,
+    "AR_panel": 3.808,
+    "taper": 0.6451,
+    "V_flutter": 83.69
+   },
+   "margin_flutter_vs_VD": 3.973
+  },
+  "CAD | XPS_33 | 2x49(0/90,45)": {
+   "GJ_root_Nm2": 80.17,
+   "GJ_tip_Nm2": 11.32,
+   "GJ_70pct": 22.07,
+   "xea_frac": 0.2913,
+   "xcg_frac": 0.4219,
+   "modes_Hz": [
+    28.4,
+    44.27,
+    122.0,
+    203.0,
+    297.3
+   ],
+   "mode_type": [
+    "bending",
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "V_flutter": 145.7,
+   "f_flutter_Hz": 106.0,
+   "V_flutter_g003": 147.8,
+   "V_divergence": 181.7,
+   "V_aileron_reversal": null,
+   "aileron_eff_42": 1.04,
+   "V_tn4197": 66.63,
+   "tn4197": {
+    "G_equiv_MPa": 103.9,
+    "AR_panel": 3.808,
+    "taper": 0.6451,
+    "V_flutter": 66.63
+   },
+   "margin_flutter_vs_VD": 3.468
+  },
+  "CAD | EPS_22 | 1x49(45)": {
+   "GJ_root_Nm2": 65.41,
+   "GJ_tip_Nm2": 8.251,
+   "GJ_70pct": 16.41,
+   "xea_frac": 0.2913,
+   "xcg_frac": 0.4118,
+   "modes_Hz": [
+    28.05,
+    42.86,
+    120.2,
+    213.6,
+    293.8
+   ],
+   "mode_type": [
+    "bending",
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "V_flutter": 144.5,
+   "f_flutter_Hz": 108.6,
+   "V_flutter_g003": 146.5,
+   "V_divergence": 161.7,
+   "V_aileron_reversal": null,
+   "aileron_eff_42": 1.051,
+   "V_tn4197": 57.46,
+   "tn4197": {
+    "G_equiv_MPa": 77.3,
+    "AR_panel": 3.808,
+    "taper": 0.6451,
+    "V_flutter": 57.46
+   },
+   "margin_flutter_vs_VD": 3.44
+  },
+  "CAD | EPS_22 | 80(0/90)+49(45)": {
+   "GJ_root_Nm2": 87.3,
+   "GJ_tip_Nm2": 12.98,
+   "GJ_70pct": 25.09,
+   "xea_frac": 0.2913,
+   "xcg_frac": 0.4319,
+   "modes_Hz": [
+    29.56,
+    45.71,
+    128.0,
+    204.5,
+    312.0
+   ],
+   "mode_type": [
+    "bending",
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "V_flutter": 147.9,
+   "f_flutter_Hz": 110.2,
+   "V_flutter_g003": 150.1,
+   "V_divergence": 191.1,
+   "V_aileron_reversal": null,
+   "aileron_eff_42": 1.036,
+   "V_tn4197": 71.04,
+   "tn4197": {
+    "G_equiv_MPa": 118.2,
+    "AR_panel": 3.808,
+    "taper": 0.6451,
+    "V_flutter": 71.04
+   },
+   "margin_flutter_vs_VD": 3.522
+  },
+  "CAD-mod | XPS_33 | 80(0/90)+49(45)": {
+   "GJ_root_Nm2": 88.66,
+   "GJ_tip_Nm2": 13.15,
+   "GJ_70pct": 26.8,
+   "xea_frac": 0.2913,
+   "xcg_frac": 0.4235,
+   "modes_Hz": [
+    28.49,
+    45.68,
+    132.6,
+    202.8,
+    325.0
+   ],
+   "mode_type": [
+    "bending",
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "V_flutter": 152.3,
+   "f_flutter_Hz": 107.5,
+   "V_flutter_g003": 154.8,
+   "V_divergence": 194.7,
+   "V_aileron_reversal": null,
+   "aileron_eff_42": 1.035,
+   "V_tn4197": 73.43,
+   "tn4197": {
+    "G_equiv_MPa": 126.2,
+    "AR_panel": 3.808,
+    "taper": 0.6451,
+    "V_flutter": 73.43
+   },
+   "margin_flutter_vs_VD": 3.627
+  }
+ },
+ "sensitivity": {
+  "80(0/90)+49(45) | EA 0.25c": {
+   "V_flutter": 153.6,
+   "V_div": null,
+   "modes_Hz": [
+    28.97,
+    44.37,
+    121.5
+   ]
+  },
+  "80(0/90)+49(45) | EA 0.40c": {
+   "V_flutter": 147.0,
+   "V_div": 132.6,
+   "modes_Hz": [
+    27.8,
+    41.06,
+    132.1
+   ]
+  },
+  "80(0/90)+49(45) | EA 0.45c": {
+   "V_flutter": 146.6,
+   "V_div": 114.9,
+   "modes_Hz": [
+    27.19,
+    40.32,
+    134.9
+   ]
+  },
+  "80(0/90)+49(45) | no nacelle mass": {
+   "V_flutter": 125.0,
+   "V_div": 192.3,
+   "modes_Hz": [
+    31.52,
+    127.6,
+    150.1
+   ]
+  },
+  "1x49(45) | EA 0.25c": {
+   "V_flutter": 149.1,
+   "V_div": null,
+   "modes_Hz": [
+    27.55,
+    41.05,
+    112.9
+   ]
+  },
+  "1x49(45) | EA 0.40c": {
+   "V_flutter": 142.0,
+   "V_div": 113.1,
+   "modes_Hz": [
+    25.81,
+    38.83,
+    122.0
+   ]
+  },
+  "1x49(45) | EA 0.45c": {
+   "V_flutter": 141.8,
+   "V_div": 97.97,
+   "modes_Hz": [
+    25.07,
+    38.37,
+    124.2
+   ]
+  },
+  "1x49(45) | no nacelle mass": {
+   "V_flutter": 123.2,
+   "V_div": 163.2,
+   "modes_Hz": [
+    31.27,
+    119.6,
+    155.9
+   ]
+  }
+ },
+ "aileron": {
+  "k_link=0.5": {
+   "mass_g": 13.1,
+   "static_unbalance_kgm": 0.0001674,
+   "cg_aft_of_hinge_frac_of_aileron_chord": 0.3193,
+   "I_hinge_kgm2": 4.549e-06,
+   "k_link_Nm_per_rad": 0.5,
+   "f_rotation_Hz": 52.76,
+   "balance_mass_for_full_static_balance_g": 11.16,
+   "note": "balance mass at 15 mm ahead of hinge (inside the wing)"
+  },
+  "k_link=1.0": {
+   "mass_g": 13.1,
+   "static_unbalance_kgm": 0.0001674,
+   "cg_aft_of_hinge_frac_of_aileron_chord": 0.3193,
+   "I_hinge_kgm2": 4.549e-06,
+   "k_link_Nm_per_rad": 1.0,
+   "f_rotation_Hz": 74.62,
+   "balance_mass_for_full_static_balance_g": 11.16,
+   "note": "balance mass at 15 mm ahead of hinge (inside the wing)"
+  },
+  "k_link=3.0": {
+   "mass_g": 13.1,
+   "static_unbalance_kgm": 0.0001674,
+   "cg_aft_of_hinge_frac_of_aileron_chord": 0.3193,
+   "I_hinge_kgm2": 4.549e-06,
+   "k_link_Nm_per_rad": 3.0,
+   "f_rotation_Hz": 129.2,
+   "balance_mass_for_full_static_balance_g": 11.16,
+   "note": "balance mass at 15 mm ahead of hinge (inside the wing)"
+  },
+  "k_link=8.0": {
+   "mass_g": 13.1,
+   "static_unbalance_kgm": 0.0001674,
+   "cg_aft_of_hinge_frac_of_aileron_chord": 0.3193,
+   "I_hinge_kgm2": 4.549e-06,
+   "k_link_Nm_per_rad": 8.0,
+   "f_rotation_Hz": 211.0,
+   "balance_mass_for_full_static_balance_g": 11.16,
+   "note": "balance mass at 15 mm ahead of hinge (inside the wing)"
+  }
+ }
+}

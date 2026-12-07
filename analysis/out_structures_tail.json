@@ -1,0 +1,179 @@
+{
+ "assumptions": {
+  "S_htail_m2": 0.03255,
+  "S_fin_m2": 0.01794,
+  "S_ventral_m2": 0.0105,
+  "CL_max_tail": 0.9,
+  "x_H_mm": 799.4,
+  "fin_cp_height_mm": 91.75,
+  "ventral_cp_mm": -53.0,
+  "clamp_x_mm": 440,
+  "tail_mass_kg": 0.127,
+  "note": "single top fin + ventral skid-fin; rudder case = top fin at CLmax alone; sideslip case (beta 12 deg) loads fin and ventral in the same direction (torsions oppose)"
+ },
+ "boom": {
+  "cf_pultruded": {
+   "tube": "16x14",
+   "at_42": {
+    "V": 42.0,
+    "L_htail_limit_N": 31.65,
+    "L_fin_limit_N": 17.44,
+    "side_beta12_fin_N": 16.24,
+    "side_beta12_ventral_N": 7.128,
+    "M_bend_ult_Nm": 22.76,
+    "sigma_MPa": 136.8,
+    "MS_bending": 4.849,
+    "T_ult_Nm": 3.447,
+    "tau_MPa": 10.36,
+    "MS_torsion": 18.31,
+    "tip_defl_limit_mm": 3.954,
+    "twist_limit_deg": 2.645
+   },
+   "at_58": {
+    "V": 58.0,
+    "L_htail_limit_N": 60.36,
+    "L_fin_limit_N": 33.26,
+    "side_beta12_fin_N": 30.96,
+    "side_beta12_ventral_N": 13.59,
+    "M_bend_ult_Nm": 40.04,
+    "sigma_MPa": 240.6,
+    "MS_bending": 2.324,
+    "T_ult_Nm": 6.574,
+    "tau_MPa": 19.75,
+    "MS_torsion": 9.125,
+    "tip_defl_limit_mm": 6.855,
+    "twist_limit_deg": 5.044
+   },
+   "V_max_strength": 109.5,
+   "V_boom_divergence": 168.5,
+   "modes_Hz": [
+    28.83,
+    38.2,
+    399.2,
+    1234.0,
+    2240.0,
+    3154.0
+   ],
+   "mode_kind": [
+    "torsion (tail roll)",
+    "bending",
+    "bending",
+    "bending",
+    "torsion (tail roll)",
+    "bending"
+   ],
+   "mass_g": 43.83,
+   "resonance": [
+    {
+     "f": 28.83,
+     "within_15pct_of": []
+    },
+    {
+     "f": 38.2,
+     "within_15pct_of": []
+    },
+    {
+     "f": 399.2,
+     "within_15pct_of": []
+    },
+    {
+     "f": 1234.0,
+     "within_15pct_of": []
+    }
+   ]
+  },
+  "cf_rollwrapped": {
+   "tube": "16x14",
+   "at_42": {
+    "V": 42.0,
+    "L_htail_limit_N": 31.65,
+    "L_fin_limit_N": 17.44,
+    "side_beta12_fin_N": 16.24,
+    "side_beta12_ventral_N": 7.128,
+    "M_bend_ult_Nm": 22.76,
+    "sigma_MPa": 136.8,
+    "MS_bending": 2.655,
+    "T_ult_Nm": 3.447,
+    "tau_MPa": 10.36,
+    "MS_torsion": 11.07,
+    "tip_defl_limit_mm": 6.063,
+    "twist_limit_deg": 0.7935
+   },
+   "at_58": {
+    "V": 58.0,
+    "L_htail_limit_N": 60.36,
+    "L_fin_limit_N": 33.26,
+    "side_beta12_fin_N": 30.96,
+    "side_beta12_ventral_N": 13.59,
+    "M_bend_ult_Nm": 40.04,
+    "sigma_MPa": 240.6,
+    "MS_bending": 1.078,
+    "T_ult_Nm": 6.574,
+    "tau_MPa": 19.75,
+    "MS_torsion": 5.328,
+    "tip_defl_limit_mm": 10.51,
+    "twist_limit_deg": 1.513
+   },
+   "V_max_strength": 86.0,
+   "V_boom_divergence": 136.1,
+   "modes_Hz": [
+    30.85,
+    52.64,
+    322.4,
+    996.6,
+    2547.0,
+    3428.0
+   ],
+   "mode_kind": [
+    "bending",
+    "torsion (tail roll)",
+    "bending",
+    "bending",
+    "bending",
+    "bending"
+   ],
+   "mass_g": 43.83,
+   "resonance": [
+    {
+     "f": 30.85,
+     "within_15pct_of": []
+    },
+    {
+     "f": 52.64,
+     "within_15pct_of": []
+    },
+    {
+     "f": 322.4,
+     "within_15pct_of": []
+    },
+    {
+     "f": 996.6,
+     "within_15pct_of": []
+    }
+   ]
+  }
+ },
+ "ventral_landing_note": "8 g/3.0 kg rear reaction on the ventral (50 N, x=850) gives 20.6 N m boom bending at the pod end and 2.7 N m torsion with mu=0.5 side friction (see out_structures_fuselage.json)",
+ "ventral_landing_boom_check": {
+  "sigma_MPa": 123.8,
+  "MS": 3.039,
+  "tau_MPa": 8.113
+ },
+ "excitation": {
+  "rear_prop": "APC 12x6E",
+  "rear_motor_hover_rpm": 5568.0,
+  "hover_rpm_3kg": 6001.0,
+  "rpm_for_1p8kg": 8015.0,
+  "rpm_max": 12000,
+  "f1P_hover_Hz": 92.79,
+  "f2P_hover_Hz": 185.6,
+  "f1P_range_Hz": [
+   50.0,
+   200.0
+  ],
+  "f2P_range_Hz": [
+   100.0,
+   400.0
+  ]
+ }
+}

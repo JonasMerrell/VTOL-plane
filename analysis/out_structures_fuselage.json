@@ -1,0 +1,241 @@
+{
+ "mass_6s2p": {
+  "auw_kg": 2.539,
+  "xcg_mm": 66.24,
+  "wing_group_kg": 0.723,
+  "wing_group_x_mm": 1.806,
+  "battery_x_mm": -18.9
+ },
+ "hover_thrust_split_6s2p": {
+  "xcg_mm": 66.24,
+  "rear_share": 0.3396
+ },
+ "skid_reactions_8g_6s2p_N": {
+  "front_bow": 156.2,
+  "rear_ventral": 43.09
+ },
+ "mass_6s3p": {
+  "auw_kg": 2.989,
+  "xcg_mm": 65.75,
+  "wing_group_kg": 0.723,
+  "wing_group_x_mm": 1.806,
+  "battery_x_mm": 8.4
+ },
+ "hover_thrust_split_6s3p": {
+  "xcg_mm": 65.75,
+  "rear_share": 0.3386
+ },
+ "skid_reactions_8g_6s3p_N": {
+  "front_bow": 184.0,
+  "rear_ventral": 50.61
+ },
+ "cases_max_M_Nm": {
+  "flight_6g_6s2p": {
+   "M_max_pod": 8.668,
+   "x_at": 164.2,
+   "M_at_hatch_aft_end": -3.061,
+   "M_at_hatch_fwd_end": -0.2989,
+   "M_at_pod_end_boom": -3.352,
+   "V_max": 78.86
+  },
+  "hover_2x_6s2p": {
+   "M_max_pod": 4.203,
+   "x_at": 408.6,
+   "M_at_hatch_aft_end": -1.53,
+   "M_at_hatch_fwd_end": -0.1495,
+   "M_at_pod_end_boom": -4.055,
+   "V_max": 39.43
+  },
+  "landing_8g_6s2p": {
+   "M_max_pod": 19.02,
+   "x_at": 30.6,
+   "M_at_hatch_aft_end": 18.56,
+   "M_at_hatch_fwd_end": -0.3986,
+   "M_at_pod_end_boom": 13.2,
+   "V_max": 147.1
+  },
+  "belly_10g_6s2p": {
+   "M_max_pod": 11.79,
+   "x_at": -17.28,
+   "M_at_hatch_aft_end": 11.55,
+   "M_at_hatch_fwd_end": 1.5,
+   "M_at_pod_end_boom": -4.029,
+   "V_max": 85.75
+  },
+  "flight_6g_6s3p": {
+   "M_max_pod": 8.668,
+   "x_at": 164.2,
+   "M_at_hatch_aft_end": -2.324,
+   "M_at_hatch_fwd_end": -0.2989,
+   "M_at_pod_end_boom": -3.352,
+   "V_max": 105.3
+  },
+  "hover_2x_6s3p": {
+   "M_max_pod": 4.201,
+   "x_at": 408.6,
+   "M_at_hatch_aft_end": -1.162,
+   "M_at_hatch_fwd_end": -0.1495,
+   "M_at_pod_end_boom": -4.055,
+   "V_max": 52.67
+  },
+  "landing_8g_6s3p": {
+   "M_max_pod": 25.3,
+   "x_at": 10.44,
+   "M_at_hatch_aft_end": 23.58,
+   "M_at_hatch_fwd_end": -0.3986,
+   "M_at_pod_end_boom": 16.28,
+   "V_max": 174.9
+  },
+  "belly_10g_6s3p": {
+   "M_max_pod": 16.47,
+   "x_at": 7.92,
+   "M_at_hatch_aft_end": 15.73,
+   "M_at_hatch_fwd_end": 1.854,
+   "M_at_pod_end_boom": -3.896,
+   "V_max": 109.9
+  }
+ },
+ "design_M_ult_pod_Nm": 25.29,
+ "hatch_M_ult_Nm": 23.58,
+ "shell_options": {
+  "XPS_33 | 2x80 out / 49 in, 5 mm foam": {
+   "EI_full_Nm2": 1048.0,
+   "EI_hatch_Nm2": 534.1,
+   "strain_full_pct": 0.1207,
+   "strain_hatch_pct": 0.2249,
+   "wrinkle_allow_pct": 0.3907,
+   "MS_wrinkle": 0.7374,
+   "shell_mass_g": 106.2
+  },
+  "XPS_33 | 1x80+1x49 out / 49 in, 5 mm foam": {
+   "EI_full_Nm2": 931.5,
+   "EI_hatch_Nm2": 474.8,
+   "strain_full_pct": 0.1358,
+   "strain_hatch_pct": 0.253,
+   "wrinkle_allow_pct": 0.3732,
+   "MS_wrinkle": 0.4752,
+   "shell_mass_g": 96.22
+  },
+  "EPS_22 | 2x80 out / 49 in, 5 mm foam": {
+   "EI_full_Nm2": 1029.0,
+   "EI_hatch_Nm2": 524.7,
+   "strain_full_pct": 0.1228,
+   "strain_hatch_pct": 0.2289,
+   "wrinkle_allow_pct": 0.222,
+   "MS_wrinkle": -0.03031,
+   "shell_mass_g": 98.26
+  },
+  "EPS_22 | 1x80+1x49 out / 49 in, 5 mm foam": {
+   "EI_full_Nm2": 913.1,
+   "EI_hatch_Nm2": 465.4,
+   "strain_full_pct": 0.1385,
+   "strain_hatch_pct": 0.2581,
+   "wrinkle_allow_pct": 0.212,
+   "MS_wrinkle": -0.1785,
+   "shell_mass_g": 88.26
+  }
+ },
+ "battery_retention": {
+  "6S2P P50B 21700": {
+   "F_10g_N": 88.29,
+   "battery_x_span_mm": [
+    -81.9,
+    44.1
+   ],
+   "gap_to_fwd_bulkhead_mm": 54.1,
+   "gap_to_aft_bulkhead_mm": 61.9,
+   "plate_sigma_MPa": 46.28,
+   "MS_plate_2mm_ply": -0.1356,
+   "bulkhead_bond_shear_MPa": 0.0484
+  },
+  "6S3P P50B 21700": {
+   "F_10g_N": 132.4,
+   "battery_x_span_mm": [
+    -86.1,
+    102.9
+   ],
+   "gap_to_fwd_bulkhead_mm": 49.9,
+   "gap_to_aft_bulkhead_mm": 3.1,
+   "plate_sigma_MPa": 69.42,
+   "MS_plate_2mm_ply": -0.4238,
+   "bulkhead_bond_shear_MPa": 0.07261
+  }
+ },
+ "battery_retention_recommend": "2 mm ply bulkheads at x=-136 and +106 bonded with fillets; battery on hook-loop pad (2x 20x60 mm, ~170 N shear) + 2x 20 mm straps through the floor; fill the gap between the pack and the fwd bulkhead with a foam/printed spacer per pack (6S2P: ~54 mm), otherwise the pack hits the bulkhead with a running start.",
+ "landing_gear_8g_3kg": {
+  "total_N": 235.4,
+  "front_bow_N": 185.3,
+  "per_foot_N": 92.65,
+  "rear_ventral_N": 50.15,
+  "leg_length_mm": 134.3,
+  "M_leg_root_Nm": 10.19,
+  "cf_rod": {
+   "CF rod 4 mm": {
+    "sigma_MPa": 1622.0,
+    "MS": -0.3835,
+    "k_leg_N_per_mm": 3.399,
+    "defl_8g_mm": 27.26,
+    "n_at_failure": 4.932,
+    "sink_rate_at_failure_m_s": 0.9018,
+    "bow_mass_g": 6.789
+   },
+   "CF rod 5 mm": {
+    "sigma_MPa": 830.4,
+    "MS": 0.2042,
+    "k_leg_N_per_mm": 8.298,
+    "defl_8g_mm": 11.16,
+    "n_at_failure": 9.633,
+    "sink_rate_at_failure_m_s": 1.127,
+    "bow_mass_g": 10.61
+   },
+   "CF rod 6 mm": {
+    "sigma_MPa": 480.6,
+    "MS": 1.081,
+    "k_leg_N_per_mm": 17.21,
+    "defl_8g_mm": 5.384,
+    "n_at_failure": 16.65,
+    "sink_rate_at_failure_m_s": 1.353,
+    "bow_mass_g": 15.28
+   }
+  },
+  "petg_leg": {
+   "sigma_allow_MPa": 30.0,
+   "Z_required_mm3": 339.7,
+   "section_14x14_MS": 0.3463,
+   "section_12x16_MS": 0.5072,
+   "mass_14x14_g": 86.76,
+   "note": "print flat with layers along the leg; TPU feet; PETG creeps/whitens, CF rod preferred"
+  },
+  "belly_attachment": {
+   "note": "bow is one continuous rod across the belly, so the leg moments close inside the rod between the clamps; the belly sees the vertical reactions plus the clamp couple",
+   "clamp_load_N": 92.65,
+   "clamp_couple_Nm": 10.19,
+   "clamp_bolt_spacing_mm": 20.0,
+   "bolt_tension_N": 301.1,
+   "foam_crush_under_plate_MPa": 0.03088,
+   "MS_foam_crush_XPS": 7.095,
+   "plate_bond_shear_MPa": 0.03088,
+   "recommend": "2 mm ply belly plate 60x100 mm bonded inside the shell and butted against the x=-136 bulkhead; two PA-CF rod clamps, 2x M3 each into T-nuts/inserts in the plate",
+   "MS_M3_insert_pullout": 0.3285
+  },
+  "ventral_skid": {
+   "R_vertical_N": 50.15,
+   "lateral_N": 25.07,
+   "plate_root_moment_Nm": 2.708,
+   "plate_sigma_MPa": 6.19,
+   "boom_torsion_Nm": 2.708,
+   "boom_bending_at_pod_end_Nm": 20.56,
+   "note": "5 mm CF/G10 plate, 105 mm root along the boom; G10 allowable ~250 MPa"
+  }
+ },
+ "boom_socket": {
+  "engagement_mm": 140.0,
+  "bearing_MPa": 0.4152,
+  "bulkhead_force_N": 155.0,
+  "recommend": "boom bonded through two 2 mm ply / 3 mm PA-CF bulkheads at x=300 and x=440, plus 2x M3 clamp at x=440; keep >=140 mm engagement"
+ },
+ "rear_motor_mount": {
+  "F_ult_N": 26.49,
+  "recommend": "3 mm ply or PA-CF plate bonded to the shell sides and the boom-socket bulkhead; motor on 4x M3, ~7 N per bolt"
+ }
+}
