@@ -70,6 +70,9 @@ Masses assume 2 walls of 0.4 mm and 10 % infill in ABS (PET-CF, 40 % infill for 
 
 To check against the parts in hand before printing: KST X10 lug positions and spline (the pocket is the 30 × 10 × 29.5 body with 0.3 mm clearance), the motor's wire exit direction, bearing seat fit (modelled 13.1 mm for a 13 mm bearing).
 
+## Building the fuselage
+The fuselage is hot-wired as rings and glued end to end; see [`docs/build_fuselage.md`](docs/build_fuselage.md). The mid body is ten 50 mm rings cut as true tapers with the 5 mm shell; the nose and tail cone exceed the cutter's 200 mm vertical travel as tapers and are cut as 25 mm straight-sided slices that are sanded fair. Hatch edges sit on the ring joints.
+
 ## Wiring, fasteners, electronics (v0.7)
 Every electrical part, wire, screw, nut, linkage and hard point is in the model, generated from one data file, [`cad/harness.py`](cad/harness.py). The tables (wire lengths, screw sizes, tools, what has to be off to reach each screw, assembly order) are in [`docs/wiring_and_fasteners.md`](docs/wiring_and_fasteners.md).
 
@@ -119,6 +122,6 @@ Not covered by calculation: a motor or ESC failure in hover (a tricopter cannot 
 - Printed parts are detailed (see above) but not yet test-printed or sliced for your printer; expect a fit iteration on the bearing seats, servo pocket and gear backlash (0.12 mm modelled).
 - Servo, FC and connector sizes are from data sheets, not measured parts; check the KST X10 lugs, the Avatar GT mounting holes and the camera's side threads against the hardware before printing.
 - Flutter and the 6-DOF sim were not re-run at 2.86 kg (the sim covers 2.6 and 3.0 kg). The dome is modelled as a plain hemisphere; optical distortion with the camera 5 mm behind its centre is not assessed.
-- Foam-cutter G-code is generic GRBL 4-axis (XYUV, G93 inverse-time). Machine travel/kerf/heat commands must be set in `foamcut/machine.json` once the cutter is finished.
+- Foam-cutter G-code is set up for your cutter design (grblHAL, X/Y + Z/A towers, 1064 mm wire, 1000 x 200 mm travel). Wire power and kerf in `foamcut/machine.json` are starting values to replace after a test cut.
 - Verify on the bench: tilt servo travel (≥ 160° at the servo for 0–105° at the motor), Matek `MatekH743-bdshot` firmware target, motor directions (front-left CCW, front-right CW from above), compass-motor calibration.
 - Glide-test before relying on aft CG: the tail stays effective at low speed only with turbulator tape.

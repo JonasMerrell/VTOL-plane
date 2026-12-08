@@ -8,20 +8,20 @@ Last check (built model): 51 of 51 wires have a free path, 82 of 82 fasteners ca
 
 | Wire | What | Size | Length mm | g |
 |---|---|---|---|---|
-| Battery lead + | pack to XT60 | 12 AWG | 60 | 2.3 |
-| Battery lead - | pack to XT60 | 12 AWG | 75 | 2.8 |
+| Battery lead + | pack to XT60 | 12 AWG | 59 | 2.2 |
+| Battery lead - | pack to XT60 | 12 AWG | 74 | 2.8 |
 | FC battery pigtail + | XT60 to FC battery pad | 12 AWG | 212 | 8.1 |
 | FC battery pigtail - | XT60 to FC battery pad | 12 AWG | 223 | 8.5 |
 | Wing power + L | FC ESC pad to the wing XT60 | 14 AWG | 148 | 3.6 |
 | Wing power + R | FC ESC pad to the wing XT60 | 14 AWG | 148 | 3.6 |
 | Wing power - L | FC ESC pad to the wing XT60 | 14 AWG | 151 | 3.6 |
 | Wing power - R | FC ESC pad to the wing XT60 | 14 AWG | 151 | 3.6 |
-| Nacelle power + L | wing XT60 to ESC | 14 AWG | 300 | 7.2 |
-| Nacelle power + R | wing XT60 to ESC | 14 AWG | 300 | 7.2 |
-| Nacelle power - L | wing XT60 to ESC | 14 AWG | 299 | 7.2 |
-| Nacelle power - R | wing XT60 to ESC | 14 AWG | 299 | 7.2 |
-| Nacelle signal cable (ESC signal + tilt servo) L | 3 wires ESC signal/telemetry/ground, 3 wires tilt servo | 6 x 26 AWG | 334 | 4.6 |
-| Nacelle signal cable (ESC signal + tilt servo) R | 3 wires ESC signal/telemetry/ground, 3 wires tilt servo | 6 x 26 AWG | 334 | 4.6 |
+| Nacelle power + L | wing XT60 to ESC | 14 AWG | 296 | 7.1 |
+| Nacelle power + R | wing XT60 to ESC | 14 AWG | 296 | 7.1 |
+| Nacelle power - L | wing XT60 to ESC | 14 AWG | 293 | 7.0 |
+| Nacelle power - R | wing XT60 to ESC | 14 AWG | 293 | 7.0 |
+| Nacelle signal cable (ESC signal + tilt servo) L | 3 wires ESC signal/telemetry/ground, 3 wires tilt servo | 6 x 26 AWG | 333 | 4.6 |
+| Nacelle signal cable (ESC signal + tilt servo) R | 3 wires ESC signal/telemetry/ground, 3 wires tilt servo | 6 x 26 AWG | 333 | 4.6 |
 | ESC signal branch L | signal, telemetry, ground | 3 x 26 AWG | 19 | 0.1 |
 | ESC signal branch R | signal, telemetry, ground | 3 x 26 AWG | 19 | 0.1 |
 | Tilt servo lead L | 8.4 V, ground, signal | 3 x 26 AWG | 13 | 0.1 |
@@ -43,10 +43,10 @@ Last check (built model): 51 of 51 wires have a free path, 82 of 82 fasteners ca
 | Aileron harness R | 5 V, ground, signal | 3 x 26 AWG | 56 | 0.4 |
 | BEC input | battery voltage to the BEC | 2 x 26 AWG | 26 | 0.1 |
 | BEC output to the FC servo rail | 8.4 V to the tilt servo pins only | 2 x 26 AWG | 56 | 0.3 |
-| Rear ESC power + | FC ESC pad to rear ESC | 14 AWG | 221 | 5.3 |
-| Rear ESC power - | FC ESC pad to rear ESC | 14 AWG | 221 | 5.3 |
-| Rear ESC signal | signal, telemetry, ground | 3 x 26 AWG | 240 | 1.7 |
-| Rear phase wires (3 x 16 AWG) | ESC up the pylon to the motor | 3 x 16 AWG | 155 | 7.0 |
+| Rear ESC power + | FC ESC pad to rear ESC | 14 AWG | 193 | 4.6 |
+| Rear ESC power - | FC ESC pad to rear ESC | 14 AWG | 193 | 4.6 |
+| Rear ESC signal | signal, telemetry, ground | 3 x 26 AWG | 212 | 1.5 |
+| Rear phase wires (3 x 16 AWG) | ESC up the pylon to the motor | 3 x 16 AWG | 154 | 6.9 |
 | Elevator servo lead | 5 V, ground, signal; extension plug at the boom exit | 3 x 26 AWG | 727 | 5.0 |
 | Rudder servo lead | 5 V, ground, signal; extension plug at the boom exit so the tail comes off | 3 x 26 AWG | 751 | 5.2 |
 | GPS + compass cable | 5 V, ground, TX, RX, SDA, SCL; unplug at the GPS to lift the hatch | 6 x 26 AWG | 177 | 2.4 |
@@ -54,13 +54,13 @@ Last check (built model): 51 of 51 wires have a free path, 82 of 82 fasteners ca
 | ELRS antenna coax 1 | U.FL coax | 1.4 mm | 58 | 0.2 |
 | ELRS antenna coax 2 | U.FL coax | 1.4 mm | 77 | 0.3 |
 | VTX cable | battery voltage, ground, MSP TX, RX | 4 x 26 AWG | 406 | 3.7 |
-| VTX antenna coax L | U.FL to SMA pigtail | 1.4 mm | 54 | 0.2 |
-| VTX antenna coax R | U.FL to SMA pigtail | 1.4 mm | 54 | 0.2 |
+| VTX antenna coax L | U.FL to SMA pigtail | 1.4 mm | 53 | 0.2 |
+| VTX antenna coax R | U.FL to SMA pigtail | 1.4 mm | 53 | 0.2 |
 | Camera MIPI cable | 140 mm MIPI coax, with a loop behind the camera for pan and tilt; unplug at the VTX to take the nose off | 3.0 mm | 85 | 0.3 |
 | Gimbal pan servo lead | 5 V, ground, signal; extension plug behind the nose module | 3 x 26 AWG | 458 | 3.2 |
 | Gimbal tilt servo lead | 5 V, ground, signal; loop for the pan travel; extension plug behind the nose module | 3 x 26 AWG | 533 | 3.7 |
 
-Total: 9.5 m of wire and cable, 141 g, centred at x = 87 mm (routes as modelled, without service loops; add about 15 % when cutting).
+Total: 9.4 m of wire and cable, 139 g, centred at x = 83 mm (routes as modelled, without service loops; add about 15 % when cutting).
 
 ## Fasteners
 

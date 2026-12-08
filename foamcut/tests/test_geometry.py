@@ -44,7 +44,7 @@ def test_segment_times_synchronised_and_capped():
 def test_kerf_feed_model_slower_burns_wider():
     cfg = load_config(overrides={"kerf": {"mode": "feed"}})
     k = kerf_from_speed(np.array([200.0, 120.0, 60.0]), cfg["kerf"], 200.0, "b")
-    assert k[0] == pytest.approx(1.2) and k[0] < k[1] < k[2]
+    assert k[0] == pytest.approx(cfg["kerf"]["kerf_ref"]) and k[0] < k[1] < k[2]
     cfg = load_config(overrides={"kerf": {"mode": "per_side", "kerf_root": 1.1, "kerf_tip": 1.5}})
     assert kerf_from_speed(np.ones(2), cfg["kerf"], 200, "a")[0] == 1.1
     assert kerf_from_speed(np.ones(2), cfg["kerf"], 200, "b")[0] == 1.5

@@ -3,10 +3,10 @@
   "axes": [
    "X",
    "Y",
-   "U",
-   "V"
+   "Z",
+   "A"
   ],
-  "tower_span": 850.0,
+  "tower_span": 1064.0,
   "panel_offset": 50.0,
   "tail_panel_offset": "center",
   "travel": {
@@ -16,16 +16,16 @@
    ],
    "v": [
     0.0,
-    450.0
+    200.0
    ]
   },
   "max_feed": 1200.0,
   "travel_feed": 600.0,
-  "cut_feed": 200.0,
+  "cut_feed": 250.0,
   "feed_mode": "g93",
   "heat_on": "M3 S{power}",
   "heat_off": "M5",
-  "wire_power": 1000,
+  "wire_power": 30,
   "preheat_s": 3.0,
   "dwell_cmd": "G4 P{s:.2f}",
   "dwell_le_s": 0.5,
@@ -34,11 +34,11 @@
   "return_home": true,
   "kerf": {
    "mode": "fixed",
-   "kerf": 1.2,
-   "kerf_root": 1.2,
-   "kerf_tip": 1.6,
-   "wire_d": 0.3,
-   "kerf_ref": 1.2,
+   "kerf": 1.0,
+   "kerf_root": 1.0,
+   "kerf_tip": 1.3,
+   "wire_d": 0.4,
+   "kerf_ref": 1.0,
    "v_ref": null,
    "exponent": 1.0,
    "kerf_min": 0.4,
@@ -93,6 +93,14 @@
    "hinge_top_skin": 1.0
   },
   "fuselage": {
+   "method": "rings",
+   "ring_length": 50.0,
+   "x_start": -326.0,
+   "cavity_end": 374.0,
+   "boom": {
+    "d": 16.3,
+    "z": -5.0
+   },
    "split_x": "auto",
    "auto_split_at": [
     -136.0
@@ -116,16 +124,16 @@
     {
      "name": "battery",
      "x": [
-      -215.0,
-      -5.0
+      -226.0,
+      -26.0
      ],
      "z": 2.0
     },
     {
      "name": "avionics",
      "x": [
-      80.0,
-      262.0
+      74.0,
+      274.0
      ],
      "z": 6.0
     }
@@ -135,8 +143,8 @@
  },
  "files": {
   "wing_R_core": {
-   "cut_time_min": 3.12,
-   "max_tower_speed": 448.9,
+   "cut_time_min": 2.51,
+   "max_tower_speed": 455.2,
    "n_moves": 204,
    "file": "wing_R_core.gcode",
    "ok": true,
@@ -144,22 +152,22 @@
    "extent": {
     "h": [
      0.0,
-     279.75
+     352.65
     ],
     "v": [
      0.0,
      72.74
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
     "root": 0.0006,
     "tip": 0.0005
    }
   },
   "wing_R_saddle_lower": {
-   "cut_time_min": 1.74,
-   "max_tower_speed": 448.8,
+   "cut_time_min": 1.4,
+   "max_tower_speed": 455.0,
    "n_moves": 103,
    "file": "wing_R_saddle_lower.gcode",
    "ok": true,
@@ -167,22 +175,22 @@
    "extent": {
     "h": [
      0.0,
-     294.14
+     367.14
     ],
     "v": [
      0.0,
      72.74
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
-    "root": 0.0015,
+    "root": 0.0011,
     "tip": 0.0005
    }
   },
   "wing_R_saddle_upper": {
-   "cut_time_min": 1.75,
-   "max_tower_speed": 448.9,
+   "cut_time_min": 1.41,
+   "max_tower_speed": 455.3,
    "n_moves": 103,
    "file": "wing_R_saddle_upper.gcode",
    "ok": true,
@@ -190,22 +198,22 @@
    "extent": {
     "h": [
      0.0,
-     294.14
+     367.14
     ],
     "v": [
      0.0,
      72.74
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
-    "root": 0.0007,
-    "tip": 0.0007
+    "root": 0.0011,
+    "tip": 0.0006
    }
   },
   "wing_R_spar_main_slot": {
-   "cut_time_min": 0.39,
-   "max_tower_speed": 464.3,
+   "cut_time_min": 0.33,
+   "max_tower_speed": 472.5,
    "n_moves": 3,
    "file": "wing_R_spar_main_slot.gcode",
    "ok": true,
@@ -213,22 +221,22 @@
    "extent": {
     "h": [
      0.0,
-     122.38
+     195.48
     ],
     "v": [
      0.0,
      72.74
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
     "root": 0.0003,
     "tip": 0.0003
    }
   },
   "wing_R_spar_outer_slot": {
-   "cut_time_min": 0.37,
-   "max_tower_speed": 464.0,
+   "cut_time_min": 0.31,
+   "max_tower_speed": 472.1,
    "n_moves": 3,
    "file": "wing_R_spar_outer_slot.gcode",
    "ok": true,
@@ -236,22 +244,22 @@
    "extent": {
     "h": [
      0.0,
-     120.38
+     193.48
     ],
     "v": [
      0.0,
      72.74
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
     "root": 0.0003,
-    "tip": 0.0003
+    "tip": 0.0004
    }
   },
   "wing_R_pin_slot": {
-   "cut_time_min": 0.24,
-   "max_tower_speed": 564.4,
+   "cut_time_min": 0.21,
+   "max_tower_speed": 588.4,
    "n_moves": 3,
    "file": "wing_R_pin_slot.gcode",
    "ok": true,
@@ -259,21 +267,67 @@
    "extent": {
     "h": [
      0.0,
-     218.38
+     291.48
     ],
     "v": [
      0.0,
      72.74
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
-    "root": 0.0003
+    "root": 0.0004
+   }
+  },
+  "wing_R_tunnel_front_slot": {
+   "cut_time_min": 0.24,
+   "max_tower_speed": 465.6,
+   "n_moves": 3,
+   "file": "wing_R_tunnel_front_slot.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     172.48
+    ],
+    "v": [
+     0.0,
+     72.74
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0004,
+    "tip": 0.0005
+   }
+  },
+  "wing_R_tunnel_rear_slot": {
+   "cut_time_min": 0.24,
+   "max_tower_speed": 476.4,
+   "n_moves": 3,
+   "file": "wing_R_tunnel_rear_slot.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     209.48
+    ],
+    "v": [
+     0.0,
+     72.74
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0005,
+    "tip": 0.0005
    }
   },
   "wing_R_aileron_hinge": {
-   "cut_time_min": 0.33,
-   "max_tower_speed": 494.3,
+   "cut_time_min": 0.27,
+   "max_tower_speed": 493.0,
    "n_moves": 2,
    "file": "wing_R_aileron_hinge.gcode",
    "ok": true,
@@ -281,22 +335,22 @@
    "extent": {
     "h": [
      0.0,
-     154.49
+     239.62
     ],
     "v": [
      0.0,
      72.74
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
     "root": 0.0003,
-    "tip": 0.0002
+    "tip": 0.0001
    }
   },
   "wing_L_core": {
-   "cut_time_min": 3.12,
-   "max_tower_speed": 448.7,
+   "cut_time_min": 2.51,
+   "max_tower_speed": 454.2,
    "n_moves": 204,
    "file": "wing_L_core.gcode",
    "ok": true,
@@ -304,22 +358,22 @@
    "extent": {
     "h": [
      0.0,
-     281.05
+     360.01
     ],
     "v": [
      0.0,
      72.74
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
-    "root": 0.0006,
-    "tip": 0.0006
+    "root": 0.0005,
+    "tip": 0.0005
    }
   },
   "wing_L_saddle_lower": {
-   "cut_time_min": 1.74,
-   "max_tower_speed": 448.6,
+   "cut_time_min": 1.4,
+   "max_tower_speed": 454.0,
    "n_moves": 103,
    "file": "wing_L_saddle_lower.gcode",
    "ok": true,
@@ -327,22 +381,22 @@
    "extent": {
     "h": [
      0.0,
-     295.45
+     374.5
     ],
     "v": [
      0.0,
      72.74
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
-    "root": 0.0014,
+    "root": 0.0009,
     "tip": 0.0005
    }
   },
   "wing_L_saddle_upper": {
-   "cut_time_min": 1.75,
-   "max_tower_speed": 448.7,
+   "cut_time_min": 1.41,
+   "max_tower_speed": 454.3,
    "n_moves": 103,
    "file": "wing_L_saddle_upper.gcode",
    "ok": true,
@@ -350,22 +404,22 @@
    "extent": {
     "h": [
      0.0,
-     295.45
+     374.5
     ],
     "v": [
      0.0,
      72.74
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
-    "root": 0.0007,
+    "root": 0.0006,
     "tip": 0.0005
    }
   },
   "wing_L_spar_main_slot": {
-   "cut_time_min": 0.39,
-   "max_tower_speed": 464.7,
+   "cut_time_min": 0.33,
+   "max_tower_speed": 475.3,
    "n_moves": 3,
    "file": "wing_L_spar_main_slot.gcode",
    "ok": true,
@@ -373,22 +427,22 @@
    "extent": {
     "h": [
      0.0,
-     122.38
+     195.48
     ],
     "v": [
      0.0,
      72.74
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
-    "root": 0.0004,
+    "root": 0.0003,
     "tip": 0.0003
    }
   },
   "wing_L_spar_outer_slot": {
-   "cut_time_min": 0.37,
-   "max_tower_speed": 464.4,
+   "cut_time_min": 0.31,
+   "max_tower_speed": 474.8,
    "n_moves": 3,
    "file": "wing_L_spar_outer_slot.gcode",
    "ok": true,
@@ -396,22 +450,22 @@
    "extent": {
     "h": [
      0.0,
-     120.38
+     193.48
     ],
     "v": [
      0.0,
      72.74
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
     "root": 0.0003,
     "tip": 0.0003
    }
   },
   "wing_L_pin_slot": {
-   "cut_time_min": 0.24,
-   "max_tower_speed": 560.5,
+   "cut_time_min": 0.21,
+   "max_tower_speed": 569.7,
    "n_moves": 3,
    "file": "wing_L_pin_slot.gcode",
    "ok": true,
@@ -419,21 +473,67 @@
    "extent": {
     "h": [
      0.0,
-     218.38
+     291.48
     ],
     "v": [
      0.0,
      72.74
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
     "root": 0.0003
    }
   },
+  "wing_L_tunnel_front_slot": {
+   "cut_time_min": 0.24,
+   "max_tower_speed": 467.6,
+   "n_moves": 3,
+   "file": "wing_L_tunnel_front_slot.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     172.48
+    ],
+    "v": [
+     0.0,
+     72.74
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0003,
+    "tip": 0.0004
+   }
+  },
+  "wing_L_tunnel_rear_slot": {
+   "cut_time_min": 0.24,
+   "max_tower_speed": 479.6,
+   "n_moves": 3,
+   "file": "wing_L_tunnel_rear_slot.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     209.48
+    ],
+    "v": [
+     0.0,
+     72.74
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0005,
+    "tip": 0.0005
+   }
+  },
   "wing_L_aileron_hinge": {
-   "cut_time_min": 0.33,
-   "max_tower_speed": 495.5,
+   "cut_time_min": 0.27,
+   "max_tower_speed": 498.7,
    "n_moves": 2,
    "file": "wing_L_aileron_hinge.gcode",
    "ok": true,
@@ -441,22 +541,22 @@
    "extent": {
     "h": [
      0.0,
-     151.88
+     224.88
     ],
     "v": [
      0.0,
      72.74
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
-    "root": 0.0,
+    "root": 0.0001,
     "tip": 0.0003
    }
   },
   "htail_core": {
-   "cut_time_min": 1.22,
-   "max_tower_speed": 504.8,
+   "cut_time_min": 0.99,
+   "max_tower_speed": 758.3,
    "n_moves": 204,
    "file": "htail_core.gcode",
    "ok": true,
@@ -464,22 +564,22 @@
    "extent": {
     "h": [
      0.0,
-     264.32
+     317.13
     ],
     "v": [
      0.0,
      57.84
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
     "root": 0.0005,
     "tip": 0.0005
    }
   },
   "htail_saddle_lower": {
-   "cut_time_min": 0.72,
-   "max_tower_speed": 504.8,
+   "cut_time_min": 0.58,
+   "max_tower_speed": 758.3,
    "n_moves": 103,
    "file": "htail_saddle_lower.gcode",
    "ok": true,
@@ -487,22 +587,22 @@
    "extent": {
     "h": [
      0.0,
-     278.71
+     331.62
     ],
     "v": [
      0.0,
      57.84
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
-    "root": 0.0004,
-    "tip": 0.0004
+    "root": 0.0005,
+    "tip": 0.0005
    }
   },
   "htail_saddle_upper": {
-   "cut_time_min": 0.72,
-   "max_tower_speed": 504.8,
+   "cut_time_min": 0.58,
+   "max_tower_speed": 758.3,
    "n_moves": 103,
    "file": "htail_saddle_upper.gcode",
    "ok": true,
@@ -510,22 +610,22 @@
    "extent": {
     "h": [
      0.0,
-     278.71
+     331.62
     ],
     "v": [
      0.0,
      57.84
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
     "root": 0.0005,
     "tip": 0.0005
    }
   },
   "fin_core": {
-   "cut_time_min": 1.8,
-   "max_tower_speed": 554.5,
+   "cut_time_min": 1.45,
+   "max_tower_speed": 836.2,
    "n_moves": 204,
    "file": "fin_core.gcode",
    "ok": true,
@@ -533,22 +633,22 @@
    "extent": {
     "h": [
      0.0,
-     422.52
+     511.44
     ],
     "v": [
      0.0,
      61.44
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
     "root": 0.0005,
     "tip": 0.0005
    }
   },
   "fin_saddle_lower": {
-   "cut_time_min": 1.07,
-   "max_tower_speed": 554.5,
+   "cut_time_min": 0.87,
+   "max_tower_speed": 836.2,
    "n_moves": 103,
    "file": "fin_saddle_lower.gcode",
    "ok": true,
@@ -556,22 +656,22 @@
    "extent": {
     "h": [
      0.0,
-     436.92
+     525.93
     ],
     "v": [
      0.0,
      61.44
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
-    "root": 0.0008,
+    "root": 0.0005,
     "tip": 0.0005
    }
   },
   "fin_saddle_upper": {
-   "cut_time_min": 1.07,
-   "max_tower_speed": 554.5,
+   "cut_time_min": 0.87,
+   "max_tower_speed": 836.2,
    "n_moves": 103,
    "file": "fin_saddle_upper.gcode",
    "ok": true,
@@ -579,155 +679,707 @@
    "extent": {
     "h": [
      0.0,
-     436.92
+     525.93
     ],
     "v": [
      0.0,
      61.44
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
-    "root": 0.0007,
-    "tip": 0.0005
+    "root": 0.0004,
+    "tip": 0.0004
    }
   },
-  "fuselage_side": {
-   "cut_time_min": 8.61,
+  "fuselage_ring_00a": {
+   "cut_time_min": 2.35,
    "max_tower_speed": 424.3,
-   "n_moves": 245,
-   "file": "fuselage_side.gcode",
+   "n_moves": 364,
+   "file": "fuselage_ring_00a.gcode",
    "ok": true,
    "problems": [],
    "extent": {
     "h": [
      0.0,
-     850.6
+     130.56
+    ],
+    "v": [
+     0.0,
+     128.63
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0008,
+    "tip": 0.0008
+   }
+  },
+  "fuselage_ring_00b": {
+   "cut_time_min": 2.62,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_00b.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     137.38
+    ],
+    "v": [
+     0.0,
+     134.52
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0007,
+    "tip": 0.0007
+   }
+  },
+  "fuselage_ring_01": {
+   "cut_time_min": 2.94,
+   "max_tower_speed": 700.9,
+   "n_moves": 364,
+   "file": "fuselage_ring_01.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     197.53
+    ],
+    "v": [
+     0.0,
+     156.84
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0006,
+    "tip": 0.0007
+   }
+  },
+  "fuselage_ring_02": {
+   "cut_time_min": 2.97,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_02.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     157.25
     ],
     "v": [
      0.0,
      140.0
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0006,
+    "tip": 0.0005
+   }
+  },
+  "fuselage_ring_02_lid": {
+   "cut_time_min": 0.56,
+   "max_tower_speed": 424.3,
+   "n_moves": 3,
+   "file": "fuselage_ring_02_lid.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     163.0
+    ],
+    "v": [
+     0.0,
+     140.0
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0,
+    "tip": 0.0
+   }
+  },
+  "fuselage_ring_03": {
+   "cut_time_min": 2.97,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_03.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     148.5
+    ],
+    "v": [
+     0.0,
+     140.0
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0007,
+    "tip": 0.0007
+   }
+  },
+  "fuselage_ring_03_lid": {
+   "cut_time_min": 0.56,
+   "max_tower_speed": 424.3,
+   "n_moves": 3,
+   "file": "fuselage_ring_03_lid.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     163.0
+    ],
+    "v": [
+     0.0,
+     140.0
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0,
+    "tip": 0.0
+   }
+  },
+  "fuselage_ring_04": {
+   "cut_time_min": 2.97,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_04.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     148.5
+    ],
+    "v": [
+     0.0,
+     140.0
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0007,
+    "tip": 0.0007
+   }
+  },
+  "fuselage_ring_04_lid": {
+   "cut_time_min": 0.56,
+   "max_tower_speed": 424.3,
+   "n_moves": 3,
+   "file": "fuselage_ring_04_lid.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     163.0
+    ],
+    "v": [
+     0.0,
+     140.0
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0,
+    "tip": 0.0
+   }
+  },
+  "fuselage_ring_05": {
+   "cut_time_min": 2.97,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_05.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     148.5
+    ],
+    "v": [
+     0.0,
+     140.0
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0005,
+    "tip": 0.0005
+   }
+  },
+  "fuselage_ring_05_lid": {
+   "cut_time_min": 0.56,
+   "max_tower_speed": 424.3,
+   "n_moves": 3,
+   "file": "fuselage_ring_05_lid.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     163.0
+    ],
+    "v": [
+     0.0,
+     140.0
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0,
+    "tip": 0.0
+   }
+  },
+  "fuselage_ring_06": {
+   "cut_time_min": 2.97,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_06.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     148.5
+    ],
+    "v": [
+     0.0,
+     139.95
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0005,
+    "tip": 0.0005
+   }
+  },
+  "fuselage_ring_07": {
+   "cut_time_min": 2.96,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_07.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     148.5
+    ],
+    "v": [
+     0.0,
+     139.7
+    ]
+   },
+   "max_foam_speed": 250.0,
    "section_error_mm": {
     "root": 0.0006,
     "tip": 0.0006
    }
   },
-  "fuselage_plan": {
-   "cut_time_min": 8.59,
+  "fuselage_ring_08": {
+   "cut_time_min": 2.96,
    "max_tower_speed": 424.3,
-   "n_moves": 245,
-   "file": "fuselage_plan.gcode",
+   "n_moves": 364,
+   "file": "fuselage_ring_08.gcode",
    "ok": true,
    "problems": [],
    "extent": {
     "h": [
      0.0,
-     850.6
+     148.5
     ],
     "v": [
      0.0,
-     138.0
+     139.21
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
-    "root": 0.0005,
+    "root": 0.0006,
     "tip": 0.0005
    }
   },
-  "fuselage_pocket": {
-   "cut_time_min": 8.25,
+  "fuselage_ring_08_lid": {
+   "cut_time_min": 0.56,
    "max_tower_speed": 424.3,
-   "n_moves": 205,
-   "file": "fuselage_pocket.gcode",
+   "n_moves": 3,
+   "file": "fuselage_ring_08_lid.gcode",
    "ok": true,
    "problems": [],
    "extent": {
     "h": [
      0.0,
-     865.0
+     163.0
     ],
     "v": [
      0.0,
-     138.0
+     139.21
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
-    "root": 0.0005,
-    "tip": 0.0005
+    "root": 0.0002,
+    "tip": 0.0002
    }
   },
-  "fuselage_plug_floor": {
-   "cut_time_min": 3.67,
+  "fuselage_ring_09": {
+   "cut_time_min": 2.95,
    "max_tower_speed": 424.3,
-   "n_moves": 102,
-   "file": "fuselage_plug_floor.gcode",
+   "n_moves": 364,
+   "file": "fuselage_ring_09.gcode",
    "ok": true,
    "problems": [],
    "extent": {
     "h": [
      0.0,
-     795.0
+     150.54
     ],
     "v": [
      0.0,
-     140.0
+     138.48
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
-    "root": 0.044,
-    "tip": 0.044
+    "root": 0.0007,
+    "tip": 0.0007
    }
   },
-  "fuselage_plug_roof": {
-   "cut_time_min": 3.64,
+  "fuselage_ring_09_lid": {
+   "cut_time_min": 0.56,
    "max_tower_speed": 424.3,
-   "n_moves": 102,
-   "file": "fuselage_plug_roof.gcode",
+   "n_moves": 3,
+   "file": "fuselage_ring_09_lid.gcode",
    "ok": true,
    "problems": [],
    "extent": {
     "h": [
      0.0,
-     795.0
+     163.0
     ],
     "v": [
      0.0,
-     140.0
+     138.48
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
    "section_error_mm": {
-    "root": 0.0218,
-    "tip": 0.0218
+    "root": 0.0003,
+    "tip": 0.0003
    }
   },
-  "fuselage_hatch_split": {
-   "cut_time_min": 4.2,
-   "max_tower_speed": 424.3,
-   "n_moves": 7,
-   "file": "fuselage_hatch_split.gcode",
+  "fuselage_ring_10": {
+   "cut_time_min": 2.94,
+   "max_tower_speed": 740.0,
+   "n_moves": 364,
+   "file": "fuselage_ring_10.gcode",
    "ok": true,
    "problems": [],
    "extent": {
     "h": [
      0.0,
-     865.0
+     163.65
     ],
     "v": [
      0.0,
-     140.0
+     178.11
     ]
    },
-   "max_foam_speed": 200.0,
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0007,
+    "tip": 0.0007
+   }
+  },
+  "fuselage_ring_10_lid": {
+   "cut_time_min": 0.56,
+   "max_tower_speed": 424.3,
+   "n_moves": 3,
+   "file": "fuselage_ring_10_lid.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     162.6
+    ],
+    "v": [
+     0.0,
+     176.09
+    ]
+   },
+   "max_foam_speed": 250.0,
    "section_error_mm": {
     "root": 0.0001,
     "tip": 0.0001
+   }
+  },
+  "fuselage_ring_11a": {
+   "cut_time_min": 2.68,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_11a.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     145.03
+    ],
+    "v": [
+     0.0,
+     129.13
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0009,
+    "tip": 0.0009
+   }
+  },
+  "fuselage_ring_11a_lid": {
+   "cut_time_min": 0.55,
+   "max_tower_speed": 424.3,
+   "n_moves": 3,
+   "file": "fuselage_ring_11a_lid.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     159.53
+    ],
+    "v": [
+     0.0,
+     129.13
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0003,
+    "tip": 0.0003
+   }
+  },
+  "fuselage_ring_11b": {
+   "cut_time_min": 2.52,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_11b.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     142.61
+    ],
+    "v": [
+     0.0,
+     124.2
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0008,
+    "tip": 0.0008
+   }
+  },
+  "fuselage_ring_11b_lid": {
+   "cut_time_min": 0.54,
+   "max_tower_speed": 424.3,
+   "n_moves": 3,
+   "file": "fuselage_ring_11b_lid.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     157.11
+    ],
+    "v": [
+     0.0,
+     124.2
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0002,
+    "tip": 0.0002
+   }
+  },
+  "fuselage_ring_12a": {
+   "cut_time_min": 2.25,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_12a.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     135.72
+    ],
+    "v": [
+     0.0,
+     117.25
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0008,
+    "tip": 0.0008
+   }
+  },
+  "fuselage_ring_12b": {
+   "cut_time_min": 1.91,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_12b.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     122.94
+    ],
+    "v": [
+     0.0,
+     107.63
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0007,
+    "tip": 0.0007
+   }
+  },
+  "fuselage_ring_13a": {
+   "cut_time_min": 1.6,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_13a.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     109.32
+    ],
+    "v": [
+     0.0,
+     97.6
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0008,
+    "tip": 0.0008
+   }
+  },
+  "fuselage_ring_13b": {
+   "cut_time_min": 1.35,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_13b.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     99.43
+    ],
+    "v": [
+     0.0,
+     89.2
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0007,
+    "tip": 0.0007
+   }
+  },
+  "fuselage_ring_14a": {
+   "cut_time_min": 1.02,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_14a.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     91.36
+    ],
+    "v": [
+     0.0,
+     81.67
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0006,
+    "tip": 0.0006
+   }
+  },
+  "fuselage_ring_14b": {
+   "cut_time_min": 0.9,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_14b.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     84.1
+    ],
+    "v": [
+     0.0,
+     74.58
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0007,
+    "tip": 0.0007
+   }
+  },
+  "fuselage_ring_15": {
+   "cut_time_min": 0.79,
+   "max_tower_speed": 424.3,
+   "n_moves": 364,
+   "file": "fuselage_ring_15.gcode",
+   "ok": true,
+   "problems": [],
+   "extent": {
+    "h": [
+     0.0,
+     77.86
+    ],
+    "v": [
+     0.0,
+     67.96
+    ]
+   },
+   "max_foam_speed": 250.0,
+   "section_error_mm": {
+    "root": 0.0007,
+    "tip": 0.0007
    }
   }
  },
@@ -787,6 +1439,42 @@
    "axis_minus_thickness_centre_at_y46": -0.02,
    "axis_minus_thickness_centre_at_y130": 0.0
   },
+  "wing_R_tunnel_front_slot": {
+   "label": "front wire tunnel (8 mm): ESC power, ESC signal, tilt servo, airspeed",
+   "tube_d": 8.0,
+   "slot_width": 8.6,
+   "x": 44.0,
+   "z_axis": 2.0,
+   "tube_span_y": [
+    46.0,
+    432.0
+   ],
+   "extra_depth_at_y_in": 0.3,
+   "min_skin": 1.04,
+   "min_skin_at_y": 750.0,
+   "slot_leaves_lower_surface_at_y": null,
+   "warnings": [],
+   "axis_minus_thickness_centre_at_y46": -1.56,
+   "axis_minus_thickness_centre_at_y432": -0.69
+  },
+  "wing_R_tunnel_rear_slot": {
+   "label": "rear wire tunnel (6 mm): aileron servo lead",
+   "tube_d": 6.0,
+   "slot_width": 6.6,
+   "x": 82.0,
+   "z_axis": 3.0,
+   "tube_span_y": [
+    46.0,
+    351.0
+   ],
+   "extra_depth_at_y_in": 0.0,
+   "min_skin": 2.55,
+   "min_skin_at_y": 750.0,
+   "slot_leaves_lower_surface_at_y": null,
+   "warnings": [],
+   "axis_minus_thickness_centre_at_y46": -0.35,
+   "axis_minus_thickness_centre_at_y351": 0.04
+  },
   "wing_L_spar_main_slot": {
    "label": "main spar sleeve slot (14 mm sleeve)",
    "tube_d": 14.0,
@@ -841,6 +1529,42 @@
    "axis_minus_thickness_centre_at_y46": -0.02,
    "axis_minus_thickness_centre_at_y130": 0.0
   },
+  "wing_L_tunnel_front_slot": {
+   "label": "front wire tunnel (8 mm): ESC power, ESC signal, tilt servo, airspeed",
+   "tube_d": 8.0,
+   "slot_width": 8.6,
+   "x": 44.0,
+   "z_axis": 2.0,
+   "tube_span_y": [
+    46.0,
+    432.0
+   ],
+   "extra_depth_at_y_in": 0.3,
+   "min_skin": 1.04,
+   "min_skin_at_y": 750.0,
+   "slot_leaves_lower_surface_at_y": null,
+   "warnings": [],
+   "axis_minus_thickness_centre_at_y46": -1.56,
+   "axis_minus_thickness_centre_at_y432": -0.69
+  },
+  "wing_L_tunnel_rear_slot": {
+   "label": "rear wire tunnel (6 mm): aileron servo lead",
+   "tube_d": 6.0,
+   "slot_width": 6.6,
+   "x": 82.0,
+   "z_axis": 3.0,
+   "tube_span_y": [
+    46.0,
+    351.0
+   ],
+   "extra_depth_at_y_in": 0.0,
+   "min_skin": 2.55,
+   "min_skin_at_y": 750.0,
+   "slot_leaves_lower_surface_at_y": null,
+   "warnings": [],
+   "axis_minus_thickness_centre_at_y46": -0.35,
+   "axis_minus_thickness_centre_at_y351": 0.04
+  },
   "wing": {
    "root_y": 46.0,
    "tip_y": 750.0,
@@ -855,49 +1579,392 @@
    "note": "0 deg dihedral: root faces cut square (block end), no bevel; sections cut at their absolute twist relative to the saddle / block bottom (= aircraft horizontal)"
   },
   "fuselage": {
-   "segments": [
-    [
-     -360.0,
-     440.0
-    ]
-   ],
-   "pocket": {
-    "fuselage": {
+   "method": "rings",
+   "ring_length": 50.0,
+   "wall": 5.0,
+   "rings": [
+    {
+     "i": 0,
+     "tag": "00a",
      "x": [
       -326.0,
-      380.0
+      -301.0
      ],
-     "max_inner_width": 76.0,
-     "max_inner_height": 83.2
-    }
-   },
-   "warnings": [],
-   "min_floor_slice_at_plug_edge": 5.37,
-   "wall": 5.0,
-   "pocket_width_frac": 0.8636,
-   "battery_bay": {
-    "box_w_x_z": [
-     70.0,
-     [
-      -93.0,
-      97.0
+     "block_w_h_len": [
+      100.1,
+      108.6,
+      25.0
      ],
-     [
-      -66.0,
-      -22.0
-     ]
-    ],
-    "margins_mm": {
-     "width": 3.0,
-     "floor": 0.0,
-     "roof": 38.65
+     "inside": "cavity",
+     "hatch": null,
+     "straight_sided": true,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 104.1
     },
-    "pocket_at_bay_w_floor_roof": [
-     76.0,
-     -66.0,
-     16.7
-    ]
-   }
+    {
+     "i": 0,
+     "tag": "00b",
+     "x": [
+      -301.0,
+      -276.0
+     ],
+     "block_w_h_len": [
+      106.9,
+      114.5,
+      25.0
+     ],
+     "inside": "cavity",
+     "hatch": null,
+     "straight_sided": true,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 110.0
+    },
+    {
+     "i": 1,
+     "tag": "01",
+     "x": [
+      -276.0,
+      -226.0
+     ],
+     "block_w_h_len": [
+      116.3,
+      119.3,
+      50.0
+     ],
+     "inside": "cavity",
+     "hatch": null,
+     "straight_sided": false,
+     "riser_mm": 17.6,
+     "tower_range_v_mm": 148.4
+    },
+    {
+     "i": 2,
+     "tag": "02",
+     "x": [
+      -226.0,
+      -176.0
+     ],
+     "block_w_h_len": [
+      118.0,
+      120.0,
+      50.0
+     ],
+     "inside": "cavity",
+     "hatch": "battery",
+     "straight_sided": false,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 120.5
+    },
+    {
+     "i": 3,
+     "tag": "03",
+     "x": [
+      -176.0,
+      -126.0
+     ],
+     "block_w_h_len": [
+      118.0,
+      120.0,
+      50.0
+     ],
+     "inside": "cavity",
+     "hatch": "battery",
+     "straight_sided": false,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 115.5
+    },
+    {
+     "i": 4,
+     "tag": "04",
+     "x": [
+      -126.0,
+      -76.0
+     ],
+     "block_w_h_len": [
+      118.0,
+      120.0,
+      50.0
+     ],
+     "inside": "cavity",
+     "hatch": "battery",
+     "straight_sided": false,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 115.5
+    },
+    {
+     "i": 5,
+     "tag": "05",
+     "x": [
+      -76.0,
+      -26.0
+     ],
+     "block_w_h_len": [
+      118.0,
+      120.0,
+      50.0
+     ],
+     "inside": "cavity",
+     "hatch": "battery",
+     "straight_sided": false,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 115.7
+    },
+    {
+     "i": 6,
+     "tag": "06",
+     "x": [
+      -26.0,
+      24.0
+     ],
+     "block_w_h_len": [
+      118.0,
+      120.0,
+      50.0
+     ],
+     "inside": "cavity",
+     "hatch": null,
+     "straight_sided": false,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 116.7
+    },
+    {
+     "i": 7,
+     "tag": "07",
+     "x": [
+      24.0,
+      74.0
+     ],
+     "block_w_h_len": [
+      118.0,
+      119.7,
+      50.0
+     ],
+     "inside": "cavity",
+     "hatch": null,
+     "straight_sided": false,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 117.7
+    },
+    {
+     "i": 8,
+     "tag": "08",
+     "x": [
+      74.0,
+      124.0
+     ],
+     "block_w_h_len": [
+      118.0,
+      119.2,
+      50.0
+     ],
+     "inside": "cavity",
+     "hatch": "avionics",
+     "straight_sided": false,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 118.4
+    },
+    {
+     "i": 9,
+     "tag": "09",
+     "x": [
+      124.0,
+      174.0
+     ],
+     "block_w_h_len": [
+      118.0,
+      118.5,
+      50.0
+     ],
+     "inside": "cavity",
+     "hatch": "avionics",
+     "straight_sided": false,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 126.0
+    },
+    {
+     "i": 10,
+     "tag": "10",
+     "x": [
+      174.0,
+      224.0
+     ],
+     "block_w_h_len": [
+      117.6,
+      116.6,
+      50.0
+     ],
+     "inside": "cavity",
+     "hatch": "avionics",
+     "straight_sided": false,
+     "riser_mm": 39.5,
+     "tower_range_v_mm": 173.1
+    },
+    {
+     "i": 11,
+     "tag": "11a",
+     "x": [
+      224.0,
+      249.0
+     ],
+     "block_w_h_len": [
+      114.5,
+      109.1,
+      25.0
+     ],
+     "inside": "cavity",
+     "hatch": "avionics",
+     "straight_sided": true,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 104.6
+    },
+    {
+     "i": 11,
+     "tag": "11b",
+     "x": [
+      249.0,
+      274.0
+     ],
+     "block_w_h_len": [
+      112.1,
+      104.2,
+      25.0
+     ],
+     "inside": "cavity",
+     "hatch": "avionics",
+     "straight_sided": true,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 99.7
+    },
+    {
+     "i": 12,
+     "tag": "12a",
+     "x": [
+      274.0,
+      299.0
+     ],
+     "block_w_h_len": [
+      105.2,
+      97.2,
+      25.0
+     ],
+     "inside": "cavity",
+     "hatch": null,
+     "straight_sided": true,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 92.7
+    },
+    {
+     "i": 12,
+     "tag": "12b",
+     "x": [
+      299.0,
+      324.0
+     ],
+     "block_w_h_len": [
+      92.4,
+      87.6,
+      25.0
+     ],
+     "inside": "cavity",
+     "hatch": null,
+     "straight_sided": true,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 83.1
+    },
+    {
+     "i": 13,
+     "tag": "13a",
+     "x": [
+      324.0,
+      349.0
+     ],
+     "block_w_h_len": [
+      78.8,
+      77.6,
+      25.0
+     ],
+     "inside": "cavity",
+     "hatch": null,
+     "straight_sided": true,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 73.1
+    },
+    {
+     "i": 13,
+     "tag": "13b",
+     "x": [
+      349.0,
+      374.0
+     ],
+     "block_w_h_len": [
+      68.9,
+      69.2,
+      25.0
+     ],
+     "inside": "cavity",
+     "hatch": null,
+     "straight_sided": true,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 64.7
+    },
+    {
+     "i": 14,
+     "tag": "14a",
+     "x": [
+      374.0,
+      399.0
+     ],
+     "block_w_h_len": [
+      60.9,
+      61.7,
+      25.0
+     ],
+     "inside": "boom bore 16.3 mm",
+     "hatch": null,
+     "straight_sided": true,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 57.2
+    },
+    {
+     "i": 14,
+     "tag": "14b",
+     "x": [
+      399.0,
+      424.0
+     ],
+     "block_w_h_len": [
+      53.6,
+      54.6,
+      25.0
+     ],
+     "inside": "boom bore 16.3 mm",
+     "hatch": null,
+     "straight_sided": true,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 50.1
+    },
+    {
+     "i": 15,
+     "tag": "15",
+     "x": [
+      424.0,
+      440.0
+     ],
+     "block_w_h_len": [
+      47.4,
+      48.0,
+      16.0
+     ],
+     "inside": "boom bore 16.3 mm",
+     "hatch": null,
+     "straight_sided": true,
+     "riser_mm": 0.0,
+     "tower_range_v_mm": 43.5
+    }
+   ],
+   "warnings": [],
+   "max_step_to_sand_mm": 6.8,
+   "note": "after gluing: sand the straight-sided nose and tail slices fair, drill the 12 mm spar hole and the 4 mm pin hole through both sides, cut the wing-root seats, the wire slots, the pylon pocket and the antenna holes by hand"
   }
  },
  "airfoils": [

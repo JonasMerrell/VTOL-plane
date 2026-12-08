@@ -9,11 +9,14 @@ from foamcut.config import load_config, load_params
 from foamcut.simulate import parse, verify
 
 EXPECTED = {f"wing_{s}_{k}" for s in "RL" for k in
-            ("core", "saddle_lower", "saddle_upper", "spar_main_slot", "spar_outer_slot", "pin_slot",
+            ("core", "saddle_lower", "saddle_upper", "spar_main_slot", "spar_outer_slot", "pin_slot", "tunnel_front_slot",
+             "tunnel_rear_slot",
              "aileron_hinge")} | \
            {"htail_core", "htail_saddle_lower", "htail_saddle_upper", "fin_core", "fin_saddle_lower",
             "fin_saddle_upper"} | \
-           {f"fuselage_{k}" for k in ("side", "plan", "pocket", "plug_floor", "plug_roof", "hatch_split")}
+           {f"fuselage_ring_{t}" for t in ("00a", "00b", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11a", "11b",
+                                           "12a", "12b", "13a", "13b", "14a", "14b", "15")} | \
+           {f"fuselage_ring_{t}_lid" for t in ("02", "03", "04", "05", "08", "09", "10", "11a", "11b")}
 
 
 @pytest.fixture(scope="module")
@@ -70,7 +73,7 @@ def test_left_and_right_wing_are_mirrored(default_run):
 def test_verifier_catches_wrong_kerf(default_run, tmp_path):
     """The section check is not vacuous: claim a different kerf in the metadata -> fail."""
     out, _ = default_run
-    txt = (out / "gcode" / "htail_core.gcode").read_text().replace('"kerf":1.2', '"kerf":2.0')
+    txt = (out / "gcode" / "htail_core.gcode").read_text().replace('"kerf":1,', '"kerf":2.0,').replace('"kerf":1.0', '"kerf":2.0')
     (tmp_path / "x.gcode").write_text(txt)
     (tmp_path / "x.target.json").write_text((out / "gcode" / "htail_core.target.json").read_text())
     r = verify(tmp_path / "x.gcode")
@@ -118,21 +121,22 @@ def test_fuselage_matches_cad_stations():
     assert np.allclose(0.5 * (zt + zb), st[:, 3]) and np.allclose(pod.n(st[:, 0]), n)
 
 
-def test_fuselage_pocket_and_battery_flag(default_run):
+def test_fuselage_rings(default_run):
     _, rep = default_run
     f = rep["info"]["fuselage"]
-    assert f["segments"] == [[-360.0, 440.0]]
-    assert f["wall"] == 5.0
-    m = f["battery_bay"]["margins_mm"]
-    assert min(m.values()) > -0.05                             # 70 x 44 battery (6S3P envelope) fits the wire pocket
-    assert not any("battery" in w or "floor slice" in w for w in rep["warnings"])
-    assert f["min_floor_slice_at_plug_edge"] >= 4.5
-    assert m["width"] == pytest.approx(3.0, abs=0.05)          # 3 mm per side -> 76 mm pocket
+    assert f["method"] == "rings" and f["wall"] == 5.0
+    r = f["rings"]
+    assert r[0]["x"][0] == -326.0 and r[-1]["x"] == [424.0, 440.0]
+    assert sorted({q["i"] for q in r if q["hatch"] == "battery"}) == [2, 3, 4, 5]        # hatch x -226..-26
+    assert sorted({q["i"] for q in r if q["hatch"] == "avionics"}) == [8, 9, 10, 11]     # hatch x 74..274
+    assert sorted({q["i"] for q in r if q["inside"] != "cavity"}) == [14, 15]            # solid tail rings, boom bore
+    # the mid body is cut as true tapers; the nose and the tail cone do not fit the 200 mm vertical travel
+    assert [q["tag"] for q in r if not q["straight_sided"]] == ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]
+    assert f["max_step_to_sand_mm"] < 8
 
 
-def test_fuselage_auto_split_when_x_travel_short(tmp_path):
-    cfg = load_config(overrides={"travel": {"h": [0.0, 700.0]}})
+def test_fuselage_plug_method_still_builds(tmp_path):
+    cfg = load_config(overrides={"fuselage": {"method": "plug"}})
     rep = run(cfg, tmp_path, plots=False, verbose=False)
-    assert rep["info"]["fuselage"]["segments"] == [[-360.0, -136.0], [-136.0, 440.0]]
     fus = {k: v for k, v in rep["files"].items() if k.startswith("fuselage")}
-    assert len(fus) == 12 and all(v["ok"] for v in fus.values())
+    assert len(fus) == 6 and all(v["ok"] for v in fus.values())

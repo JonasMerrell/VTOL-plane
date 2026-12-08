@@ -48,6 +48,7 @@ ITEMS = [  # name, mass g, x, y, z
     ("8.4 V BEC for the tilt servos", 9, 173, 0, -15),
     ("avionics tray, hatch tongues and screw plates, nut plates (ply)", 30, 150, 0, -15),
     ("wing root blocks, rear motor plate, horns, pushrods, joiner", 22, 300, 0, 0),
+    ("reinforcement: wing-root doublers, hatch sills, boom bulkhead and collar, nose patches", 24, 110, 0, 0),
 ]
 BATTS = {"6S2P P50B 21700": 900, "6S3P P50B 21700": 1350, "LiPo 6S 5000": 750, "LiPo 6S 8000": 1150}
 BATT_Z = -42

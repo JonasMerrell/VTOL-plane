@@ -6,14 +6,14 @@
   {
    "name": "Battery lead +",
    "od": 4.5,
-   "length_mm": 60,
+   "length_mm": 59,
    "ok": true,
    "through": {}
   },
   {
    "name": "Battery lead -",
    "od": 4.5,
-   "length_mm": 75,
+   "length_mm": 74,
    "ok": true,
    "through": {}
   },
@@ -62,42 +62,42 @@
   {
    "name": "Nacelle power + L",
    "od": 3.6,
-   "length_mm": 300,
+   "length_mm": 296,
    "ok": true,
    "through": {}
   },
   {
    "name": "Nacelle power + R",
    "od": 3.6,
-   "length_mm": 300,
+   "length_mm": 296,
    "ok": true,
    "through": {}
   },
   {
    "name": "Nacelle power - L",
    "od": 3.6,
-   "length_mm": 299,
+   "length_mm": 293,
    "ok": true,
    "through": {}
   },
   {
    "name": "Nacelle power - R",
    "od": 3.6,
-   "length_mm": 299,
+   "length_mm": 293,
    "ok": true,
    "through": {}
   },
   {
    "name": "Nacelle signal cable (ESC signal + tilt servo) L",
    "od": 3.4,
-   "length_mm": 334,
+   "length_mm": 333,
    "ok": true,
    "through": {}
   },
   {
    "name": "Nacelle signal cable (ESC signal + tilt servo) R",
    "od": 3.4,
-   "length_mm": 334,
+   "length_mm": 333,
    "ok": true,
    "through": {}
   },
@@ -251,28 +251,28 @@
   {
    "name": "Rear ESC power +",
    "od": 3.6,
-   "length_mm": 221,
+   "length_mm": 193,
    "ok": true,
    "through": {}
   },
   {
    "name": "Rear ESC power -",
    "od": 3.6,
-   "length_mm": 221,
+   "length_mm": 193,
    "ok": true,
    "through": {}
   },
   {
    "name": "Rear ESC signal",
    "od": 2.2,
-   "length_mm": 240,
+   "length_mm": 212,
    "ok": true,
    "through": {}
   },
   {
    "name": "Rear phase wires (3 x 16 AWG)",
    "od": 5.6,
-   "length_mm": 155,
+   "length_mm": 154,
    "ok": true,
    "through": {}
   },
@@ -328,14 +328,14 @@
   {
    "name": "VTX antenna coax L",
    "od": 1.4,
-   "length_mm": 54,
+   "length_mm": 53,
    "ok": true,
    "through": {}
   },
   {
    "name": "VTX antenna coax R",
    "od": 1.4,
-   "length_mm": 54,
+   "length_mm": 53,
    "ok": true,
    "through": {}
   },
@@ -1190,6 +1190,6 @@
   "fasteners": 82,
   "fasteners_bad": 0,
   "overlaps": 0,
-  "wire_total_m": 9.52
+  "wire_total_m": 9.41
  }
 }

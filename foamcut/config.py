@@ -76,7 +76,12 @@ DEFAULTS = {
              "clearance": 0.3, "min_skin": 1.0, "air_gap": 5.0},
     "aileron": {"bevel_deg": 0.0, "hinge_below": 3.0, "hinge_top_skin": 1.0},
     # fuselage pod (stations from cad/fuselage_sections.json)
-    "fuselage": {"split_x": "auto",   # "auto" (split if too long for the X travel), [] or e.g. [-136]
+    "fuselage": {"method": "rings",    # "rings": glued 50 mm rings, wire along x (true 5 mm shell); "plug": old 2-axis box method
+                 "ring_length": 50.0,  # = foam sheet thickness
+                 "x_start": -326.0,    # the nose is cut off here for the dome module
+                 "cavity_end": 374.0,  # aft of this the rings are solid with the boom bore
+                 "boom": {"d": 16.3, "z": -5.0},
+                 "split_x": "auto",   # "auto" (split if too long for the X travel), [] or e.g. [-136]
                  "auto_split_at": [-136.0],
                  "wall": None,         # inner pocket wall; None -> wall_mm from cad/fuselage_sections.json
                  "pocket_width": "battery",  # box width: "battery" (fit the bay box), None (largest), or fraction
@@ -85,8 +90,8 @@ DEFAULTS = {
                                  "floor_clearance": 0.0},   # clearance = per side (pocket 76 wide)
                  # hatch splits (CAD): the wire cuts ONE lid line along the whole pod: z of each hatch over its
                  # x range, straight ramps in between; saw the hatch ends free afterwards
-                 "hatches": [{"name": "battery", "x": [-215.0, -5.0], "z": 2.0},
-                             {"name": "avionics", "x": [80.0, 262.0], "z": 6.0}],
+                 "hatches": [{"name": "battery", "x": [-226.0, -26.0], "z": 2.0},
+                             {"name": "avionics", "x": [74.0, 274.0], "z": 6.0}],
                  "pocket": True},
 }
 

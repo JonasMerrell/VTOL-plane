@@ -457,7 +457,13 @@ def build_all(params, cfg):
               "min", "glue the 10x8 outer tube in with filled epoxy, cap the slot with a foam/balsa strip, and lay "
               "a 25 mm wide glass strip over the slot from y=360 to the tip (only ~0.85-0.9 mm foam cover) before skinning", sp["outer_min_skin"]),
              ("pin", "locating-pin slot", sp["pin_x"], z_pin, sp["pin_d"], wing.y0, sp["pin_y_end"], "max",
-              "glue the 4 mm pin in with filled epoxy and cap the slot with a foam/balsa strip", None)]
+              "glue the 4 mm pin in with filled epoxy and cap the slot with a foam/balsa strip", None),
+             # wire tunnels of cad/harness.py: cut as slots from below like the tube slots, then capped with a foam strip
+             ("tunnel_front", "front wire tunnel (8 mm): ESC power, ESC signal, tilt servo, airspeed", 44.0, 2.0, 8.0,
+              wing.y0, 432.0, "min", "pull a draw string through, then cap the slot with a foam strip before skinning; "
+              "it carries the nacelle harness to y = 270 and the airspeed cable to y = 430 on the starboard panel", None),
+             ("tunnel_rear", "rear wire tunnel (6 mm): aileron servo lead", 82.0, 3.0, 6.0, wing.y0, 351.0, "min",
+              "pull a draw string through, then cap the slot with a foam strip before skinning", None)]
     # starboard (right) half: +y = machine +Z -> root at the left tower; port mirrored
     for side, root_side in (("R", "left"), ("L", "right")):
         tag = f"wing_{side}"

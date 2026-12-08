@@ -197,7 +197,8 @@ def main():
         hit = {}
         free = np.zeros(len(pts), bool)
         for c in cuts:
-            if PLAN or c["target"].endswith("_r"):       # starboard-only cuts: the starboard mesh is the mirrored port one
+            # starboard-only cuts (the starboard mesh is the mirrored port one) and cuts in harness parts (tested as primitives)
+            if PLAN or c["target"].endswith("_r") or c["target"] in H.PART_TARGETS:
                 free |= H.inside_prim(c["prim"], pts)
         if True:
             for p in parts:
@@ -206,6 +207,7 @@ def main():
                 m = np.zeros(len(pts), bool)
                 for pr in p["prims"]:
                     m |= H.inside_prim(pr, pts)
+                m &= ~free
                 if m.any():
                     hit[p["name"]] = int(m.sum())
         for b in bodies:

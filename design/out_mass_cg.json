@@ -1,5 +1,5 @@
 {
- "empty_g": 1957,
+ "empty_g": 1981,
  "empty_cg": [
   92.7,
   -0.2
@@ -8,27 +8,27 @@
  "batteries": {
   "6S2P P50B 21700": {
    "mass_g": 900,
-   "auw_g": 2857,
-   "battery_cg_x_for_target": -1.6,
-   "cg_z": -13.3
+   "auw_g": 2881,
+   "battery_cg_x_for_target": -2.3,
+   "cg_z": -13.2
   },
   "6S3P P50B 21700": {
    "mass_g": 1350,
-   "auw_g": 3307,
-   "battery_cg_x_for_target": 19.9,
-   "cg_z": -17.2
+   "auw_g": 3331,
+   "battery_cg_x_for_target": 19.4,
+   "cg_z": -17.1
   },
   "LiPo 6S 5000": {
    "mass_g": 750,
-   "auw_g": 2707,
-   "battery_cg_x_for_target": -14.5,
-   "cg_z": -11.8
+   "auw_g": 2731,
+   "battery_cg_x_for_target": -15.4,
+   "cg_z": -11.7
   },
   "LiPo 6S 8000": {
    "mass_g": 1150,
-   "auw_g": 3107,
-   "battery_cg_x_for_target": 12.4,
-   "cg_z": -15.6
+   "auw_g": 3131,
+   "battery_cg_x_for_target": 11.9,
+   "cg_z": -15.5
   }
  }
 }

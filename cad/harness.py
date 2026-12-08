@@ -71,25 +71,34 @@ def part(name, colour, prims, mirror=False, note="", mass_g=None):
 
 
 # ---- battery (6S2P 21700 shown) with its lead and XT60
-BXC = -1.6                              # battery centre for CG 63 with the 6S2P pack (design/out_mass_cg.json)
-part("Battery 6S2P 21700 (126x70x44)", C_BATT, [box(BXC - 63, BXC + 63, -35, 35, -66, -22)], mass_g=900)
+BXC = -2.3                              # battery centre for CG 63 with the 6S2P pack (design/out_mass_cg.json)
+part("Battery 6S2P 21700 (126x70x44)", C_BATT, [box(BXC - 63, BXC + 63, -35, 35, -64, -20)], mass_g=900)
 part("Battery XT60 (male, on the pack lead)", C_CONN, [box(-112, -96, 30, 38, -20, -4)])
 part("FC XT60 (female, on the FC pigtail)", C_CONN, [box(-96, -80, 30, 38, -20, -4)])
 
 # ---- structure the electronics sit on
-part("Avionics tray (2 mm ply, bonded to both side walls and the aft bulkhead)", C_PLY, [box(92, 256, -40, 40, -21, -19)])
+part("Avionics tray (2 mm ply, bonded to both side walls and the aft bulkhead)", C_PLY, [box(92, 200, -43.5, 43.5, -21, -19), box(200, 256, -40.5, 40.5, -21, -19)])
 part("Nose floor (2 mm ply, bonded to both side walls)", C_PLY, [box(-300, -196, -30, 30, -33, -31),
-                                                                box(-262, -196, -37, 37, -33, -31)])
+                                                                box(-262, -196, -40, 40, -33, -31)])
 # the sled carries the VTX; it slides in through the battery hatch and is screwed down at its tail
 part("VTX sled (printed ABS)", C_PRINT, [box(-296, -200, -20, 20, -31, -29)])
-part("Hatch tongue, battery hatch (2 mm ply, bonded under the hatch nose)", C_PLY, [box(-227, -205, -12, 12, 10, 12)])
-part("Hatch tongue, avionics hatch (2 mm ply, bonded under the hatch nose)", C_PLY, [box(68, 90, -12, 12, 13, 15)])
-part("Hatch screw plate, battery hatch (3 mm ply with M3 nut, bonded under the fixed roof)", C_PLY, [box(-16, 6, -12, 12, 11, 14)])
-part("Hatch screw plate, avionics hatch (3 mm ply with M3 nut, bonded in the tail cone)", C_PLY, [box(246, 268, -12, 12, 6, 9)])
+part("Hatch tongue, battery hatch (2 mm ply, bonded under the hatch nose)", C_PLY, [box(-238, -216, -12, 12, 18.7, 20.7)])
+part("Hatch tongue, avionics hatch (2 mm ply, bonded under the hatch nose)", C_PLY, [box(62, 84, -12, 12, 19, 21)])
+part("Hatch screw plate, battery hatch (3 mm ply with M3 nut, bonded under the fixed roof)", C_PLY, [box(-37, -15, -12, 12, 18, 21)])
+part("Hatch screw plate, avionics hatch (3 mm ply with M3 nut, bonded in the tail cone)", C_PLY, [box(262, 284, -12, 12, 10.5, 13.5)])
 part("GPS mast backing plates (2 mm ply with an M2 nut each, bonded inside the hatch)", C_PLY, [box(228, 242, 10, 22, 15.2, 17.2), box(228, 242, -22, -10, 15.2, 17.2)])
 part("Skid clamp nut plate (3 mm ply with 4 M3 T-nuts, bonded on the floor)", C_PLY, [box(-168, -132, -28, 28, -66, -63)])
 part("Wing root block (printed PET-CF, M3 insert, bonded in the root rib)", C_PRINT, [box(106, 124, -60, -46, -4, 8)], mirror=True)
 part("Fin tongue (3 mm ply through the stab into the tail mount)", C_PLY, [box(792, 828, -1.5, 1.5, -3, 34)])
+
+# ---- reinforcement where point loads enter the foam-and-glass shell
+part("Wing root doubler (2 mm ply, bonded inside the fuselage side)", C_PLY, [box(20, 180, -43.9, -41.9, -14, 14)], mirror=True)
+part("Hatch sill, battery hatch (3 x 1.5 mm carbon strip under the split line)", C_BLK, [box(-236, -16, -43.9, -42.4, -1.5, 1.5)], mirror=True)
+part("Hatch sill, avionics hatch (3 x 1.5 mm carbon strip under the split line)", C_BLK,
+     [box(64, 172, -43.9, -42.4, 2.5, 5.5), box(170, 232, -42.6, -41.1, 2.5, 5.5), box(230, 284, -40.2, -38.7, 2.5, 5.5)], mirror=True)
+part("Boom bulkhead (2 mm ply at the boom's front end)", C_PLY, [box(299, 301, -29, 29, -45, 11)])
+part("Boom collar (2 mm ply ring bonded to the tail end and the boom)", C_PLY, [cyl("x", 0, BZ, 13, 440, 442)])
+part("Nose screw patch (1 mm ply, bonded on the outside)", C_PLY, [box(-323, -309, -35.6, -34.6, -27, -14)], mirror=True)
 
 # ---- flight controller, BEC, receiver
 part("FC Matek H743-WING V3 board", C_PCB, [box(97, 151, -18, 18, -13, -11.4)], mass_g=29)
@@ -110,8 +119,8 @@ part("Pitot tube (stbd wing)", C_STEEL, [cyl("x", 430, 2, 2.5, -90, 12)])
 # ---- ESCs (the two front ones sit in the nacelles on the vented cover), their capacitors
 part("Front ESC 60A", C_PCB, [box(-45, -8, NY - 7.25, NY + 7.25, -20.2, -14.2)], mirror=True, mass_g=15)
 part("Front ESC capacitor 470 uF", C_BLK, [cyl("x", NY + 14, -8, 4, -30, -14)], mirror=True)
-part("Rear ESC 60A", C_PCB, [box(335, 372, -7.25, 7.25, -24, -18)], mass_g=15)
-part("Rear ESC capacitor 470 uF", C_BLK, [cyl("x", 0, -28.5, 4, 316, 333)])
+part("Rear ESC 60A", C_PCB, [box(303, 340, -7.25, 7.25, -24, -18)], mass_g=15)
+part("Rear ESC capacitor 470 uF", C_BLK, [cyl("x", -14, -27, 4, 305, 322)])
 
 # ---- wing root connectors (pigtails from the wing plug in inside the fuselage)
 part("Wing power connector XT60 pair", C_CONN, [box(24, 50, -38, -30, 2, 16)], mirror=True)
@@ -168,7 +177,7 @@ part("Nose module shelf and tabs (printed ABS, one piece with the nose ring)", C
 part("Rear motor plate (3 mm aluminium, CNC)", C_STEEL, [box(RX - 29, RX + 29, -9, 9, 52, 55), cyl("z", RX, 0, 19, 52, 55)])
 
 # ---- antennas (bonded into their holes)
-part("VTX antenna (LHCP stub)", C_ANT, [cyl("z", -232, -30, 7.5, 23, 68)], mirror=True)
+part("VTX antenna (LHCP stub)", C_ANT, [cyl("z", -242, -30, 7.5, 23, 68)], mirror=True)
 part("ELRS antenna, vertical", C_ANT, [cyl("z", 205, -24, 1.5, 15, 80)])
 part("ELRS antenna, horizontal", C_ANT, [cyl("y", 244, -12, 1.5, 40, 105)])
 
@@ -182,7 +191,7 @@ def cut(target, prim, name, mirror=False):
 
 
 # wing: two wire tunnels hot-wired into the core before skinning, and the feeds to the nacelle and the servo
-cut("wing", cyl("y", 44, 3.5, 6, -432, -45), "Wing wire tunnel, front (12 mm)", mirror=True)
+cut("wing", cyl("y", 44, 2.0, 4.3, -432, -45), "Wing wire tunnel, front (8 mm; a 12 mm one leaves no foam above it)", mirror=True)
 cut("wing", cyl("y", 82, 3, 3, -351, -45), "Wing wire tunnel, rear (6 mm)", mirror=True)
 cut("wing", cyl("x", NY, 0, 5.2, 6, 50), "Nacelle feed bore", mirror=True)
 cut("wing", cyl("x", -350, 3, 3, 82, 96), "Aileron servo lead bore", mirror=True)
@@ -192,17 +201,26 @@ cut("wing_r", box(28, 52, 418, 442, -9, 7), "Airspeed sensor pocket (stbd, from 
 cut("wing_r", cyl("x", 430, 2, 3, 9, 29), "Pitot hose bore")
 cut("aileron", box(158.5, 163.5, -351.5, -348.5, -8, 8), "Horn slot", mirror=True)
 # fuselage side walls: slots the wing pigtails pass through, hole for the wing bolt
-cut("fus", box(34, 54, -51, -39.5, -3, 9.5), "Wing power pigtail slot", mirror=True)
-cut("fus", cyl("y", 82, 3, 4.5, -51, -39.5), "Wing signal pigtail hole", mirror=True)
-cut("fus", cyl("y", 115, 2, 1.7, -51, -39.5), "Wing bolt hole", mirror=True)
+for tgt_ in ("fus", "doubler"):
+    cut(tgt_, box(34, 54, -51, -39.5, -3, 9.5), "Wing power pigtail slot", mirror=True)
+    cut(tgt_, cyl("y", 82, 3, 4.5, -51, -39.5), "Wing signal pigtail hole", mirror=True)
+    cut(tgt_, cyl("y", 115, 2, 1.7, -51, -39.5), "Wing bolt hole", mirror=True)
+cut("doubler", cyl("y", SPAR_X, SPAR_Z, 6.15, -51, -39.5), "Spar hole", mirror=True)
+cut("doubler", cyl("y", 165, 0.62, 2.1, -51, -39.5), "Locating pin hole", mirror=True)
+cut("bulk300", cyl("x", 0, BZ, 8.15, 298, 302), "Boom hole")
+cut("bulk300", cyl("x", 6, -21, 2.6, 298, 302), "Wire hole")
+cut("bulk300", cyl("x", -6, -21, 2.6, 298, 302), "Wire hole")
+cut("bulk300", cyl("x", -9.5, -17.5, 2.0, 298, 302), "Wire hole")
+cut("collar", cyl("x", 0, BZ, 8.1, 439, 443), "Boom hole")
 cut("fus", cyl("z", -300, 0, 6, -76, -58), "VTX cooling air inlet")
 cut("fus", cyl("z", -232, 0, 6, -78, -60), "VTX cooling air outlet")
 cut("fus", box(-372, -326, -60, 60, -80, 40), "Nose cut off for the dome module")
 cut("fus", box(-326.5, -300, 24.8, 31.2, -31, -10), "Nose module tab recess", mirror=True)
-cut("fus", cyl("z", -232, -30, 7.6, 12, 30), "VTX antenna hole", mirror=True)
+cut("fus", cyl("z", -242, -30, 7.6, 12, 30), "VTX antenna hole", mirror=True)
 cut("fus", cyl("y", 244, -12, 1.8, 36, 52), "ELRS antenna hole")
 cut("hatch2", cyl("z", 205, -24, 1.8, 8, 30), "ELRS antenna hole")
-cut("fus", cyl("x", 0, 6.5, 3.6, 348, 366), "Rear motor wire duct, front end")
+cut("fus", cyl("x", 0, 6.5, 3.6, 340, 366), "Rear motor wire duct, front end")
+cut("fus", box(339.5, 347.5, -1, 16.5, 3.5, 10.2), "Phase wire crossover notch in the roof")
 # tail boom is a tube
 cut("boom", cyl("x", 0, BZ, 7, 299, 931), "Boom bore (16 x 14 tube)")
 cut("boom", cyl("y", 764, BZ, 3, -9, -6), "Servo lead exit hole (port side, on the neutral axis)")
@@ -301,11 +319,11 @@ for x in (-162.5, -137.5):
     for y in (-22, 22):
         fast("Skid clamp screw", "shcs", "M3", 25, (x, y, -84.0), "-z", holes=[("sclamp", 1.7, 14), ("fus", 1.7, 22)], access=60,
              tool="2.5 mm hex", note="into a T-nut in the nut plate on the floor")
-fast("Battery hatch screw (nylon)", "button", "M3", 16, (-12, 0, 26.6), "+z", holes=[("hatch", 1.7, 20)], access=60, tool="2 mm hex",
+fast("Battery hatch screw (nylon)", "button", "M3", 16, (-32, 0, 26.4), "+z", holes=[("hatch", 1.7, 20)], access=60, tool="2 mm hex",
      note="into the nut in the screw plate; the hatch nose is held by its tongue")
-fast("Avionics hatch screw (nylon)", "button", "M3", 16, (258, 0, 19.6), "+z", holes=[("hatch2", 1.7, 20)], access=60, tool="2 mm hex",
+fast("Avionics hatch screw (nylon)", "button", "M3", 16, (270, 0, 18.4), "+z", holes=[("hatch2", 1.7, 20)], access=60, tool="2 mm hex",
      note="into the nut in the screw plate; the hatch nose is held by its tongue")
-fast("Wing bolt", "shcs", "M3", 16, (115, -41, 2), "+y", access=22, state=("Avionics hatch", "GPS"), mirror=True,
+fast("Wing bolt", "shcs", "M3", 16, (115, -41.7, 2), "+y", access=22, state=("Avionics hatch", "GPS"), mirror=True,
      tool="2.5 mm L-key, short leg", note="from inside the fuselage into the insert in the wing root block")
 for sx in (-1, 1):
     for sy in (-1, 1):
@@ -325,7 +343,7 @@ fast("Gimbal pan pivot screw, top", "shcs", "M2", 12, (CX, 0, CZ + 34.4), "+z", 
 fast("Gimbal pan pivot screw, bottom", "shcs", "M2", 12, (CX, 0, CZ - 34.4), "-z", holes=[("nosering", 1.1, 9)], access=40, tool="1.5 mm hex",
      note="through the nose ring into the pan frame's bottom boss")
 for sy in (-1, 1):
-    fast("Nose module screw", "button", "M3", 8, (-316, sy * 34.6, CZ), "+y" if sy > 0 else "-y", holes=[("fus", 1.7, 6)], access=40,
+    fast("Nose module screw", "button", "M3", 8, (-316, sy * 35.6, CZ), "+y" if sy > 0 else "-y", holes=[("fus", 1.7, 7)], access=40,
          tool="2 mm hex", note="through the fuselage side into an M3 insert in the module's tab; two screws take the whole nose off")
 for x in (PSX - 8.3, PSX + 19.3):
     fast("Gimbal pan servo screw", "shcs", "M2", 8, (x, 0, -6), "+z", access=40, state=("*",), tool="1.5 mm hex",
@@ -376,11 +394,11 @@ wire("Wing power +", 3.6, C_RED, [(149, -10, -10.6), (149, -10, -3.5), (98, -10,
 wire("Wing power -", 3.6, C_BLK, [(149, -5.5, -10.6), (149, -5.5, -3.5), (98, -5.5, -3.5), (90, -5.5, -6), (41.5, -5.5, -6), (41.5, -26, -6),
                                  (41.5, -26, 6), (41.5, -30, 6)], mirror=True, awg=14, what="FC ESC pad to the wing XT60")
 # ---- wing: power to the ESC in the nacelle (root slot -> front tunnel -> feed bore -> ESC bay)
-wire("Nacelle power +", 3.6, C_RED, [(41.5, -38, 5.5), (41.5, -271.9, 5.5), (41.5, -271.9, -1), (4, -271.9, -1), (-8, -271.9, -4),
+wire("Nacelle power +", 3.6, C_RED, [(42.1, -38, 0.4), (42.1, -271.9, 0.4), (42.1, -271.9, -1), (4, -271.9, -1), (-8, -271.9, -4),
                                     (-8, -271.9, -14.2)], mirror=True, awg=14, what="wing XT60 to ESC")
-wire("Nacelle power -", 3.6, C_BLK, [(46.5, -38, 5.5), (46.5, -268.1, 5.5), (46.5, -268.1, -1), (4, -268.1, -1), (-5, -268.1, -4),
+wire("Nacelle power -", 3.6, C_BLK, [(45.9, -38, 0.4), (45.9, -268.1, 0.4), (45.9, -268.1, -1), (4, -268.1, -1), (-5, -268.1, -4),
                                     (-5, -268.1, -14.2)], mirror=True, awg=14, what="wing XT60 to ESC")
-wire("Nacelle signal cable (ESC signal + tilt servo)", 3.4, C_SIG, [(40, -37, -3), (44, -42, 1.2), (44, -52, 1.2), (44, -270, 1.2),
+wire("Nacelle signal cable (ESC signal + tilt servo)", 3.4, C_SIG, [(40, -37, -3), (42.2, -42, 3.9), (42.2, -52, 3.9), (42.2, -270, 3.9),
                                                                      (40, -270, 2.2), (2, -270, 2.2), (-20, -270, 4.5), (-50, -262, 4.5)],
      mirror=True, n=6, what="3 wires ESC signal/telemetry/ground, 3 wires tilt servo")
 wire("ESC signal branch", 2.2, C_SIG, [(-20, -270, 4.5), (-20, -270, -14.2)], mirror=True, n=3, what="signal, telemetry, ground")
@@ -395,7 +413,7 @@ for i, dy in enumerate((-3.2, 0, 3.2)):
 wire("Aileron servo lead", 2.6, C_SIG, [(82, -38, 3), (82, -45, 3), (82, -350, 3), (95, -350, 3)], mirror=True, n=3,
      what="5 V, ground, signal")
 # ---- starboard wing only: airspeed I2C through the front tunnel, on past the nacelle to the sensor
-wire("Airspeed I2C cable", 2.4, C_SIG, [(36, 37, -4), (44, 42, 7.9), (44, 52, 7.9), (44, 419, 7.9), (44, 425, 3)],
+wire("Airspeed I2C cable", 2.4, C_SIG, [(36, 37, -4), (36, 39.3, -4), (36, 39.3, 0.3), (45.6, 39.3, 0.3), (45.6, 42, 4.1), (45.6, 419, 4.1), (45.6, 425, 3)],
      n=4, what="5 V, ground, SDA, SCL")
 wire("Pitot hose (total)", 3.0, C_TUBE, [(12, 430, 2.9), (29, 430, 2.9)], what="silicone 3 x 1.5")
 wire("Pitot hose (static)", 3.0, C_TUBE, [(12, 430, -0.3), (29, 430, -0.3)], what="silicone 3 x 1.5")
@@ -409,14 +427,12 @@ wire("BEC input", 2.4, C_RED, [(160, 26, -14), (153, 26, -14), (153, 12, -14), (
 wire("BEC output to the FC servo rail", 2.4, C_SIG, [(160, 30, -14), (152, 30, -14), (152, 30, -1.5), (132, 30, -1.5), (132, 16, -1.5), (132, 16, -3)],
      n=2, what="8.4 V to the tilt servo pins only")
 # ---- rear ESC and motor: along the tray edges, then down the tail cone
-wire("Rear ESC power +", 3.6, C_RED, [(151, 10, -10.6), (156.5, 10, -10.6), (156.5, 36, -17), (256, 36, -17), (300, 13, -19), (326, 6, -21),
-                                     (335, 6, -21)], awg=14, what="FC ESC pad to rear ESC")
-wire("Rear ESC power -", 3.6, C_BLK, [(151, -10, -10.6), (156.5, -10, -10.6), (156.5, -36, -17), (256, -36, -17), (300, -13, -19), (326, -6, -21),
-                                     (335, -6, -21)], awg=14, what="FC ESC pad to rear ESC")
+wire("Rear ESC power +", 3.6, C_RED, [(151, 10, -10.6), (156.5, 10, -10.6), (156.5, 36, -17), (261, 36, -17), (298, 6, -21), (303, 6, -21)], awg=14, what="FC ESC pad to rear ESC")
+wire("Rear ESC power -", 3.6, C_BLK, [(151, -10, -10.6), (156.5, -10, -10.6), (156.5, -36, -17), (261, -36, -17), (298, -6, -21), (303, -6, -21)], awg=14, what="FC ESC pad to rear ESC")
 wire("Rear ESC signal", 2.2, C_SIG, [(121, -16, -6), (121, -16, -2), (148, -33, -2), (160, -33, -17.5), (256, -32.5, -17.5), (300, -9.5, -17.5),
-                                    (330, -2, -16.5), (336, 0, -17)], n=3, what="signal, telemetry, ground")
-wire("Rear phase wires (3 x 16 AWG)", 5.6, C_YEL, [(372, 0, -21), (375.5, 0, -21), (375.5, 11.5, -21), (356, 11.5, -21), (356, 11.5, 3),
-                                                  (358, 0, 6.5), (386, 0, 6.5), (389, 3.5, 12), (390, 4, 44), (390, 4, 56)],
+                                    (303, -2, -17.5), (304, 0, -17)], n=3, what="signal, telemetry, ground")
+wire("Rear phase wires (3 x 16 AWG)", 5.6, C_YEL, [(340, 0, -21), (343.5, 0, -21), (343.5, 13, -21), (343.5, 13, 6.5),
+                                                  (343.5, 0, 6.5), (386, 0, 6.5), (389, 3.5, 12), (390, 4, 44), (390, 4, 56)],
      n=3, awg=16, what="ESC up the pylon to the motor")
 # ---- tail servos: along the tray edge, inside the boom, out through the port-side hole
 wire("Elevator servo lead", 2.6, C_SIG, [(127.5, 16, -3), (127.5, 16, 0.5), (127.5, 36.5, 0.5), (150, 36.5, -13.5), (200, 36.5, -13.5), (292, 3, -6),
@@ -436,7 +452,7 @@ wire("ELRS antenna coax 2", 1.4, C_COAX, [(224, -18, -16), (236, -14, -16), (244
 wire("VTX cable", 2.8, C_SIG, [(116, -16, -6), (116, -16, 6.5), (116, -20.5, 6.5), (100, -20.5, 6.5), (95, -37.5, 6.5), (95, -37.5, -8),
                               (-150, -37.5, -8), (-200, -24, -8), (-215, -24, -8), (-215, -7.4, -8), (-215, -7.4, -14), (-221, -7.4, -14)], n=4,
      what="battery voltage, ground, MSP TX, RX")
-wire("VTX antenna coax", 1.4, C_COAX, [(-238, -6, -6), (-238, -6, 4), (-232, -30, 4), (-232, -30, 23)], mirror=True, what="U.FL to SMA pigtail")
+wire("VTX antenna coax", 1.4, C_COAX, [(-238, -6, -6), (-238, -6, 4), (-242, -30, 4), (-242, -30, 23)], mirror=True, what="U.FL to SMA pigtail")
 wire("Camera MIPI cable", 3.0, C_COAX, [(CX + 11.4, 0, CZ - 6), (-306, 0, CZ - 6), (-300, -14, CZ - 6), (-258, -14, CZ - 6), (-258, -7.4, -20),
                                        (-255, -7.4, -20)],
      what="140 mm MIPI coax, with a loop behind the camera for pan and tilt; unplug at the VTX to take the nose off")
@@ -482,6 +498,7 @@ JOINTS = [
 ]
 
 
+PART_TARGETS = {"mplate": "Rear motor plate", "doubler": "Wing root doubler", "bulk300": "Boom bulkhead", "collar": "Boom collar"}
 CAD_MIRRORED = {"wing", "aileron", "elevator", "pod", "head", "gcover"}      # bodies rCAD mirrors itself: cut the port one only
 
 

@@ -200,10 +200,13 @@ def prim(p, name=None):
     return {"x": xprism, "y": lambda it, lo, hi, nm: yprism(it, hi, lo, nm), "z": zprism}[ax](circ((a, b), r), t0, t1, name)
 
 
-def harness_cuts(targets):
-    """one boolean per target body for every harness cut-out and fastener hole aimed at it. targets: key -> body"""
+def harness_cuts(targets, side=None):
+    """one boolean per target body for every harness cut-out and fastener hole aimed at it. targets: key -> body.
+    side: only the cuts of that side (for the port / starboard copy of a harness part)"""
     tools = {}
     for c in HN.all_items(HN.CUTS):
+        if side is not None and c["side"] not in ("", side):
+            continue
         if c["target"] in targets and not (c["side"] == "R" and c["target"] in HN.CAD_MIRRORED):
             tools.setdefault(c["target"], []).append(prim(c["prim"], c["name"]))
     for f in HN.all_items(HN.FASTENERS):
@@ -252,14 +255,16 @@ def fus_loft(stations, inset=0.0, name=None):
 
 fus = fus_loft(FST, name="Fuselage loft")
 hatch = fus_loft(FST[3:7], name="Hatch blank")               # x -280..150
-cav = fus_loft([(-326, 68, 76, -21, 4.5)] + FST[3:9] + [(380, 42, 42, -9, 4.0)], inset=WALL, name="Cavity")
+# cavity: the same stations as the outside, inset by the wall, so the wall is 5 mm everywhere; kept between x = -326 and 380
+cav = fus_loft(FST, inset=WALL, name="Cavity")
+S.feature("boolean", kind="intersect", target=S.body(cav), tools=[S.body(xbox(-326, 374, -70, 70, -90, 50, "Cavity extent"))], keep_tools=False)
 # hatch cut box: top of the fuselage, x -300..-70, above z = +2
-hb = S.sketch_at("Top", 2, box_items(-215, -5, -60, 60))
+hb = S.sketch_at("Top", 2, box_items(-226, -26, -60, 60))     # hatch ends on the 50 mm ring grid of the foam cuts
 hbox = S.feature("extrude", "Hatch cutter", profiles=[{"sketch": hb}], depth="60", op="new")
 S.feature("boolean", "Hatch", kind="intersect", target=S.body(hatch), tools=[S.body(hbox)], keep_tools=True)
 S.sub((fus, 0), [(hbox, 0)])
 hatch2 = fus_loft(FST[5:9], name="Avionics hatch blank")      # x -60..340
-hb2 = S.sketch_at("Top", 6, box_items(80, 262, -60, 60))
+hb2 = S.sketch_at("Top", 6, box_items(74, 274, -60, 60))
 hbox2 = S.feature("extrude", "Avionics hatch cutter", profiles=[{"sketch": hb2}], depth="60", op="new")
 S.feature("boolean", "Avionics hatch", kind="intersect", target=S.body(hatch2), tools=[S.body(hbox2)], keep_tools=True)
 S.sub((fus, 0), [(hbox2, 0)])
@@ -659,8 +664,9 @@ for ci, chunk in enumerate(chunks(HN.all_items(HN.PARTS), 12)):
     HPART[it["name"]] = []
     for g in groups:
         HPART[it["name"]] += [prim(p_) for p_ in g]     # no unions: rCAD's fuse can hang on tangent cylinders
-    if it["name"].startswith("Rear motor plate"):
-        harness_cuts({"mplate": HPART[it["name"]][0]})
+    for key_, pname_ in HN.PART_TARGETS.items():
+        if it["name"].startswith(pname_):
+            harness_cuts({key_: HPART[it["name"]][0]}, side=it["side"] or None)
     for k, b_ in enumerate(HPART[it["name"]]):
         S.name((b_, 0), it["name"] + ("" if k == 0 else " (%d)" % (k + 1)), it["colour"])
 

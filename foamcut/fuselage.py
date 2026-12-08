@@ -1,4 +1,13 @@
-"""Fuselage pod: profile from the CAD stations + the 2-axis hot-wire cut set.
+"""Fuselage pod: profile from the CAD stations + the hot-wire cut sets.
+
+DEFAULT METHOD ("rings", ring_cuts below): the pod is cut as short rings, wire ALONG the aircraft x axis, one
+ring per piece of foam sheet (ring length = sheet thickness, 50 mm).  Each ring is a 4-axis cut between its front
+and aft station outlines: outer contour, then through a slit at the top centre into the cavity contour, both in
+one program.  This gives the true 5 mm shell of the CAD model (rounded cavity), which the plug method cannot.
+Rings inside a hatch get a second, straight cut at the hatch split height.  The rings are glued end to end.
+
+OLD METHOD ("plug", fuselage_cuts): kept for reference.
+Fuselage pod: profile from the CAD stations + the 2-axis hot-wire cut set.
 
 Shape source: cad/fuselage_sections.json (read only) -- stations (x, width, height, z-centre),
 superellipse cross-sections |y/(w/2)|^n + |(z-zc)/(h/2)|^n = 1, n = 2.6.  Between stations the
@@ -35,7 +44,7 @@ from scipy.interpolate import PchipInterpolator
 
 from .config import PROJECT
 from .gcode import Cut, safe_approach, safe_retract
-from .geometry import densify, kerf_from_speed, offset_outward, segment_times, vertex_kerfs_closed
+from .geometry import densify, kerf_from_speed, offset_outward, segment_times, to_towers, vertex_kerfs_closed
 
 CAD_SECTIONS = PROJECT / "cad" / "fuselage_sections.json"
 POCKET_X = (-326.0, 380.0)      # CAD cavity loft extent (cad/build_airframe.py)
@@ -312,6 +321,131 @@ def fuselage_cuts(params, cfg, shape=None, info=None):
     if min(m_w, m_floor, m_roof) < -0.05:
         rep["warnings"].append(f"battery {bay['w']} wide at z {bay['z']} does not fit the wire pocket: margins "
                                f"w {m_w:.2f} / floor {m_floor:.2f} / roof {m_roof:.2f} mm")
+    if info is not None:
+        info["fuselage"] = rep
+        info["warnings"] += rep["warnings"]
+    return cuts
+
+
+# ----------------------------------------------------------------------------- ring method
+def _superellipse(a, b, zc, n, N=180):
+    """closed outline (N, 2) = (y, z), starting at the top centre, counter-clockwise seen from the front"""
+    t = np.pi / 2 + 2 * np.pi * np.arange(N) / N
+    c, s_ = np.cos(t), np.sin(t)
+    return np.c_[a * np.sign(c) * np.abs(c) ** (2 / n), zc + b * np.sign(s_) * np.abs(s_) ** (2 / n)]
+
+
+def ring_cuts(params, cfg, info=None):
+    """Fuselage as glued rings: wire along aircraft x, plane a = front face, plane b = aft face of each ring.
+
+    A tapered ring needs the towers far outside the section (taper x half the tower span).  Where that does not
+    fit the machine's travel, the ring is cut as two straight-sided slices of half the length instead: outside to
+    the larger end, inside to the smaller end, so the wall is at least `wall` and the steps are sanded off."""
+    pod = Pod()
+    fc, b = cfg["fuselage"], cfg["block"]
+    wall = fc["wall"] if fc["wall"] is not None else (pod.wall or 5.0)
+    L, x0, cav_end = float(fc["ring_length"]), float(fc["x_start"]), float(fc["cavity_end"])
+    boom = fc["boom"]
+    xs = list(np.arange(x0, pod.x1 - 1e-6, L)) + [pod.x1]
+    span, m, N = cfg["tower_span"], b["side_margin"], 180
+    (h0, h1), (v0, v1) = cfg["travel"]["h"], cfg["travel"]["v"]
+    cuts, rep = [], {"method": "rings", "ring_length": L, "wall": wall, "rings": [], "warnings": []}
+
+    def sections(xa, xb, stepped):
+        o = [_superellipse(pod.w(x) / 2, pod.h(x) / 2, pod.zc(x), pod.n(x), N) for x in (xa, xb)]
+        if xb <= cav_end + 1e-6:
+            inn = [_superellipse(pod.w(x) / 2 - wall, pod.h(x) / 2 - wall, pod.zc(x), pod.n(x), N) for x in (xa, xb)]
+            what = "cavity"
+        else:
+            inn = [_superellipse(boom["d"] / 2, boom["d"] / 2, boom["z"], 2.0, N)] * 2
+            what = "boom bore %.1f mm" % boom["d"]
+        if stepped:      # straight-sided: outside = the larger end, inside = the smaller end (compare radii about the centre)
+            c = np.array([0.0, 0.5 * (pod.zc(xa) + pod.zc(xb))])
+            ro, ri = [np.linalg.norm(q - c, axis=1) for q in o], [np.linalg.norm(q - c, axis=1) for q in inn]
+            big = np.where((ro[0] >= ro[1])[:, None], o[0], o[1])
+            small = np.where((ri[0] <= ri[1])[:, None], inn[0], inn[1])
+            o, inn = [big, big], [small, small]
+        return o, inn, what
+
+    def make(i, tag, xa, xb, stepped):
+        ln = xb - xa
+        outer, inner, what = sections(xa, xb, stepped)
+        W = max(pod.w(xa), pod.w(xb)) + 2 * m
+        H = max(pod.h(xa), pod.h(xb)) + 2 * m
+        zmin = min(pod.zc(xa) - pod.h(xa) / 2, pod.zc(xb) - pod.h(xb) / 2) - m
+        za = (span - ln) / 2
+        zb = za + ln
+
+        def build(dx, dy):
+            fr = lambda P: np.c_[b["x"] + dx + W / 2 + P[:, 0], b["bed_y"] + dy + (P[:, 1] - zmin)]
+            blk = {"x0": b["x"] + dx, "x1": b["x"] + dx + W, "y0": b["bed_y"] + dy, "y1": b["bed_y"] + dy + H, "z0": za, "z1": zb}
+            Oa, Ob, Ia, Ib = fr(outer[0]), fr(outer[1]), fr(inner[0]), fr(inner[1])
+            ka, kb = vertex_kerfs_closed(Oa, Ob, za, zb, span, cfg)
+            Oa2, Ob2 = offset_outward(Oa, 0.5 * ka), offset_outward(Ob, 0.5 * kb)
+            ka, kb = vertex_kerfs_closed(Ia, Ib, za, zb, span, cfg)
+            Ia2, Ib2 = offset_outward(Ia, -0.5 * ka), offset_outward(Ib, -0.5 * kb)
+
+            def path(O, I):
+                S = np.array([O[0, 0], blk["y1"] + b["lead_clear"]])
+                return np.r_[[S], O, O[:1], I, I[:1], O[:1], [S]]
+
+            return blk, (Oa, Ob, Ia, Ib), path(Oa2, Ia2), path(Ob2, Ib2)
+
+        blk, tg, Pa, Pb = build(0.0, 0.0)
+        Ta, Tb = to_towers(Pa, Pb, za, zb, span)
+        T = np.r_[Ta, Tb]
+        need_h, need_v = T[:, 0].max() - T[:, 0].min(), T[:, 1].max() - T[:, 1].min()
+        if not stepped and (need_v + 25 > v1 - v0 or need_h + 10 > h1 - h0):
+            return None                                   # does not fit as a taper: caller falls back to stepped slices
+        dx = max(0.0, h0 + 5 - T[:, 0].min())
+        dy = max(0.0, v0 + 5 - T[:, 1].min())             # riser under the block so the lower tower end stays above 0
+        if dx or dy:
+            blk, tg, Pa, Pb = build(dx, dy)
+        Oa, Ob, Ia, Ib = tg
+        y_safe = min(blk["y1"] + 10, v1 - 1)
+        name = f"fuselage_ring_{tag}"
+        hatch = next((h for h in fc["hatches"] if xa >= h["x"][0] - 1e-6 and xb <= h["x"][1] + 1e-6), None)
+        slit = np.c_[np.full(40, Oa[0, 0]), np.linspace(Ia[0, 1] - 1.5, blk["y1"] + 1, 40)]
+        tgt = lambda P: densify(_drop_near(densify(np.r_[P, P[:1]]), slit, 1.6))
+        setup = [f"ring {tag}: aircraft x {xa:.0f} .. {xb:.0f} mm, {what}; front face (x = {xa:.0f}) at the LEFT tower",
+                 f"block: foam {ln:.0f} mm thick, cut to {W:.0f} x {H:.0f} mm; the wire runs through the thickness",
+                 (f"put the block on a {dy:.0f} mm riser" if dy else "block directly on the bed") +
+                 (f" and {dx:.0f} mm further from the origin" if dx else ""),
+                 "the wire enters at the top centre, cuts the outside, goes through a slit into the inside contour and back out",
+                 "glue the slit shut; keep the outer offcut: stacking the rings in their offcuts against a straight fence aligns them"]
+        if stepped:
+            setup.append("straight-sided slice (the taper does not fit the vertical travel): outside cut to the larger end, "
+                         "inside to the smaller end; sand the steps off the outside after gluing")
+        if hatch:
+            setup.append(f"this ring is inside the {hatch['name']} hatch: run {name}_lid afterwards to split it at z = {hatch['z']:g}")
+        out = [Cut(name, f"fuselage ring {tag} (x {xa:.0f}..{xb:.0f})" + (" straight-sided" if stepped else ""), Pa, Pb, za, zb,
+                   approach=safe_approach(Pa[0], Pb[0], y_safe), retract=safe_retract(Pa[-1], Pb[-1], y_safe), setup=setup,
+                   two_axis=stepped,
+                   targets={"a": [tgt(Oa), tgt(Ia)], "b": [tgt(Ob), tgt(Ib)], "kerf_comp": True}, block=blk)]
+        if hatch:
+            yh = blk["y0"] + (hatch["z"] - zmin)
+            Lh = np.array([[blk["x0"], yh], [blk["x1"], yh]])
+            out.append(_line_cut(name + "_lid", f"fuselage ring {tag}: {hatch['name']} hatch split at z = {hatch['z']:g}", Lh, cfg, za, blk,
+                                 ["leave the cut ring in its offcut and run this straight pass; the part above the line is the lid"],
+                                 0.0, False))
+        rep["rings"].append({"i": i, "tag": tag, "x": [round(float(xa), 1), round(float(xb), 1)],
+                             "block_w_h_len": [round(float(W), 1), round(float(H), 1), round(float(ln), 1)],
+                             "inside": what, "hatch": hatch["name"] if hatch else None, "straight_sided": bool(stepped),
+                             "riser_mm": round(float(dy), 1), "tower_range_v_mm": round(float(need_v), 1)})
+        return out
+
+    for i, (xa, xb) in enumerate(zip(xs[:-1], xs[1:])):
+        got = make(i, f"{i:02d}", xa, xb, False)
+        if got is None and xb - xa <= 0.5 * L + 1e-6:
+            got = make(i, f"{i:02d}", xa, xb, True)
+        elif got is None:
+            xm = 0.5 * (xa + xb)
+            got = make(i, f"{i:02d}a", xa, xm, True) + make(i, f"{i:02d}b", xm, xb, True)
+        cuts += got
+    step = max([abs(pod.w(r["x"][0]) - pod.w(r["x"][1])) / 2 for r in rep["rings"] if r["straight_sided"]] or [0])
+    rep["max_step_to_sand_mm"] = round(float(step), 1)
+    rep["note"] = ("after gluing: sand the straight-sided nose and tail slices fair, drill the 12 mm spar hole and the 4 mm pin hole "
+                   "through both sides, cut the wing-root seats, the wire slots, the pylon pocket and the antenna holes by hand")
     if info is not None:
         info["fuselage"] = rep
         info["warnings"] += rep["warnings"]
