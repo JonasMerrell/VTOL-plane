@@ -71,17 +71,17 @@ def part(name, colour, prims, mirror=False, note="", mass_g=None):
 
 
 # ---- battery (6S2P 21700 shown) with its lead and XT60
-BXC = -9.4                              # battery centre for CG 63 with the 6S2P pack (design/out_mass_cg.json)
+BXC = -1.6                              # battery centre for CG 63 with the 6S2P pack (design/out_mass_cg.json)
 part("Battery 6S2P 21700 (126x70x44)", C_BATT, [box(BXC - 63, BXC + 63, -35, 35, -66, -22)], mass_g=900)
 part("Battery XT60 (male, on the pack lead)", C_CONN, [box(-112, -96, 30, 38, -20, -4)])
 part("FC XT60 (female, on the FC pigtail)", C_CONN, [box(-96, -80, 30, 38, -20, -4)])
 
 # ---- structure the electronics sit on
 part("Avionics tray (2 mm ply, bonded to both side walls and the aft bulkhead)", C_PLY, [box(92, 256, -40, 40, -21, -19)])
-part("Nose floor (2 mm ply, bonded to both side walls)", C_PLY, [box(-318, -196, -30, 30, -33, -31),
+part("Nose floor (2 mm ply, bonded to both side walls)", C_PLY, [box(-300, -196, -30, 30, -33, -31),
                                                                 box(-262, -196, -37, 37, -33, -31)])
 # the sled carries the VTX; it slides in through the battery hatch and is screwed down at its tail
-part("VTX sled (printed ABS)", C_PRINT, [box(-324, -200, -20, 20, -31, -29)])
+part("VTX sled (printed ABS)", C_PRINT, [box(-296, -200, -20, 20, -31, -29)])
 part("Hatch tongue, battery hatch (2 mm ply, bonded under the hatch nose)", C_PLY, [box(-227, -205, -12, 12, 10, 12)])
 part("Hatch tongue, avionics hatch (2 mm ply, bonded under the hatch nose)", C_PLY, [box(68, 90, -12, 12, 13, 15)])
 part("Hatch screw plate, battery hatch (3 mm ply with M3 nut, bonded under the fixed roof)", C_PLY, [box(-16, 6, -12, 12, 11, 14)])
@@ -139,21 +139,30 @@ part("Rudder servo arm", C_WHT, [box(799.5, 802.5, -10, -8.5, 30, 48)])
 part("Rudder pushrod 1.5 mm", C_STEEL, [cyl("x", -9.3, 46, 0.75, 801, 851)])
 part("Rudder horn (printed PET-CF, bonded into the rudder)", C_PRINT, [box(849, 853, -10.5, -3, 44, 48)])
 
-# ---- 2-axis camera gimbal on the nose top: pan servo under the skin, fork on its horn, camera tilts in a cradle
-GX, GZ = -300.0, 55.0                   # pan axis x, tilt axis height
-part("Gimbal base (printed ABS, bonded into the skin cut-out)", C_PRINT,
-     [box(-316, -306.4, -14, 14, 21.5, 25), box(-282.6, -274, -14, 14, 21.5, 25), box(-306.4, -282.6, 6.4, 14, 21.5, 25),
-      box(-306.4, -282.6, -14, -6.4, 21.5, 25)])
-part("Gimbal pan servo (9 g)", C_SERVO, [box(GX - 6, GX + 17, -6.1, 6.1, 9, 31.5), box(GX - 10.5, GX + 21.5, -6.1, 6.1, 25, 27.5),
-                                        cyl("z", GX, 0, 2.4, 31.5, 35)], mass_g=11)
-part("Gimbal pan fork (printed PET-CF)", C_PRINT, [cyl("z", GX, 0, 15.5, 35, 38), box(GX - 5, GX + 5, -14.5, -12, 38, 62),
-                                                  box(GX - 14, GX + 14, 12, 14.5, 38, 64)])
-part("Gimbal tilt servo (4 g sub-micro)", C_SERVO, [box(GX - 10, GX + 10, 16, 24.5, 45, 64), box(GX - 13.5, GX + 13.5, 14.5, 16, 49, 61),
-                                                   cyl("y", GX, GZ, 2.0, 11.8, 16)], mass_g=5)
-part("Gimbal tilt cradle (printed PET-CF)", C_PRINT, [box(GX - 9, GX + 11.4, 10, 11.8, 47, 63), box(GX - 9, GX + 11.4, -11.8, -10, 47, 63),
-                                                     box(GX + 11.4, GX + 13, -11.8, 11.8, 58.5, 63)])
-part("MIPI / servo lead grommet (printed TPU)", C_BLK, [box(-273, -263, -5, -4, 20, 26), box(-273, -263, 4, 5, 20, 26),
-                                                       box(-273, -272, -5, 5, 20, 26), box(-264, -263, -5, 5, 20, 26)])
+# ---- 2-axis camera gimbal in a clear 60 mm dome on the nose. The nose is a module that comes off with two screws:
+# printed nose ring + dome (both built in cad/build_airframe.py), pan frame on two pivot screws in the ring,
+# camera cradle on the tilt servo in the frame, pan servo on a shelf behind, driving the frame with a pushrod.
+CX, CZ = -333.0, -20.5                  # pan axis x, tilt axis height (the dome centre is 5 mm ahead, at x = -338)
+DOME_X, DOME_R, RING_BORE = -338.0, 30.0, 27.5
+PSX = -285.0                            # pan servo output axis
+part("Gimbal pan frame (printed PET-CF)", C_PRINT,
+     [box(CX - 5, CX + 5, -14.5, 14.5, CZ - 22, CZ - 19), box(CX - 5, CX + 5, -14.5, 14.5, CZ + 18.5, CZ + 21.5),
+      box(CX - 5, CX + 5, -14.5, -12, CZ - 19, CZ + 18.5), box(CX - 14, CX + 14, 12, 14.5, CZ - 19, CZ + 18.5),
+      box(CX - 4, CX + 4, -4, 4, CZ + 21.5, CZ + 26.5), box(CX - 4, CX + 4, -4, 4, CZ - 26.5, CZ - 22),
+      cyl("z", CX, 10, 2, CZ + 21.5, CZ + 23.6)])
+part("Gimbal tilt servo (4 g sub-micro)", C_SERVO, [box(CX - 10, CX + 10, 16, 24.5, CZ - 10, CZ + 9), box(CX - 13.5, CX + 13.5, 14.5, 16, CZ - 6, CZ + 6),
+                                                   cyl("y", CX, CZ, 2.0, 11.8, 16)], mass_g=5)
+part("Gimbal tilt cradle (printed PET-CF)", C_PRINT, [box(CX - 9, CX + 11.4, 10, 11.8, CZ - 8, CZ + 8), box(CX - 9, CX + 11.4, -11.8, -10, CZ - 8, CZ + 8),
+                                                     box(CX + 11.4, CX + 13, -11.8, 11.8, CZ + 3.5, CZ + 8)])
+part("Gimbal pan servo (9 g)", C_SERVO, [box(PSX - 6, PSX + 17, -6.1, 6.1, -24.5, -2), box(PSX - 10.5, PSX + 21.5, -6.1, 6.1, -8.5, -6),
+                                        cyl("z", PSX, 0, 2.4, -2, 1.5)], mass_g=11)
+part("Gimbal pan servo arm", C_WHT, [box(PSX - 1.5, PSX + 1.5, -1.5, 11.5, 1.5, 3)])
+part("Gimbal pan pushrod 1.2 mm", C_STEEL, [cyl("x", 10, 3.8, 0.6, CX, PSX)])
+part("Nose module shelf and tabs (printed ABS, one piece with the nose ring)", C_PRINT,
+     [box(-326, -262, 28.5, 31, -30.5, -10.5), box(-326, -306, -31, -28.5, -30.5, -10.5),
+      box(-321, -311, 25, 28.5, -25.5, -15.5), box(-321, -311, -28.5, -25, -25.5, -15.5),
+      box(-296, -291.4, -10, 28.5, -12, -8.5), box(-267.6, -262, -10, 28.5, -12, -8.5),
+      box(-291.4, -267.6, 6.4, 10, -12, -8.5), box(-291.4, -267.6, -10, -6.4, -12, -8.5)])
 
 # ---- rear motor plate (the motor screws go into it from below, off the aircraft; the plate screws on from above)
 part("Rear motor plate (3 mm aluminium, CNC)", C_STEEL, [box(RX - 29, RX + 29, -9, 9, 52, 55), cyl("z", RX, 0, 19, 52, 55)])
@@ -188,8 +197,8 @@ cut("fus", cyl("y", 82, 3, 4.5, -51, -39.5), "Wing signal pigtail hole", mirror=
 cut("fus", cyl("y", 115, 2, 1.7, -51, -39.5), "Wing bolt hole", mirror=True)
 cut("fus", cyl("z", -300, 0, 6, -76, -58), "VTX cooling air inlet")
 cut("fus", cyl("z", -232, 0, 6, -78, -60), "VTX cooling air outlet")
-cut("fus", box(-316.2, -273.8, -14.2, 14.2, 8, 30), "Gimbal base cut-out")
-cut("fus", box(-273.2, -262.8, -5.2, 5.2, 8, 30), "Gimbal cable opening")
+cut("fus", box(-372, -326, -60, 60, -80, 40), "Nose cut off for the dome module")
+cut("fus", box(-326.5, -300, 24.8, 31.2, -31, -10), "Nose module tab recess", mirror=True)
 cut("fus", cyl("z", -232, -30, 7.6, 12, 30), "VTX antenna hole", mirror=True)
 cut("fus", cyl("y", 244, -12, 1.8, 36, 52), "ELRS antenna hole")
 cut("hatch2", cyl("z", 205, -24, 1.8, 8, 30), "ELRS antenna hole")
@@ -307,24 +316,28 @@ for y in (-14, 14):
          note="into an M3 nut bonded under the nose floor")
 for sx in (-1, 1):
     for sy in (-1, 1):
-        fast("VTX nut", "nut", "M2", 0, (-283 + sx * 12.85, sy * 12.85, -31.0), "-z", access=10, state=("*",),
+        fast("VTX nut", "nut", "M2", 0, (-238 + sx * 12.85, sy * 12.85, -31.0), "-z", access=10, state=("*",),
              note="the VTX's own four M2 screws clamp it to the sled; done on the bench")
 
-# ---- gimbal
-GOFF = ("Camera", "Gimbal tilt cradle", "Gimbal pan fork", "Gimbal tilt servo", "Wire: Camera MIPI", "Wire: Gimbal tilt")
-for x in (GX - 8.5, GX + 19.5):
-    fast("Gimbal pan servo screw", "shcs", "M2", 8, (x, 0, 27.5), "+z", access=40, state=GOFF, tool="1.5 mm hex",
-         note="self-tapping into the gimbal base; fit the servo before the fork goes on its horn")
-fast("Gimbal pan horn screw", "shcs", "M2", 6, (GX, 0, 38), "+z", access=40, state=GOFF[:2] + GOFF[3:], tool="1.5 mm hex",
-     note="fork onto the pan servo horn; reach it with the cradle and camera out")
-fast("Gimbal tilt pivot screw", "shcs", "M2", 4, (GX, -14.5, GZ), "-y", access=30, tool="1.5 mm hex",
-     note="port pivot: through the fork arm, threaded into the cradle")
-for x in (GX - 11.8, GX + 11.8):
-    fast("Gimbal tilt servo screw", "shcs", "M2", 6, (x, 16, GZ), "+y", access=30, tool="1.5 mm hex",
-         note="self-tapping through the servo lug into the starboard fork arm")
+# ---- gimbal / nose module
+fast("Gimbal pan pivot screw, top", "shcs", "M2", 12, (CX, 0, CZ + 34.4), "+z", holes=[("nosering", 1.1, 9)], access=40, tool="1.5 mm hex",
+     note="through the nose ring into the pan frame's top boss; a pivot, so leave it a quarter turn loose with thread lock")
+fast("Gimbal pan pivot screw, bottom", "shcs", "M2", 12, (CX, 0, CZ - 34.4), "-z", holes=[("nosering", 1.1, 9)], access=40, tool="1.5 mm hex",
+     note="through the nose ring into the pan frame's bottom boss")
 for sy in (-1, 1):
-    fast("Camera screw", "shcs", "M2", 4, (GX + 5, sy * 11.8, GZ + 4), "+y" if sy > 0 else "-y", access=30, state=("*",),
-         tool="1.5 mm hex", note="through the cradle into the camera's side threads; done on the bench")
+    fast("Nose module screw", "button", "M3", 8, (-316, sy * 34.6, CZ), "+y" if sy > 0 else "-y", holes=[("fus", 1.7, 6)], access=40,
+         tool="2 mm hex", note="through the fuselage side into an M3 insert in the module's tab; two screws take the whole nose off")
+for x in (PSX - 8.3, PSX + 19.3):
+    fast("Gimbal pan servo screw", "shcs", "M2", 8, (x, 0, -6), "+z", access=40, state=("*",), tool="1.5 mm hex",
+         note="self-tapping into the shelf; done on the bench with the nose module off")
+fast("Gimbal tilt pivot screw", "shcs", "M2", 4, (CX, -14.5, CZ), "-y", access=30, state=("*",), tool="1.5 mm hex",
+     note="port pivot: through the frame arm, threaded into the cradle; bench, before the frame goes into the ring")
+for x in (CX - 11.8, CX + 11.8):
+    fast("Gimbal tilt servo screw", "shcs", "M2", 6, (x, 16, CZ), "+y", access=30, state=("*",), tool="1.5 mm hex",
+         note="self-tapping through the servo lug into the starboard frame arm; bench")
+for sy in (-1, 1):
+    fast("Camera screw", "shcs", "M2", 4, (CX + 5, sy * 11.8, CZ + 4), "+y" if sy > 0 else "-y", access=30, state=("*",),
+         tool="1.5 mm hex", note="through the cradle into the camera's side threads; bench")
 
 # ====================================================================================================== wires
 # name, outer diameter of the wire or bundle, colour, waypoints, mirror, what it is
@@ -420,16 +433,19 @@ wire("Receiver cable", 2.6, C_SIG, [(114, -16, -6), (114, -16, -1), (114, -24, -
      what="5 V, ground, CRSF TX, RX")
 wire("ELRS antenna coax 1", 1.4, C_COAX, [(224, -22, -16), (228, -24, -16), (228, -24, 4), (205, -24, 4), (205, -24, 15)], what="U.FL coax")
 wire("ELRS antenna coax 2", 1.4, C_COAX, [(224, -18, -16), (236, -14, -16), (244, -12, -14), (244, -12, -12), (244, 40, -12)], what="U.FL coax")
-wire("VTX cable", 2.8, C_SIG, [(116, -16, -6), (116, -16, 6.5), (116, -20.5, 6.5), (100, -20.5, 6.5), (95, -37.5, 6.5), (95, -37.5, -8), (-150, -37.5, -8), (-200, -24, -12), (-260, -8, -12),
-                              (-266, -7.4, -14)], n=4, what="battery voltage, ground, MSP TX, RX")
-wire("VTX antenna coax", 1.4, C_COAX, [(-272, -6, -6), (-272, -6, 4), (-232, -30, 4), (-232, -30, 23)], mirror=True, what="U.FL to SMA pigtail")
-wire("Camera MIPI cable", 3.0, C_COAX, [(GX + 11.4, 0, 49), (-268, 0, 49), (-268, 0, 6), (-274, 0, 6), (-274, 0, -6.3)],
-     what="140 mm MIPI coax, with a loop above the grommet for pan and tilt")
+wire("VTX cable", 2.8, C_SIG, [(116, -16, -6), (116, -16, 6.5), (116, -20.5, 6.5), (100, -20.5, 6.5), (95, -37.5, 6.5), (95, -37.5, -8),
+                              (-150, -37.5, -8), (-200, -24, -8), (-215, -24, -8), (-215, -7.4, -8), (-215, -7.4, -14), (-221, -7.4, -14)], n=4,
+     what="battery voltage, ground, MSP TX, RX")
+wire("VTX antenna coax", 1.4, C_COAX, [(-238, -6, -6), (-238, -6, 4), (-232, -30, 4), (-232, -30, 23)], mirror=True, what="U.FL to SMA pigtail")
+wire("Camera MIPI cable", 3.0, C_COAX, [(CX + 11.4, 0, CZ - 6), (-306, 0, CZ - 6), (-300, -14, CZ - 6), (-258, -14, CZ - 6), (-258, -7.4, -20),
+                                       (-255, -7.4, -20)],
+     what="140 mm MIPI coax, with a loop behind the camera for pan and tilt; unplug at the VTX to take the nose off")
 wire("Gimbal pan servo lead", 2.6, C_SIG, [(127, -16, -6), (127, -16, 5), (100, -38, 5), (100, -38, -12), (-150, -38, -12),
-                                          (-240, -14, 2), (-284, -3, 2), (-284, -3, 9)], n=3, what="5 V, ground, signal")
+                                          (-240, -33, -12), (-262, -21, -12), (-262, -21, -15), (-262, 0, -15), (-268, 0, -15)], n=3,
+     what="5 V, ground, signal; extension plug behind the nose module")
 wire("Gimbal tilt servo lead", 2.6, C_SIG, [(129.6, -16, -6), (129.6, -16, 8), (103, -38, 8), (103, -38, -15.5), (-150, -38, -15.5),
-                                           (-240, -10, 12), (-268, -2.5, 12), (-268, -2.5, 40), (-290, 20, 40), (-290, 20, 45)], n=3,
-     what="5 V, ground, signal; loop above the grommet for the pan travel")
+                                           (-240, -30, -15.5), (-258, -18, -15.5), (-300, -18, -15.5), (-308, 20, -15.5), (-323, 20, -15.5)], n=3,
+     what="5 V, ground, signal; loop for the pan travel; extension plug behind the nose module")
 
 # ====================================================================================================== joints
 # every joint that is not a threaded fastener
@@ -453,7 +469,9 @@ JOINTS = [
     ("Hatches", "ply tongue at the nose, one M3 nylon screw at the tail"),
     ("VTX on the sled", "its own four M2 screws into nuts under the sled"),
     ("Camera in the gimbal cradle", "two M2 screws into the camera's side threads"),
-    ("Gimbal", "base bonded into the nose skin; pan servo screwed to the base; fork on the pan horn; cradle on the tilt servo spline and a pivot screw"),
+    ("Nose module", "nose ring bonded to nothing: it plugs onto the fuselage front and is held by two M3 screws through the sides"),
+    ("Camera dome", "60 mm clear hemisphere, bonded into the rebate of the nose ring with canopy glue"),
+    ("Gimbal", "pan frame on two pivot screws in the nose ring, driven by a pushrod from the pan servo on the shelf; cradle on the tilt servo spline and a pivot screw"),
     ("Sled in the nose", "slides in on the nose floor; two M3 screws at its tail"),
     ("FC on the tray", "four M3 screws through rubber standoffs"),
     ("Receiver, BEC, ESCs, capacitors, airspeed sensor", "double-sided foam tape + a cable tie where there is a slot"),

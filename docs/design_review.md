@@ -207,3 +207,14 @@ What the detailed model and `tests/check_harness.py` found, and what changed:
 Mass: the modelled wiring (9.6 m), connectors, fasteners, ply hard points, the heavier GT VTX and the gimbal add about 300 g. Empty 1935 g, 2.84 kg with the 6S2P pack, battery centre at x = -9.4. `params.json` design mass 2.8 kg, maximum 3.3 kg; mission and structures re-run (`mission_sim.py`, `structures_all.py --skip-flutter`). Not re-run: flutter, the 6-DOF sim (it covers 2.6 and 3.0 kg), the aero build-up (gimbal drag not included).
 
 Not modelled as geometry: the copper inside connectors, heat-shrink, cable ties, tape hinges, epoxy fillets (listed as joints in `docs/wiring_and_fasteners.md`). Servo and FC dimensions are from data sheets, not measured parts.
+
+## v0.8: camera gimbal moved into a clear nose dome (2026-12-08)
+
+Jonas asked for the camera in a clear half-sphere dome at the front instead of on top of the nose.
+
+- The foam nose is cut off at x = -326. A printed nose ring fairs the fuselage section into a 65 mm circle and carries a bought 60 mm clear hemisphere in a rebate.
+- Pan frame (a rectangular hoop around the camera) on two M2 pivot screws through the ring, top and bottom. Tilt as before: cradle on a sub-micro servo in the frame.
+- The pan servo cannot sit on the pan axis (27 mm of servo does not fit above or below the camera sphere inside a 74 mm nose), so it stands on a shelf behind and drives the frame through a 48 mm pushrod on 10 mm arms: about +-50 deg of pan.
+- Ring, dome, gimbal, pan servo and shelf form one module that comes off with two M3 screws through the fuselage sides, so every gimbal screw is done on the bench.
+- VTX and sled moved 45 mm aft to clear the pan servo; nose floor shortened; MIPI cable 140 mm.
+- Mass: empty 1957 g, 2.86 kg with the 6S2P pack; battery centre x = -1.6. No external gimbal drag any more.

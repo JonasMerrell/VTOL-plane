@@ -546,7 +546,31 @@ cut(gpsm, zprism(circ((235, 0), 3), 10, 63, "GPS cable bore"), xbox(244, 247, -3
 sclamp = xbox(-166, -134, -30, 30, -84, -70, "Skid bow clamp")
 cut(sclamp, xprism(superellipse(98, 100, -24, n=6.0), -170, -130, "Belly shape"))
 S.sub((sclamp, 0), [skid_d])
-harness_cuts({"pylon": pylon, "tmount": tmount, "gpsm": gpsm, "sclamp": sclamp})
+# ---- nose module: printed ring that fairs the fuselage section at x = -326 into a 65 mm circle, and the clear dome
+XN = -326.0
+(xa, wa, ha, za, na), (xb, wb, hb_, zb, nb) = FST[1], FST[2]
+fq = (XN - xa) / (xb - xa)
+nsec = superellipse(wa + fq * (wb - wa), ha + fq * (hb_ - ha), za + fq * (zb - za), n=na + fq * (nb - na))
+nr0 = S.sketch_at("Right", XN, nsec)
+nr1 = S.sketch_at("Right", HN.DOME_X, circ((0, HN.CZ), 32.5))
+nring = S.feature("loft", "Nose ring", profiles=[{"sketch": nr0}, {"sketch": nr1}], op="new")
+cut(nring, xprism(circ((0, HN.CZ), HN.RING_BORE), HN.DOME_X - 1, XN + 1, "Ring bore"),
+    xprism(circ((0, HN.CZ), HN.DOME_R + 0.2), HN.DOME_X - 1, HN.DOME_X + 3, "Dome rebate"))
+
+
+def dome_loft(R, name=None):
+    th = np.radians([0, 15, 30, 45, 60, 72, 82, 88])
+    sk = [S.sketch_at("Right", round(HN.DOME_X - R * np.sin(t), 3), circ((0, HN.CZ), round(R * np.cos(t), 3))) for t in th]
+    return S.feature("loft", name, profiles=[{"sketch": k} for k in sk], op="new")
+
+
+dome = dome_loft(HN.DOME_R, "Camera dome")
+skirt = xprism(circ((0, HN.CZ), HN.DOME_R), HN.DOME_X, HN.DOME_X + 3, "Dome skirt")
+join(dome, skirt)
+cut(dome, dome_loft(HN.DOME_R - 1.5, "Dome inside"), xprism(circ((0, HN.CZ), HN.DOME_R - 1.5), HN.DOME_X - 0.01, HN.DOME_X + 4, "Skirt inside"))
+harness_cuts({"pylon": pylon, "tmount": tmount, "gpsm": gpsm, "sclamp": sclamp, "nosering": nring})
+S.name((nring, 0), "Nose ring (printed ABS)", C_PRINT)
+S.name((dome, 0), "Camera dome (clear, 60 mm)", "#bfe3ff", finish="glass")
 for b_, n_ in [(pylon, "Rear motor pylon (printed)"), (tmount, "Tail mount (printed)"), (gpsm, "GPS mast (printed)"), (sclamp, "Skid bow clamp (printed)")]:
     S.name((b_, 0), n_, C_PRINT)
 S.use(0)
@@ -719,8 +743,8 @@ PIV = np.array([PX, 0.0, 0.0])
 # placements of the reference models: (name, studio, rotation, position, tilts with the head)
 PLACE = [("Front motor L", REFSTUDIO["motor"], rot((0, 1, 0), -90), (PX - 34, NY, 0), True), ("Front motor R", REFSTUDIO["motor"], rot((0, 1, 0), -90), (PX - 34, -NY, 0), True),
          ("Rear motor", REFSTUDIO["motor"], I3, (RX, 0, RPZ), False),
-         ("VTX Avatar GT", REFSTUDIO["vtx"], rot((0, 0, 1), -90), (-283, 0, -29.3), False),
-         ("Camera HD Pro", REFSTUDIO["cam"], rot((0, 0, 1), 90), (HN.GX - 10.35, 0, HN.GZ), False)]
+         ("VTX Avatar GT", REFSTUDIO["vtx"], rot((0, 0, 1), -90), (-238, 0, -29.3), False),
+         ("Camera HD Pro", REFSTUDIO["cam"], rot((0, 0, 1), 90), (HN.CX - 10.35, 0, HN.CZ), False)]
 HEADDIR = {"+z": I3, "-z": rot((1, 0, 0), 180), "+x": rot((0, 1, 0), 90), "-x": rot((0, 1, 0), -90),
            "+y": rot((1, 0, 0), -90), "-y": rot((1, 0, 0), 90)}
 STD = {"shcs": "ISO 4762", "button": "ISO 7380", "set": "ISO 4026", "nut": "ISO 4032", "locknut": "DIN 985"}
@@ -741,7 +765,7 @@ def placed(R0, t0, tilt_deg):
 
 # ================================================================ assemblies: cruise (as modelled) and hover (front heads tilted 90 deg)
 TILT = ("Tilt head", "Front prop hub", "Front prop disc", "Tilt shaft")
-SHELL = ("Fuselage", "Battery hatch", "Avionics hatch", "Wing panel", "Tilt pod", "Nacelle tail fairing", "Aileron L", "Aileron R",
+SHELL = ("Camera dome", "Nose ring", "Fuselage", "Battery hatch", "Avionics hatch", "Wing panel", "Tilt pod", "Nacelle tail fairing", "Aileron L", "Aileron R",
          "Stabiliser", "Elevator L", "Elevator R", "Fin", "Rudder", "Front prop disc", "Rear prop disc", "Gear cover", "ESC cover", "Servo cover")
 S.use(len(S.st) - 1)
 # assembly 2 shows the systems alone: everything except the shells, so the wiring and the hardware can be seen

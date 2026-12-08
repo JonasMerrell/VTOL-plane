@@ -19,17 +19,17 @@ Tilt mechanism in hover (printed tilt pod in orange, tilt head with its gear sec
 | Span / area / AR | 1500 mm / 0.281 m² / 8.0 — root 230, tip 145 mm, unswept ¼-chord, 0° dihedral, 1.5° washout |
 | Airfoil | RG15 thickened to 10 % (root) → stock RG15 8.9 % (tip); tail NACA0009 + turbulator tape |
 | Length | 1290 mm (fuselage pod 800 mm + 16 mm CF boom) |
-| Mass | empty 1935 g · AUW **2.84 kg with the 6S2P 21700 pack** (the design case). 6S3P would be 3.29 kg; structures are checked to 3.3 kg |
+| Mass | empty 1957 g · AUW **2.86 kg with the 6S2P 21700 pack** (the design case). Structures are checked to 3.3 kg |
 | CG | x = 63 mm aft of root LE (28 % MAC), range 63–70 (77 abs. aft limit, only with tail turbulators) |
 | Propulsion | 3× Hobbywing XRotor 2812 900KV; front APC 10x8E on tilting heads (0–105°), rear APC 12x6E fixed, stopped in cruise; 3× 60 A ESC |
 | Speeds | stall 12.4 m/s · best L/D ~16 m/s · cruise 20–25 m/s · 36 m/s (80 mph) at ~55–60 % throttle · capped at ~40 m/s (THR_MAX 55) |
-| Endurance @ 22 m/s, 6S2P P50B | realistic drag **65 min / 85 km**, pessimistic 49 min / 64 km. The camera gimbal's drag is not in these numbers; expect roughly 5 % less |
+| Endurance @ 22 m/s, 6S2P P50B | realistic drag **65 min / 84 km**, pessimistic 49 min / 64 km |
 | Hover | 8.3 N per motor (2.54 kg), ~47 % throttle, ~510 W; thrust-to-weight 2.9 (2.6 kg) / 2.55 (3.0 kg) at 3.7 V per cell, 1.9 per motor at 3.0 kg with the pack at 20 %; transition 0.4 m altitude loss |
-| Avionics | Matek H743-WING V3 (ArduPilot), Walksnail Avatar GT VTX + HD Pro camera on a 2-axis servo gimbal, M10Q-5883 GPS, RadioMaster RP4TD ELRS 2.4, Matek DLVR airspeed (in the starboard wing), 8.4 V BEC for the tilt servos |
+| Avionics | Matek H743-WING V3 (ArduPilot), Walksnail Avatar GT VTX + HD Pro camera on a 2-axis servo gimbal in a clear nose dome, M10Q-5883 GPS, RadioMaster RP4TD ELRS 2.4, Matek DLVR airspeed (in the starboard wing), 8.4 V BEC for the tilt servos |
 
 ### Layout highlights
 - **Hover balance:** front thrust lines pass through the tilt pivots (x = −110) and the rear motor sits at x = 409, so with the CG at 63 each motor carries exactly ⅓ of the weight → same motor ×3.
-- **Battery bay** under the wing (x −136…106, 76 mm wide pocket), loaded through the top hatch and slid aft under the spar. The 6S2P 21700 pack (126×70×44) sits centred at x = −9 with a printed spacer ahead of it; its XT60 is made under the battery hatch, and the FC pigtail runs back along the starboard side above the pack.
+- **Battery bay** under the wing (x −136…106, 76 mm wide pocket), loaded through the top hatch and slid aft under the spar. The 6S2P 21700 pack (126×70×44) sits centred at x = −2 with a printed spacer ahead of it; its XT60 is made under the battery hatch, and the FC pigtail runs back along the starboard side above the pack.
 - **Wings** slide onto one straight 12×10 CF tube through the fuselage (14×12 sleeve bonded in each panel) + 10×8 outer tubes and a 4 mm anti-rotation pin — they come off for transport.
 - **Tilt heads:** KST X10 (run it from an 8.4 V BEC, see *VTOL strength check*) → module-1.5 z16 pinion → z24 gear sector that is part of the printed tilt head (1.5:1); the head pivots on a 5 mm steel shaft in 2× 695 bearings; front ESCs in the nacelles under a vented cover.
 - **RF:** Walksnail VTX + camera in the nose (coax ≤ 200 mm), dual LHCP VTX antennas in a V on the nose top; GPS on a 40 mm mast on the avionics hatch (x = 235, ≥ 90 mm from the FC/power wiring, ≥ 0.5 m from the VTX); ELRS antennas orthogonal (one vertical up, one horizontal out the starboard side) on the aft pod, away from the VTX and clear of the carbon spar; pitot on the starboard wing LE at y = 430, outside the prop wash.
@@ -77,20 +77,23 @@ Every electrical part, wire, screw, nut, linkage and hard point is in the model,
 |---|---|
 | ![Systems](docs/img/systems_avionics_bay.png) | ![Nose](docs/img/systems_nose_gimbal.png) |
 
+![Nose dome](docs/img/nose_gimbal.png)
+
 The rCAD document has a third assembly, *Systems (shells hidden)*, that shows exactly this.
 
 `python3 tests/check_harness.py` checks the built model: every wire's route must be free of solid material (tunnels, ducts and holes are cut for them), and the driver path above every screw must be free of the parts fitted at that moment.
 
 - **Wing wiring:** two tunnels are hot-wired into each wing core before skinning: 12 mm ahead of the spar (ESC power, ESC signal, tilt servo; airspeed on the starboard side) and 6 mm behind it (aileron servo). The pigtails pass through a slot in the fuselage side and plug in inside (XT60 + signal + aileron).
-- **Camera gimbal:** servo pan/tilt on the nose top at x = −300. Pan servo under the skin in a bonded printed base, fork on its horn, camera in a cradle on the tilt servo. ArduPilot drives it as a servo mount (stabilised or head-tracked). The VTX antennas moved aft to x = −232 to stay out of its view.
+- **Camera gimbal in a nose dome:** the nose is a removable module held by two M3 screws: a printed nose ring with a clear 60 mm hemisphere, the pan frame on two pivot screws in the ring, the camera in a cradle on the tilt servo, and the pan servo on a shelf behind driving the frame with a pushrod (about ±50° pan, ±60° tilt). ArduPilot drives it as a servo mount (stabilised or head-tracked). It adds no drag, and the camera can look down for landing.
 - **Reference models:** the motor, VTX and camera STEP files you supplied are imported from `cad/ref/` (not in git). The motor is the 3115 model scaled to the 2812's 35 mm can.
 
 ### Materials
 | Material | Parts |
 |---|---|
-| PET-CF (printed) | tilt heads, tilt pinions, gimbal fork and cradle, control horns, wing root blocks |
-| ABS (printed) | tilt pods, covers, nacelle tail fairings, rear pylon, tail mount, GPS mast, skid clamp, VTX sled, gimbal base, battery spacer |
-| TPU (printed) | FC soft standoffs, gimbal cable grommet |
+| PET-CF (printed) | tilt heads, tilt pinions, gimbal pan frame and cradle, control horns, wing root blocks |
+| ABS (printed) | tilt pods, covers, nacelle tail fairings, rear pylon, tail mount, GPS mast, skid clamp, VTX sled, nose ring with servo shelf, battery spacer |
+| TPU (printed) | FC soft standoffs |
+| Clear polycarbonate or acrylic | 60 mm camera dome (bought hemisphere) |
 | Aluminium (3-axis CNC) | rear motor plate (3 mm, 2D profile). The tilt pinion can also be milled (2D involute profile) if the printed one wears; it then needs a servo-horn adapter instead of the spline socket |
 | Plywood | bulkheads, avionics tray, nose floor, hatch tongues and screw plates, nut plates, fin tongue |
 
@@ -115,7 +118,7 @@ Not covered by calculation: a motor or ESC failure in hover (a tricopter cannot 
 ## Status & open items
 - Printed parts are detailed (see above) but not yet test-printed or sliced for your printer; expect a fit iteration on the bearing seats, servo pocket and gear backlash (0.12 mm modelled).
 - Servo, FC and connector sizes are from data sheets, not measured parts; check the KST X10 lugs, the Avatar GT mounting holes and the camera's side threads against the hardware before printing.
-- The gimbal's drag is not in the performance numbers, and flutter and the 6-DOF sim were not re-run at 2.84 kg (the sim covers 2.6 and 3.0 kg).
+- Flutter and the 6-DOF sim were not re-run at 2.86 kg (the sim covers 2.6 and 3.0 kg). The dome is modelled as a plain hemisphere; optical distortion with the camera 5 mm behind its centre is not assessed.
 - Foam-cutter G-code is generic GRBL 4-axis (XYUV, G93 inverse-time). Machine travel/kerf/heat commands must be set in `foamcut/machine.json` once the cutter is finished.
 - Verify on the bench: tilt servo travel (≥ 160° at the servo for 0–105° at the motor), Matek `MatekH743-bdshot` firmware target, motor directions (front-left CCW, front-right CW from above), compass-motor calibration.
 - Glide-test before relying on aft CG: the tail stays effective at low speed only with turbulator tape.
