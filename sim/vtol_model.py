@@ -141,8 +141,8 @@ class Config:
     r_podcg_ax_mm: float = 50.0  # pivot -> motor+prop CG along thrust axis (mass_cg: motor at 50, prop at 76)
     tilt_min: float = 0.0      # mechanical tilt range [deg, tau convention]: 0..105 (prop/nacelle clearance)
     tilt_max: float = 105.0
-    tilt_gear: float = 2.0     # KST X10 z20 -> pivot z40
-    tilt_servo_rate: float = 250.0  # deg/s at the pivot: X10 ~0.12 s/60 deg at 7.2 V (estimate) / 2
+    tilt_gear: float = 1.5     # KST X10 z16 pinion -> z24 sector on the tilt head
+    tilt_servo_rate: float = 330.0  # deg/s at the pivot: X10 ~0.12 s/60 deg at 7.2 V (estimate) / 1.5
     tilt_servo_tau: float = 0.03
     surf_tau: float = 0.03
     surf_rate: float = 400.0
@@ -185,7 +185,7 @@ def _spread_y(name, P):
     if n.startswith("aileron servos"):
         return [(0.5, s * 450) for s in (1, -1)]
     if any(n.startswith(k) for k in ("front motors", "front props", "front escs", "tilt servos",
-                                     "tilt mechanisms", "nacelle shells")):
+                                     "tilt pods", "esc + servo covers", "tilt heads", "tilt shafts")):
         return [(0.5, s * ym) for s in (1, -1)]
     if n.startswith("h-stab"):
         return [(0.5, s * 100) for s in (1, -1)]

@@ -229,13 +229,13 @@ def load_cases(rows, mass=MASS):
     Tn = f * T_front * (x_ea_nac - sc.X_PIVOT) / 1000.0 - f * M_NAC * G0 * (x_ea_nac - X_NAC_CG) / 1000.0
     cases["b_hover_2x"] = dict(V=Vv, M=Mm, T=integrate_torque(y, np.zeros_like(y), [(Y_NAC, Tn)]),
                                desc="hover: front thrust W/3 at y=270 vs fuselage at root, x2 dynamic, x1.5 ult")
-    # (b2) single motor at max thrust 1.8 kg (roll/yaw control or motor-out recovery), x1.5
-    Tmax = 1.8 * G0
+    # (b2) single motor at its max static thrust 2.5 kg (full pack, full throttle), x1.5
+    Tmax = sc.T_FRONT_MAX
     pts = [(Y_NAC, 1.5 * (Tmax - M_NAC * G0))]
     Vv, Mm = integrate_loads(y, -1.5 * m * G0, pts)
     Tn = 1.5 * Tmax * (x_ea_nac - sc.X_PIVOT) / 1000.0
     cases["b_hover_maxthrust"] = dict(V=Vv, M=Mm, T=integrate_torque(y, 0 * y, [(Y_NAC, Tn)]),
-                                      desc="one front motor at 1.8 kg max thrust, x1.5 ult")
+                                      desc="one front motor at 2.5 kg max static thrust, x1.5 ult")
 
     # (c) 8 g landing on fuselage skids: wing/nacelle inertia downward
     def inertia(n, desc, pts_extra=()):

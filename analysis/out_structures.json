@@ -6,88 +6,88 @@
   "recommended": {
    "cases": {
     "a_6g_VA": {
-     "desc": "+6 g ult (4 g x1.5) at 2.6 kg, V_A=27.2 m/s, Schrenk",
-     "M_centre_Nm": 17.87,
-     "M_root_rib_Nm": 15.52,
-     "V_root_N": 44.9,
-     "T_root_Nm": -2.791,
-     "spar_sig_max_MPa": 203.5,
-     "spar_MS_min": 2.932,
+     "desc": "+6 g ult (4 g x1.5) at 2.8 kg, V_A=28.2 m/s, Schrenk",
+     "M_centre_Nm": 19.83,
+     "M_root_rib_Nm": 17.2,
+     "V_root_N": 50.31,
+     "T_root_Nm": -2.846,
+     "spar_sig_max_MPa": 225.7,
+     "spar_MS_min": 2.544,
      "spar_MS_at_y": 0.0,
-     "skin_comp_strain_max_pct": 0.09059,
-     "skin_wrinkle_MS_min": 3.313,
+     "skin_comp_strain_max_pct": 0.1004,
+     "skin_wrinkle_MS_min": 2.892,
      "skin_MS_at_y": 49.0,
-     "tip_defl_mm": 21.89
+     "tip_defl_mm": 24.13
     },
     "a_6g_VD": {
      "desc": "+6 g ult pull-out at V_D=42 m/s (max Cm torsion) + 15 deg aileron",
-     "M_centre_Nm": 17.87,
-     "M_root_rib_Nm": 15.52,
-     "V_root_N": 44.9,
+     "M_centre_Nm": 19.83,
+     "M_root_rib_Nm": 17.2,
+     "V_root_N": 50.31,
      "T_root_Nm": -6.238,
-     "spar_sig_max_MPa": 203.5,
-     "spar_MS_min": 2.932,
+     "spar_sig_max_MPa": 225.7,
+     "spar_MS_min": 2.544,
      "spar_MS_at_y": 0.0,
-     "skin_comp_strain_max_pct": 0.09059,
-     "skin_wrinkle_MS_min": 3.313,
+     "skin_comp_strain_max_pct": 0.1004,
+     "skin_wrinkle_MS_min": 2.892,
      "skin_MS_at_y": 49.0,
-     "tip_defl_mm": 21.89
+     "tip_defl_mm": 24.13
     },
     "a_6g_3kg": {
      "desc": "+6 g ult at max mass 3.0 kg (off-design check)",
-     "M_centre_Nm": 21.78,
-     "M_root_rib_Nm": 18.88,
-     "V_root_N": 55.71,
-     "T_root_Nm": -2.791,
-     "spar_sig_max_MPa": 248.0,
-     "spar_MS_min": 2.226,
+     "M_centre_Nm": 24.72,
+     "M_root_rib_Nm": 21.4,
+     "V_root_N": 63.83,
+     "T_root_Nm": -2.846,
+     "spar_sig_max_MPa": 281.4,
+     "spar_MS_min": 1.843,
      "spar_MS_at_y": 0.0,
-     "skin_comp_strain_max_pct": 0.1102,
-     "skin_wrinkle_MS_min": 2.546,
+     "skin_comp_strain_max_pct": 0.1249,
+     "skin_wrinkle_MS_min": 2.128,
      "skin_MS_at_y": 49.0,
-     "tip_defl_mm": 26.37
+     "tip_defl_mm": 29.73
     },
     "neg_3g": {
      "desc": "-3 g ult (-2 g x1.5) at V_D",
-     "M_centre_Nm": -8.936,
-     "M_root_rib_Nm": -7.761,
-     "V_root_N": -22.45,
-     "T_root_Nm": -2.215,
-     "spar_sig_max_MPa": 101.7,
-     "spar_MS_min": 6.864,
+     "M_centre_Nm": -9.914,
+     "M_root_rib_Nm": -8.601,
+     "V_root_N": -25.15,
+     "T_root_Nm": -2.216,
+     "spar_sig_max_MPa": 112.9,
+     "spar_MS_min": 6.088,
      "spar_MS_at_y": 0.0,
-     "skin_comp_strain_max_pct": 0.04374,
-     "skin_wrinkle_MS_min": 7.934,
+     "skin_comp_strain_max_pct": 0.04847,
+     "skin_wrinkle_MS_min": 7.061,
      "skin_MS_at_y": 49.0,
-     "tip_defl_mm": -10.95
+     "tip_defl_mm": -12.07
     },
     "b_hover_2x": {
      "desc": "hover: front thrust W/3 at y=270 vs fuselage at root, x2 dynamic, x1.5 ult",
-     "M_centre_Nm": 3.29,
-     "M_root_rib_Nm": 2.642,
-     "V_root_N": 13.25,
-     "T_root_Nm": 3.035,
-     "spar_sig_max_MPa": 37.46,
-     "spar_MS_min": 20.36,
+     "M_centre_Nm": 3.82,
+     "M_root_rib_Nm": 3.075,
+     "V_root_N": 15.21,
+     "T_root_Nm": 3.348,
+     "spar_sig_max_MPa": 43.49,
+     "spar_MS_min": 17.4,
      "spar_MS_at_y": 0.0,
-     "skin_comp_strain_max_pct": 0.01542,
-     "skin_wrinkle_MS_min": 24.34,
+     "skin_comp_strain_max_pct": 0.01795,
+     "skin_wrinkle_MS_min": 20.77,
      "skin_MS_at_y": 49.0,
-     "tip_defl_mm": 2.291
+     "tip_defl_mm": 2.73
     },
     "b_hover_maxthrust": {
-     "desc": "one front motor at 1.8 kg max thrust, x1.5 ult",
-     "M_centre_Nm": 5.353,
-     "M_root_rib_Nm": 4.356,
-     "V_root_N": 20.36,
-     "T_root_Nm": 4.229,
-     "spar_sig_max_MPa": 60.95,
-     "spar_MS_min": 12.13,
+     "desc": "one front motor at 2.5 kg max static thrust, x1.5 ult",
+     "M_centre_Nm": 8.134,
+     "M_root_rib_Nm": 6.633,
+     "V_root_N": 30.66,
+     "T_root_Nm": 5.874,
+     "spar_sig_max_MPa": 92.61,
+     "spar_MS_min": 7.638,
      "spar_MS_at_y": 0.0,
-     "skin_comp_strain_max_pct": 0.02543,
-     "skin_wrinkle_MS_min": 14.37,
+     "skin_comp_strain_max_pct": 0.03871,
+     "skin_wrinkle_MS_min": 9.093,
      "skin_MS_at_y": 49.0,
-     "tip_defl_mm": 4.216
+     "tip_defl_mm": 6.518
     },
     "c_land_8g_fuselage_skids": {
      "desc": "8 g hard VTOL landing, skids on fuselage (ultimate)",
@@ -105,17 +105,17 @@
     },
     "c_land_8g_nacelle_legs": {
      "desc": "8 g landing on legs under nacelles (NOT recommended), leg at x=-60",
-     "M_centre_Nm": 7.491,
-     "M_root_rib_Nm": 5.963,
-     "V_root_N": 31.23,
-     "T_root_Nm": 7.139,
-     "spar_sig_max_MPa": 85.28,
-     "spar_MS_min": 8.381,
+     "M_centre_Nm": 8.903,
+     "M_root_rib_Nm": 7.119,
+     "V_root_N": 36.46,
+     "T_root_Nm": 7.713,
+     "spar_sig_max_MPa": 101.4,
+     "spar_MS_min": 6.892,
      "spar_MS_at_y": 0.0,
-     "skin_comp_strain_max_pct": 0.03481,
-     "skin_wrinkle_MS_min": 10.23,
+     "skin_comp_strain_max_pct": 0.04155,
+     "skin_wrinkle_MS_min": 8.403,
      "skin_MS_at_y": 49.0,
-     "tip_defl_mm": 4.926
+     "tip_defl_mm": 6.095
     },
     "e_crash_10g": {
      "desc": "10 g crash / belly landing (wing inertia, fuselage stops)",
@@ -132,13 +132,13 @@
      "tip_defl_mm": -12.03
     }
    },
-   "n_fail_at_2.6kg": 23.59,
+   "n_fail_at_2.6kg": 21.26,
    "n_fail_mode": "spar",
-   "tip_defl_1g_mm": 3.649,
-   "tip_defl_4g_limit_mm": 14.59,
+   "tip_defl_1g_mm": 4.022,
+   "tip_defl_4g_limit_mm": 16.09,
    "worst": {
-    "spar_MS": 2.226,
-    "skin_MS": 2.546
+    "spar_MS": 1.843,
+    "skin_MS": 2.128
    },
    "eps_wrinkle_allow_pct_base": 0.5309,
    "spar_mass_g": 128.8,
@@ -177,21 +177,21 @@
   },
   "joiner": {
    "tube": "12x10 pultruded, continuous 900 mm (|y|<=450), panels slide on",
-   "M_centre_ult_Nm": 21.78,
-   "sigma_centre_MPa": 248.0,
-   "MS": 2.226,
-   "M_root_rib_ult_Nm": 18.88,
+   "M_centre_ult_Nm": 24.72,
+   "sigma_centre_MPa": 281.4,
+   "MS": 1.843,
+   "M_root_rib_ult_Nm": 21.4,
    "bearing_pressure_vs_engagement_MPa": {
-    "100": 0.9441,
-    "125": 0.6042,
-    "150": 0.4196,
-    "175": 0.3083,
-    "200": 0.236
+    "100": 1.07,
+    "125": 0.6848,
+    "150": 0.4756,
+    "175": 0.3494,
+    "200": 0.2675
    },
    "fuselage_bearing": {
     "note": "joiner bears in printed PA-CF saddles in both fuselage side walls",
-    "shear_per_side_N": 55.71,
-    "saddle_bearing_MPa": 0.3869
+    "shear_per_side_N": 63.83,
+    "saddle_bearing_MPa": 0.4432
    },
    "rear_pin": {
     "T_root_ult_Nm": 6.238,
@@ -205,25 +205,25 @@
   },
   "outer_tube_sleeve": {
    "8x6 in 10 bore, overlap 380-450": {
-    "M_at_tube_end_Nm": 3.403,
+    "M_at_tube_end_Nm": 3.777,
     "overlap_mm": 70,
-    "bearing_MPa": 0.5209,
+    "bearing_MPa": 0.5782,
     "radial_gap_mm": 1.0
    },
    "10x8 in 10 bore, overlap 360-450": {
-    "M_at_tube_end_Nm": 3.403,
+    "M_at_tube_end_Nm": 3.777,
     "overlap_mm": 90,
-    "bearing_MPa": 0.2521,
+    "bearing_MPa": 0.2798,
     "radial_gap_mm": 0.0
    }
   },
   "spar_options": {
    "BASE: 12x10 to 450 + 14x12 panel sleeve + 10x8 outer 360-700": {
-    "spar_MS": 2.295,
-    "skin_MS": 2.862,
-    "n_fail": 24.21,
+    "spar_MS": 1.896,
+    "skin_MS": 2.398,
+    "n_fail": 21.77,
     "mode": "spar",
-    "tip_6g_mm": 19.51,
+    "tip_6g_mm": 21.57,
     "spar_mass_g": 128.8,
     "EI_root_Nm2": 229.0,
     "EI_root_parts": {
@@ -233,11 +233,11 @@
     }
    },
    "CAD: 12x10 continuous to 450, 8x6 outer 380-680": {
-    "spar_MS": 2.222,
-    "skin_MS": 1.686,
-    "n_fail": 19.6,
+    "spar_MS": 1.84,
+    "skin_MS": 1.37,
+    "n_fail": 17.69,
     "mode": "skin wrinkling",
-    "tip_6g_mm": 25.26,
+    "tip_6g_mm": 27.83,
     "spar_mass_g": 68.66,
     "EI_root_Nm2": 163.8,
     "EI_root_parts": {
@@ -247,11 +247,11 @@
     }
    },
    "CAD-mod: 12x10 to 450, 10x8 outer 360-700": {
-    "spar_MS": 2.242,
-    "skin_MS": 1.704,
-    "n_fail": 19.76,
+    "spar_MS": 1.856,
+    "skin_MS": 1.384,
+    "n_fail": 17.82,
     "mode": "skin wrinkling",
-    "tip_6g_mm": 24.37,
+    "tip_6g_mm": 26.87,
     "spar_mass_g": 78.01,
     "EI_root_Nm2": 163.8,
     "EI_root_parts": {
@@ -261,11 +261,11 @@
     }
    },
    "CAD+socket: 12x10 to 450 in 14x12 socket 46-450, 8x6 outer": {
-    "spar_MS": 2.274,
-    "skin_MS": 3.427,
-    "n_fail": 24.03,
+    "spar_MS": 1.88,
+    "skin_MS": 2.899,
+    "n_fail": 21.62,
     "mode": "spar",
-    "tip_6g_mm": 18.82,
+    "tip_6g_mm": 20.78,
     "spar_mass_g": 119.4,
     "EI_root_Nm2": 263.8,
     "EI_root_parts": {
@@ -275,11 +275,11 @@
     }
    },
    "baseline_12x10_8x6": {
-    "spar_MS": 2.244,
-    "skin_MS": 1.706,
-    "n_fail": 19.78,
+    "spar_MS": 1.857,
+    "skin_MS": 1.385,
+    "n_fail": 17.83,
     "mode": "skin wrinkling",
-    "tip_6g_mm": 24.4,
+    "tip_6g_mm": 26.92,
     "spar_mass_g": 76.21,
     "EI_root_Nm2": 163.8,
     "EI_root_parts": {
@@ -289,11 +289,11 @@
     }
    },
    "A: 12x10 joiner in 14x12 socket, 10x8 outer": {
-    "spar_MS": 2.249,
-    "skin_MS": 3.394,
-    "n_fail": 23.8,
+    "spar_MS": 1.861,
+    "skin_MS": 2.873,
+    "n_fail": 21.43,
     "mode": "spar",
-    "tip_6g_mm": 20.02,
+    "tip_6g_mm": 22.08,
     "spar_mass_g": 98.24,
     "EI_root_Nm2": 263.8,
     "EI_root_parts": {
@@ -303,11 +303,11 @@
     }
    },
    "A2: 12x10 joiner in 14x12 socket to y=340, 8x6 outer": {
-    "spar_MS": 2.227,
-    "skin_MS": 2.035,
-    "n_fail": 21.42,
+    "spar_MS": 1.844,
+    "skin_MS": 1.729,
+    "n_fail": 19.68,
     "mode": "skin wrinkling",
-    "tip_6g_mm": 22.48,
+    "tip_6g_mm": 24.75,
     "spar_mass_g": 87.43,
     "EI_root_Nm2": 263.8,
     "EI_root_parts": {
@@ -317,11 +317,11 @@
     }
    },
    "B: 10x8 joiner in 12x10 socket, 8x6 outer": {
-    "spar_MS": 1.135,
-    "skin_MS": 2.268,
-    "n_fail": 15.63,
+    "spar_MS": 0.8808,
+    "skin_MS": 1.882,
+    "n_fail": 14.08,
     "mode": "spar",
-    "tip_6g_mm": 31.26,
+    "tip_6g_mm": 34.51,
     "spar_mass_g": 83.73,
     "EI_root_Nm2": 197.3,
     "EI_root_parts": {
@@ -331,11 +331,11 @@
     }
    },
    "C: 14x12 joiner in 16x14 socket, 10x8 outer": {
-    "spar_MS": 3.594,
-    "skin_MS": 4.16,
-    "n_fail": 33.67,
+    "spar_MS": 3.044,
+    "skin_MS": 3.637,
+    "n_fail": 30.31,
     "mode": "spar",
-    "tip_6g_mm": 14.29,
+    "tip_6g_mm": 15.75,
     "spar_mass_g": 108.3,
     "EI_root_Nm2": 356.3,
     "EI_root_parts": {
@@ -345,11 +345,11 @@
     }
    },
    "D: CF strip caps 8x0.6->4x0.6 + balsa web, 12x10 joiner in 14x12 socket": {
-    "spar_MS": 2.192,
-    "skin_MS": 4.725,
-    "n_fail": 23.29,
+    "spar_MS": 1.816,
+    "skin_MS": 4.146,
+    "n_fail": 21.02,
     "mode": "spar",
-    "tip_6g_mm": 18.73,
+    "tip_6g_mm": 20.61,
     "spar_mass_g": 72.2,
     "EI_root_Nm2": 398.0,
     "EI_root_parts": {
@@ -361,10 +361,10 @@
   },
   "foam_layup_matrix": {
    "XPS_33 | 1x49(45)": {
-    "spar_MS": 2.183,
-    "skin_wrinkle_MS": 2.187,
+    "spar_MS": 1.81,
+    "skin_wrinkle_MS": 1.816,
     "wrinkle_strain_allow_pct": 0.5309,
-    "tip_defl_6g_mm": 22.82,
+    "tip_defl_6g_mm": 25.12,
     "wing_mass_g": 374.7,
     "mass_breakdown_g": {
      "foam": 92.39,
@@ -380,10 +380,10 @@
     }
    },
    "XPS_33 | 1x80(45)": {
-    "spar_MS": 2.226,
-    "skin_wrinkle_MS": 2.546,
+    "spar_MS": 1.843,
+    "skin_wrinkle_MS": 2.128,
     "wrinkle_strain_allow_pct": 0.5309,
-    "tip_defl_6g_mm": 21.89,
+    "tip_defl_6g_mm": 24.13,
     "wing_mass_g": 401.1,
     "mass_breakdown_g": {
      "foam": 92.39,
@@ -399,10 +399,10 @@
     }
    },
    "XPS_33 | 1x105(45)": {
-    "spar_MS": 2.261,
-    "skin_wrinkle_MS": 2.824,
+    "spar_MS": 1.87,
+    "skin_wrinkle_MS": 2.369,
     "wrinkle_strain_allow_pct": 0.5309,
-    "tip_defl_6g_mm": 21.2,
+    "tip_defl_6g_mm": 23.4,
     "wing_mass_g": 422.3,
     "mass_breakdown_g": {
      "foam": 92.39,
@@ -418,10 +418,10 @@
     }
    },
    "XPS_33 | 49(45)+25(0/90)": {
-    "spar_MS": 2.217,
-    "skin_wrinkle_MS": 2.38,
+    "spar_MS": 1.836,
+    "skin_wrinkle_MS": 1.983,
     "wrinkle_strain_allow_pct": 0.4209,
-    "tip_defl_6g_mm": 21.62,
+    "tip_defl_6g_mm": 23.82,
     "wing_mass_g": 396.0,
     "mass_breakdown_g": {
      "foam": 92.39,
@@ -437,10 +437,10 @@
     }
    },
    "XPS_33 | 80(0/90)+49(45)": {
-    "spar_MS": 2.295,
-    "skin_wrinkle_MS": 2.862,
+    "spar_MS": 1.896,
+    "skin_wrinkle_MS": 2.398,
     "wrinkle_strain_allow_pct": 0.3732,
-    "tip_defl_6g_mm": 19.51,
+    "tip_defl_6g_mm": 21.57,
     "wing_mass_g": 442.7,
     "mass_breakdown_g": {
      "foam": 92.39,
@@ -456,10 +456,10 @@
     }
    },
    "XPS_33 | 80(0/90)+80(45)": {
-    "spar_MS": 2.34,
-    "skin_wrinkle_MS": 3.208,
+    "spar_MS": 1.931,
+    "skin_wrinkle_MS": 2.697,
     "wrinkle_strain_allow_pct": 0.3907,
-    "tip_defl_6g_mm": 18.81,
+    "tip_defl_6g_mm": 20.83,
     "wing_mass_g": 469.1,
     "mass_breakdown_g": {
      "foam": 92.39,
@@ -475,10 +475,10 @@
     }
    },
    "XPS_33 | 2x49(0/90,45)": {
-    "spar_MS": 2.251,
-    "skin_wrinkle_MS": 2.582,
+    "spar_MS": 1.862,
+    "skin_wrinkle_MS": 2.158,
     "wrinkle_strain_allow_pct": 0.3907,
-    "tip_defl_6g_mm": 20.62,
+    "tip_defl_6g_mm": 22.76,
     "wing_mass_g": 416.4,
     "mass_breakdown_g": {
      "foam": 92.39,
@@ -494,10 +494,10 @@
     }
    },
    "EPS_22 | 1x49(45)": {
-    "spar_MS": 2.151,
-    "skin_wrinkle_MS": 0.7833,
+    "spar_MS": 1.784,
+    "skin_wrinkle_MS": 0.5777,
     "wrinkle_strain_allow_pct": 0.3016,
-    "tip_defl_6g_mm": 23.15,
+    "tip_defl_6g_mm": 25.45,
     "wing_mass_g": 351.8,
     "mass_breakdown_g": {
      "foam": 61.6,
@@ -513,10 +513,10 @@
     }
    },
    "EPS_22 | 1x80(45)": {
-    "spar_MS": 2.192,
-    "skin_wrinkle_MS": 0.9843,
+    "spar_MS": 1.817,
+    "skin_wrinkle_MS": 0.7527,
     "wrinkle_strain_allow_pct": 0.3016,
-    "tip_defl_6g_mm": 22.2,
+    "tip_defl_6g_mm": 24.45,
     "wing_mass_g": 378.2,
     "mass_breakdown_g": {
      "foam": 61.6,
@@ -532,10 +532,10 @@
     }
    },
    "EPS_22 | 1x105(45)": {
-    "spar_MS": 2.226,
-    "skin_wrinkle_MS": 1.14,
+    "spar_MS": 1.843,
+    "skin_wrinkle_MS": 0.8881,
     "wrinkle_strain_allow_pct": 0.3016,
-    "tip_defl_6g_mm": 21.5,
+    "tip_defl_6g_mm": 23.7,
     "wing_mass_g": 399.4,
     "mass_breakdown_g": {
      "foam": 61.6,
@@ -551,10 +551,10 @@
     }
    },
    "EPS_22 | 49(45)+25(0/90)": {
-    "spar_MS": 2.184,
-    "skin_wrinkle_MS": 0.8916,
+    "spar_MS": 1.81,
+    "skin_wrinkle_MS": 0.6714,
     "wrinkle_strain_allow_pct": 0.2391,
-    "tip_defl_6g_mm": 21.92,
+    "tip_defl_6g_mm": 24.13,
     "wing_mass_g": 373.1,
     "mass_breakdown_g": {
      "foam": 61.6,
@@ -570,10 +570,10 @@
     }
    },
    "EPS_22 | 80(0/90)+49(45)": {
-    "spar_MS": 2.26,
-    "skin_wrinkle_MS": 1.162,
+    "spar_MS": 1.869,
+    "skin_wrinkle_MS": 0.9052,
     "wrinkle_strain_allow_pct": 0.212,
-    "tip_defl_6g_mm": 19.78,
+    "tip_defl_6g_mm": 21.84,
     "wing_mass_g": 419.8,
     "mass_breakdown_g": {
      "foam": 61.6,
@@ -589,10 +589,10 @@
     }
    },
    "EPS_22 | 80(0/90)+80(45)": {
-    "spar_MS": 2.305,
-    "skin_wrinkle_MS": 1.356,
+    "spar_MS": 1.904,
+    "skin_wrinkle_MS": 1.073,
     "wrinkle_strain_allow_pct": 0.222,
-    "tip_defl_6g_mm": 19.08,
+    "tip_defl_6g_mm": 21.1,
     "wing_mass_g": 446.1,
     "mass_breakdown_g": {
      "foam": 61.6,
@@ -608,10 +608,10 @@
     }
    },
    "EPS_22 | 2x49(0/90,45)": {
-    "spar_MS": 2.217,
-    "skin_wrinkle_MS": 1.005,
+    "spar_MS": 1.836,
+    "skin_wrinkle_MS": 0.7699,
     "wrinkle_strain_allow_pct": 0.222,
-    "tip_defl_6g_mm": 20.91,
+    "tip_defl_6g_mm": 23.05,
     "wing_mass_g": 393.4,
     "mass_breakdown_g": {
      "foam": 61.6,
@@ -629,15 +629,15 @@
   }
  },
  "speed_envelope": {
-  "n_fail_2p6kg": 23.59,
-  "n_fail_3kg": 20.45,
+  "n_fail_2p6kg": 21.26,
+  "n_fail_3kg": 18.04,
   "n_lift_limited": {
-   "36": 10.94,
-   "42": 14.89,
-   "50": 21.11,
-   "58": 28.4
+   "36": 10.16,
+   "42": 13.83,
+   "50": 19.6,
+   "58": 26.37
   },
-  "V_where_full_stick_pull_breaks_wing_2p6kg": 52.86,
+  "V_where_full_stick_pull_breaks_wing_2p6kg": 52.08,
   "T_root_6g_VD_Nm": -6.238,
   "pin_load_6g_VD_N": 61.76,
   "skin_shear_flow_root_N_per_mm": 0.9363,
@@ -1121,150 +1121,152 @@
   "rotor": {
    "I_prop_kgm2": 8.129e-05,
    "I_bell_kgm2": 1.162e-05,
-   "I_total_kgm2": 9.291e-05,
    "I_design_kgm2": 0.0001115,
-   "H_12000rpm_Nms": 0.1401,
-   "hover_rpm": 6858.0,
-   "rpm_for_1p8kg": 9859.0,
-   "prop_torque_at_1p8kg_Nm": 0.3116,
-   "assumptions": "10in prop 18 g (k=0.28 m R^2), 2814 bell 45 g ring r=14.5-17.5 mm, +20 % margin"
+   "hover_rpm_3kg": 7717.0
   },
-  "case_d": {
-   "tilt_rate_rad_s": 5.236,
-   "gyro_moment_fast_tilt_Nm": 0.7336,
-   "gyro_moment_body_rate_300dps_Nm": 0.7336,
-   "M_into_bearings_and_wing_limit_Nm": 1.467,
-   "note": "tilt-rate gyro moment acts about the axis normal to tilt axis and rotor axis -> nacelle boom/bearings/wing (in-plane or rolling), NOT on the servo; body roll (hover) or yaw (cruise) rate gives a gyro moment ABOUT the tilt axis -> on the servo"
-  },
-  "tilt_servo": {
-   "drive": "KST X10 + 2:1 spur gear",
-   "X10_stall_at_7V2_Nm": 0.932,
-   "shaft_torque_available_Nm": 1.864,
-   "MS_vs_limit": 0.8916,
-   "gyro_from_body_rate_Nm": 0.7336,
-   "tilt_inertia_Nm": 0.0222,
-   "thrust_offset_Nm": 0.05297,
-   "prop_normal_force_Nm": 0.1766,
-   "total_limit_Nm": 0.9853,
-   "required_stall_torque_Nm": 1.971,
-   "recommend": "X10 via 2:1 gives 1.86 N m at the shaft vs 0.99 N m limit demand (stall margin 89 %); the 300 deg/s body-rate gyro term dominates, so keep Q roll/yaw rate limits <= 300 deg/s"
-  },
-  "joint_ultimate_loads": {
-   "hover_max_thrust": {
-    "Fz": 26.49,
-    "My_torsion": 4.229,
-    "Mx": 1.1,
-    "Mz": 0.4673
-   },
-   "hover_2x_dynamic": {
-    "Fz": 25.51,
-    "My_torsion": 4.073,
-    "Mx": 0.0,
-    "Mz": 0.0
-   },
-   "fast_tilt_12000rpm": {
-    "Fz": 26.49,
-    "My_torsion": 2.96,
-    "Mx": 2.201,
-    "Mz": 0.4673
-   },
-   "flight_6g_inertia": {
-    "Fz": -14.77,
-    "My_torsion": -2.076,
-    "Mx": 0.0,
-    "Mz": 0.0
-   },
-   "landing_8g": {
-    "Fz": -19.7,
-    "My_torsion": -2.767,
-    "Mx": 0.0,
-    "Mz": 0.0
-   },
-   "crash_10g_fwd": {
-    "Fx": 24.62,
-    "Fz": 0.0,
-    "My_torsion": 0.4925,
-    "Mx": 0.0,
-    "Mz": 0.0
+  "loads": {
+   "T_front_max_limit_N": 24.53,
+   "rpm_max": 12220.0,
+   "prop_torque_limit_Nm": 0.4776,
+   "H_Nms": 0.1427,
+   "gyro_fast_tilt_limit_Nm": 0.8218,
+   "gyro_body_rate_limit_Nm": 0.747,
+   "ult": {
+    "F_thrust_N": 36.79,
+    "M_normal_to_tilt_axis_Nm": 2.353,
+    "M_prop_torque_Nm": 0.7164,
+    "M_about_tilt_axis_Nm": 1.589
    }
   },
-  "joint_envelope_ult": {
-   "Fz_up": 26.49,
-   "Fz_down": 19.7,
-   "Fx": 24.62,
-   "T_noseup": 4.229,
-   "T_nosedown": 2.767,
-   "Mx": 2.201,
-   "Mz": 0.4673
-  },
-  "hardpoint": {
-   "x_EA_mm": 49.67,
-   "chord_mm": 199.4,
-   "torsion_arm_pivot_to_EA_mm": 159.7,
-   "saddle": "PA-CF printed, 50 mm span, 12.2 mm lined bore (sliding on the 12x10 tube), bonded to 2 ribs",
-   "ribs": "2x 1.5 mm birch ply ribs at y=245 and y=295, bonded to both skins with micro-balloon fillets",
-   "rod": "3 mm CF rod at x=110 mm (55% chord) through both ribs, 60 mm long",
-   "local_glass": "+1x80 g/m2 +-45 patch y=210..330 on both surfaces, wrapped onto the LE",
-   "F_rod_N": 78.56,
-   "rod_bearing_ply_MPa": 8.728,
-   "rod_bending_MPa": 370.4,
-   "skin_shear_flow_N_per_mm": 0.8314,
-   "rib_bond_shear_MPa": 0.1663,
-   "saddle_bond_shear_MPa": 0.257,
-   "bore_bearing_MPa": 0.04415,
-   "MS_rod_bearing_ply": 3.583,
-   "MS_saddle_bond": 30.12,
-   "MS_skin_shear": 7.949,
-   "est_mass_per_side_g": 22.0
-  },
-  "bolts": {
-   "M3_steel_8_8": {
-    "shear_cap_N": 2414.0,
-    "tension_cap_N": 4024.0
+  "tilt_servo": {
+   "drive": "KST X10 -> z16 pinion -> z24 sector on the tilt head (1.5:1), efficiency 0.9",
+   "gyro_from_300dps_body_rate_Nm": 0.747,
+   "tilt_inertia_Nm": 0.05578,
+   "thrust_offset_Nm": 0.07358,
+   "prop_normal_force_Nm": 0.4476,
+   "cruise_4g_pullup_Nm": 0.2462,
+   "total_limit_Nm": 1.324,
+   "pivot_torque_available_Nm": {
+    "7.2 V": 1.258,
+    "8.4 V": 1.43
    },
-   "heat_set_insert_M3_pullout_N": 400.0,
-   "heat_set_insert_M4_pullout_N": 650.0,
-   "F_shear_per_bolt_N": 31.94,
-   "F_tension_per_bolt_N": 139.6,
-   "MS_insert_pullout_M3": 1.865,
-   "recommend": "4x M3 steel (8.8 / A2-70) into brass heat-set inserts in the PA-CF saddle, 2 rows 25x20 mm; M3 insert pull-out ~400 N; use M4 if the nacelle boom is a separate printed part"
-  },
-  "tilt_shaft": {
-   "bearing_spacing_mm": 52,
-   "bearing_load_N": 140.3,
-   "MR105_static_rating_N": 160.0,
-   "MS_bearing": 0.1403,
-   "shaft_bending_MPa": 163.0,
-   "MS_shaft_steel": 3.909,
-   "gear_tooth_Ft_N": 124.3,
-   "gear_radial_N": 45.23,
-   "gear": {
-    "m1 5 mm face (as specified)": {
-     "Ft_N": 124.3,
-     "sigma_pinion_MPa": 85.99,
-     "sigma_gear30T_MPa": 69.42,
-     "MS_static_PA_CF": -0.3023,
-     "MS_fatigue_PA_CF_25MPa": -0.7093
-    },
-    "m1 8 mm face": {
-     "Ft_N": 124.3,
-     "sigma_pinion_MPa": 53.75,
-     "sigma_gear30T_MPa": 43.39,
-     "MS_static_PA_CF": 0.1164,
-     "MS_fatigue_PA_CF_25MPa": -0.5348
-    },
-    "m1.5 6 mm face (15T/30T, d 22.5/45)": {
-     "Ft_N": 82.84,
-     "sigma_pinion_MPa": 31.85,
-     "sigma_gear30T_MPa": 25.71,
-     "MS_static_PA_CF": 0.8839,
-     "MS_fatigue_PA_CF_25MPa": -0.2151
-    },
-    "note": "Lewis, load at the tooth tip, servo stall torque 0.93 N m through the 15T pinion. Printed PA-CF teeth: ~60 MPa static, ~25 MPa for repeated stall/vibration. Use a steel/brass m1 pinion on the X10 spline and a printed 30T gear, or go to m1.5."
+   "ratio_available_to_limit": {
+    "7.2 V": 0.9503,
+    "8.4 V": 1.08
    },
-   "recommend": "5 mm steel shaft, 2x MR105ZZ at 52 mm OK; gear: see 'gear'"
+   "travel_needed_deg": 157.5,
+   "note": "300 deg/s is a structural allowance; at the ArduPilot limit of 120 deg/s the sim gives the margins in sim/out_sim.json servo_sizing. 157 deg of servo travel needs the X10 programmed wide."
   },
-  "landing_leg_note": "Do NOT put landing legs under the nacelles: 8 g landing would add 7.0 N m torsion at the root and roughly double the joint torque (leg reaction ~65 N)."
+  "gear": {
+   "7.2 V": {
+    "Ft_N": 77.66,
+    "sigma_pinion_MPa": 29.15,
+    "sigma_sector_MPa": 25.61,
+    "MS_pinion_static_60MPa": 1.058,
+    "MS_sector_static_60MPa": 1.343,
+    "MS_pinion_repeated_25MPa": -0.1424,
+    "MS_sector_repeated_25MPa": -0.02366
+   },
+   "8.4 V": {
+    "Ft_N": 88.29,
+    "sigma_pinion_MPa": 33.14,
+    "sigma_sector_MPa": 29.11,
+    "MS_pinion_static_60MPa": 0.8104,
+    "MS_sector_static_60MPa": 1.061,
+    "MS_pinion_repeated_25MPa": -0.2457,
+    "MS_sector_repeated_25MPa": -0.1412
+   },
+   "note": "servo stall is the largest tooth load. Printed PA-CF: ~60 MPa once, ~25 MPa for repeated stall. The z24 sector on the head is fine printed; the z16 pinion is marginal for repeated stall -> brass/steel pinion, or print it and treat it as a wear part"
+  },
+  "shaft_and_bearings": {
+   "bearing": "695ZZ 5x13x4, static rating 430 N",
+   "bearing_load_ult_N": 224.4,
+   "MS_bearing_static": 0.9162,
+   "shaft_bending_MPa": 100.6,
+   "MS_shaft_bending": 6.954,
+   "shaft_shear_MPa": 11.43,
+   "cheek_bore_bearing_MPa": 7.48,
+   "MS_cheek_bore": 5.684,
+   "seat_wall_bearing_MPa": 4.316,
+   "MS_seat_ASA": 6.415
+  },
+  "tilt_head": {
+   "cheek_axial_MPa": 0.9013,
+   "plate_bending_across_layers_MPa": 13.72,
+   "MS_plate_interlayer": 1.187,
+   "motor_screw_N_each": 97.0,
+   "note": "plate bending across the layers is the governing hand check: print the head with >= 4 walls / 60 % infill, or lay it so the plate is in the layer plane if the gear teeth still print clean"
+  },
+  "pod_tongue": {
+   "section": "25 x 20 mm at x=-95",
+   "bending_MPa": 0.3311,
+   "torsion_MPa": 0.9566
+  },
+  "pod_esc_bay_shell": {
+   "wall_mm": 1.6,
+   "M_ult_Nm": 4.12,
+   "bending_MPa": 1.994,
+   "MS_bending_ASA_interlayer": 8.531,
+   "torsion_closed_MPa": 0.4128,
+   "note": "closed-section value; the hatch opening is short (40 mm of 54) and closed by solid ends, FEA confirms no hot spot there. Keep the wall at 4 perimeters (1.6 mm), no thinner."
+  },
+  "pod_on_wing": {
+   "grip_length_mm": 58.35,
+   "grip_width_mm": 44.0,
+   "M_ult_Nm": 5.401,
+   "bearing_pressure_if_not_bonded_MPa": 0.2307,
+   "MS_foam_crush_if_not_bonded": 0.08385,
+   "bond_shear_if_bonded_MPa": 0.1241,
+   "MS_bond": 63.45,
+   "wing_torsion_ult_Nm": 5.874,
+   "skin_shear_flow_N_per_mm": 1.155,
+   "MS_skin_shear": 5.443,
+   "note": "the pod MUST be bonded to the glass skin (epoxy + micro-balloons over the whole grip): dry, the peak pressure is close to the foam crush strength. The 2x M3 through-bolts only stop it sliding; sleeve them (6 mm CF/ply tube bonded through the wing) so they cannot crush the foam."
+  },
+  "rear_pylon": {
+   "T_rear_ult_N": 39.73,
+   "gyro_ult_Nm": 1.738,
+   "wall_bending_MPa": 0.7829,
+   "MS_wall_ASA_interlayer": 23.27,
+   "boom_bond_stress_MPa": 1.108,
+   "MS_boom_bond": 6.223,
+   "motor_screw_N_each": 74.78,
+   "note": "thrust pulls the pylon up off the boom, so the bond works in tension/peel: sand the boom, fillet the joint and add one wrap of glass tow or a 20 mm glass strap over the keel ends; the foam around the pylon is a second load path. M3 screws from below need washers under the heads."
+  },
+  "tilt_dynamics": {
+   "I_tilt_kgm2": 0.0003874,
+   "tilt_mode_Hz": {
+    "k_servo_20_Nm_per_rad": 54.25,
+    "k_servo_40_Nm_per_rad": 76.71,
+    "k_servo_80_Nm_per_rad": 108.5
+   },
+   "rotor_1P_hover_Hz": 128.6,
+   "rotor_1P_max_Hz": 203.7,
+   "backlash_at_head_deg": 0.382,
+   "note": "servo stiffness is an assumption: the tilt mode may sit near the hover 1/rev. Balance the props and do a tied-down run-up sweep at hover tilt before the first flight; if the head buzzes, add a friction washer on the shaft or tighten the mesh."
+  },
+  "fea": {
+   "tool": "rCAD linear FEA, 10-node tets, ultimate loads, solid isotropic material (print layers not modelled)",
+   "tilt_head": {
+    "material": "PA6-CF (humid), yield 55 MPa",
+    "loads": "37 N thrust + 2.2 N m + 0.7 N m prop torque + 1.4 N m about the tilt axis, shaft bores fixed",
+    "mesh_mm": 2.0,
+    "max_von_mises_MPa": 13.2,
+    "where": "edge of the shaft bore (fixed support)",
+    "factor_of_safety": 4.2,
+    "elsewhere": "factor of safety > 10",
+    "deflection_mm": 0.1
+   },
+   "tilt_pod": {
+    "material": "ASA, yield 44 MPa",
+    "loads": "37 N thrust + 2.2 N m + 0.7 N m at the pivot via the bearing seats, wing slot fixed",
+    "mesh_mm": 1.5,
+    "tongue_tip_deflection_mm": 0.27,
+    "general_factor_of_safety": "> 8 everywhere, including the ESC-bay shell",
+    "peak_note": "64 MPa at one node on the feather edge where the pod skin meets the wing leading edge: a fixed-support singularity; the real wing is foam and gives"
+   },
+   "knockdown": "halve the factors for layer adhesion: head > 2 at the bore, > 5 elsewhere; pod > 4"
+  }
  },
  "tail": {
   "assumptions": {
@@ -1429,12 +1431,12 @@
   },
   "excitation": {
    "rear_prop": "APC 12x6E",
-   "rear_motor_hover_rpm": 5568.0,
-   "hover_rpm_3kg": 6001.0,
+   "rear_motor_hover_rpm": 5784.0,
+   "hover_rpm_3kg": 6273.0,
    "rpm_for_1p8kg": 8015.0,
    "rpm_max": 12000,
-   "f1P_hover_Hz": 92.79,
-   "f2P_hover_Hz": 185.6,
+   "f1P_hover_Hz": 96.4,
+   "f2P_hover_Hz": 192.8,
    "f1P_range_Hz": [
     50.0,
     200.0
@@ -1447,138 +1449,138 @@
  },
  "fuselage": {
   "mass_6s2p": {
-   "auw_kg": 2.539,
-   "xcg_mm": 66.24,
+   "auw_kg": 2.8,
+   "xcg_mm": 66.49,
    "wing_group_kg": 0.723,
    "wing_group_x_mm": 1.806,
    "battery_x_mm": -18.9
   },
   "hover_thrust_split_6s2p": {
-   "xcg_mm": 66.24,
-   "rear_share": 0.3396
+   "xcg_mm": 66.49,
+   "rear_share": 0.3401
   },
   "skid_reactions_8g_6s2p_N": {
-   "front_bow": 156.2,
-   "rear_ventral": 43.09
+   "front_bow": 172.2,
+   "rear_ventral": 47.57
   },
   "mass_6s3p": {
-   "auw_kg": 2.989,
-   "xcg_mm": 65.75,
+   "auw_kg": 3.25,
+   "xcg_mm": 66.01,
    "wing_group_kg": 0.723,
    "wing_group_x_mm": 1.806,
    "battery_x_mm": 8.4
   },
   "hover_thrust_split_6s3p": {
-   "xcg_mm": 65.75,
-   "rear_share": 0.3386
+   "xcg_mm": 66.01,
+   "rear_share": 0.3391
   },
   "skid_reactions_8g_6s3p_N": {
-   "front_bow": 184.0,
-   "rear_ventral": 50.61
+   "front_bow": 200.0,
+   "rear_ventral": 55.09
   },
   "cases_max_M_Nm": {
    "flight_6g_6s2p": {
-    "M_max_pod": 8.668,
-    "x_at": 164.2,
-    "M_at_hatch_aft_end": -3.061,
-    "M_at_hatch_fwd_end": -0.2989,
+    "M_max_pod": 9.221,
+    "x_at": 65.88,
+    "M_at_hatch_aft_end": -3.906,
+    "M_at_hatch_fwd_end": -0.4888,
     "M_at_pod_end_boom": -3.352,
-    "V_max": 78.86
+    "V_max": 79.62
    },
    "hover_2x_6s2p": {
-    "M_max_pod": 4.203,
-    "x_at": 408.6,
-    "M_at_hatch_aft_end": -1.53,
-    "M_at_hatch_fwd_end": -0.1495,
+    "M_max_pod": 4.597,
+    "x_at": 63.36,
+    "M_at_hatch_aft_end": -1.953,
+    "M_at_hatch_fwd_end": -0.2444,
     "M_at_pod_end_boom": -4.055,
-    "V_max": 39.43
+    "V_max": 50.32
    },
    "landing_8g_6s2p": {
-    "M_max_pod": 19.02,
-    "x_at": 30.6,
-    "M_at_hatch_aft_end": 18.56,
-    "M_at_hatch_fwd_end": -0.3986,
-    "M_at_pod_end_boom": 13.2,
-    "V_max": 147.1
+    "M_max_pod": 21.29,
+    "x_at": 98.64,
+    "M_at_hatch_aft_end": 19.76,
+    "M_at_hatch_fwd_end": -0.6518,
+    "M_at_pod_end_boom": 15.04,
+    "V_max": 159.0
    },
    "belly_10g_6s2p": {
-    "M_max_pod": 11.79,
+    "M_max_pod": 12.03,
     "x_at": -17.28,
-    "M_at_hatch_aft_end": 11.55,
-    "M_at_hatch_fwd_end": 1.5,
-    "M_at_pod_end_boom": -4.029,
-    "V_max": 85.75
+    "M_at_hatch_aft_end": 11.85,
+    "M_at_hatch_fwd_end": 1.389,
+    "M_at_pod_end_boom": -3.801,
+    "V_max": 79.0
    },
    "flight_6g_6s3p": {
-    "M_max_pod": 8.668,
-    "x_at": 164.2,
-    "M_at_hatch_aft_end": -2.324,
-    "M_at_hatch_fwd_end": -0.2989,
+    "M_max_pod": 9.247,
+    "x_at": 65.88,
+    "M_at_hatch_aft_end": -3.169,
+    "M_at_hatch_fwd_end": -0.4888,
     "M_at_pod_end_boom": -3.352,
-    "V_max": 105.3
+    "V_max": 106.1
    },
    "hover_2x_6s3p": {
-    "M_max_pod": 4.201,
-    "x_at": 408.6,
-    "M_at_hatch_aft_end": -1.162,
-    "M_at_hatch_fwd_end": -0.1495,
+    "M_max_pod": 4.601,
+    "x_at": 63.36,
+    "M_at_hatch_aft_end": -1.585,
+    "M_at_hatch_fwd_end": -0.2444,
     "M_at_pod_end_boom": -4.055,
-    "V_max": 52.67
+    "V_max": 61.12
    },
    "landing_8g_6s3p": {
-    "M_max_pod": 25.3,
-    "x_at": 10.44,
-    "M_at_hatch_aft_end": 23.58,
-    "M_at_hatch_fwd_end": -0.3986,
-    "M_at_pod_end_boom": 16.28,
-    "V_max": 174.9
+    "M_max_pod": 26.95,
+    "x_at": 96.12,
+    "M_at_hatch_aft_end": 24.77,
+    "M_at_hatch_fwd_end": -0.6518,
+    "M_at_pod_end_boom": 18.12,
+    "V_max": 186.8
    },
    "belly_10g_6s3p": {
-    "M_max_pod": 16.47,
+    "M_max_pod": 16.85,
     "x_at": 7.92,
-    "M_at_hatch_aft_end": 15.73,
-    "M_at_hatch_fwd_end": 1.854,
-    "M_at_pod_end_boom": -3.896,
-    "V_max": 109.9
+    "M_at_hatch_aft_end": 16.03,
+    "M_at_hatch_fwd_end": 1.743,
+    "M_at_pod_end_boom": -3.668,
+    "V_max": 104.0
    }
   },
-  "design_M_ult_pod_Nm": 25.29,
-  "hatch_M_ult_Nm": 23.58,
+  "design_M_ult_pod_Nm": 26.95,
+  "hatch_M_ult_Nm": 24.77,
   "shell_options": {
    "XPS_33 | 2x80 out / 49 in, 5 mm foam": {
     "EI_full_Nm2": 1048.0,
     "EI_hatch_Nm2": 534.1,
-    "strain_full_pct": 0.1207,
-    "strain_hatch_pct": 0.2249,
+    "strain_full_pct": 0.1286,
+    "strain_hatch_pct": 0.2363,
     "wrinkle_allow_pct": 0.3907,
-    "MS_wrinkle": 0.7374,
+    "MS_wrinkle": 0.6537,
     "shell_mass_g": 106.2
    },
    "XPS_33 | 1x80+1x49 out / 49 in, 5 mm foam": {
     "EI_full_Nm2": 931.5,
     "EI_hatch_Nm2": 474.8,
-    "strain_full_pct": 0.1358,
-    "strain_hatch_pct": 0.253,
+    "strain_full_pct": 0.1447,
+    "strain_hatch_pct": 0.2658,
     "wrinkle_allow_pct": 0.3732,
-    "MS_wrinkle": 0.4752,
+    "MS_wrinkle": 0.4041,
     "shell_mass_g": 96.22
    },
    "EPS_22 | 2x80 out / 49 in, 5 mm foam": {
     "EI_full_Nm2": 1029.0,
     "EI_hatch_Nm2": 524.7,
-    "strain_full_pct": 0.1228,
-    "strain_hatch_pct": 0.2289,
+    "strain_full_pct": 0.1309,
+    "strain_hatch_pct": 0.2405,
     "wrinkle_allow_pct": 0.222,
-    "MS_wrinkle": -0.03031,
+    "MS_wrinkle": -0.07702,
     "shell_mass_g": 98.26
    },
    "EPS_22 | 1x80+1x49 out / 49 in, 5 mm foam": {
     "EI_full_Nm2": 913.1,
     "EI_hatch_Nm2": 465.4,
-    "strain_full_pct": 0.1385,
-    "strain_hatch_pct": 0.2581,
+    "strain_full_pct": 0.1476,
+    "strain_hatch_pct": 0.2711,
     "wrinkle_allow_pct": 0.212,
-    "MS_wrinkle": -0.1785,
+    "MS_wrinkle": -0.2181,
     "shell_mass_g": 88.26
    }
   },
@@ -1610,68 +1612,68 @@
   },
   "battery_retention_recommend": "2 mm ply bulkheads at x=-136 and +106 bonded with fillets; battery on hook-loop pad (2x 20x60 mm, ~170 N shear) + 2x 20 mm straps through the floor; fill the gap between the pack and the fwd bulkhead with a foam/printed spacer per pack (6S2P: ~54 mm), otherwise the pack hits the bulkhead with a running start.",
   "landing_gear_8g_3kg": {
-   "total_N": 235.4,
-   "front_bow_N": 185.3,
-   "per_foot_N": 92.65,
-   "rear_ventral_N": 50.15,
+   "total_N": 259.0,
+   "front_bow_N": 203.8,
+   "per_foot_N": 101.9,
+   "rear_ventral_N": 55.16,
    "leg_length_mm": 134.3,
-   "M_leg_root_Nm": 10.19,
+   "M_leg_root_Nm": 11.21,
    "cf_rod": {
     "CF rod 4 mm": {
-     "sigma_MPa": 1622.0,
-     "MS": -0.3835,
+     "sigma_MPa": 1784.0,
+     "MS": -0.4395,
      "k_leg_N_per_mm": 3.399,
-     "defl_8g_mm": 27.26,
-     "n_at_failure": 4.932,
-     "sink_rate_at_failure_m_s": 0.9018,
+     "defl_8g_mm": 29.98,
+     "n_at_failure": 4.484,
+     "sink_rate_at_failure_m_s": 0.8598,
      "bow_mass_g": 6.789
     },
     "CF rod 5 mm": {
-     "sigma_MPa": 830.4,
-     "MS": 0.2042,
+     "sigma_MPa": 913.5,
+     "MS": 0.09471,
      "k_leg_N_per_mm": 8.298,
-     "defl_8g_mm": 11.16,
-     "n_at_failure": 9.633,
-     "sink_rate_at_failure_m_s": 1.127,
+     "defl_8g_mm": 12.28,
+     "n_at_failure": 8.758,
+     "sink_rate_at_failure_m_s": 1.075,
      "bow_mass_g": 10.61
     },
     "CF rod 6 mm": {
-     "sigma_MPa": 480.6,
-     "MS": 1.081,
+     "sigma_MPa": 528.6,
+     "MS": 0.8917,
      "k_leg_N_per_mm": 17.21,
-     "defl_8g_mm": 5.384,
-     "n_at_failure": 16.65,
-     "sink_rate_at_failure_m_s": 1.353,
+     "defl_8g_mm": 5.923,
+     "n_at_failure": 15.13,
+     "sink_rate_at_failure_m_s": 1.29,
      "bow_mass_g": 15.28
     }
    },
    "petg_leg": {
     "sigma_allow_MPa": 30.0,
-    "Z_required_mm3": 339.7,
-    "section_14x14_MS": 0.3463,
-    "section_12x16_MS": 0.5072,
+    "Z_required_mm3": 373.7,
+    "section_14x14_MS": 0.2239,
+    "section_12x16_MS": 0.3702,
     "mass_14x14_g": 86.76,
     "note": "print flat with layers along the leg; TPU feet; PETG creeps/whitens, CF rod preferred"
    },
    "belly_attachment": {
     "note": "bow is one continuous rod across the belly, so the leg moments close inside the rod between the clamps; the belly sees the vertical reactions plus the clamp couple",
-    "clamp_load_N": 92.65,
-    "clamp_couple_Nm": 10.19,
+    "clamp_load_N": 101.9,
+    "clamp_couple_Nm": 11.21,
     "clamp_bolt_spacing_mm": 20.0,
-    "bolt_tension_N": 301.1,
-    "foam_crush_under_plate_MPa": 0.03088,
-    "MS_foam_crush_XPS": 7.095,
-    "plate_bond_shear_MPa": 0.03088,
+    "bolt_tension_N": 331.2,
+    "foam_crush_under_plate_MPa": 0.03397,
+    "MS_foam_crush_XPS": 6.359,
+    "plate_bond_shear_MPa": 0.03397,
     "recommend": "2 mm ply belly plate 60x100 mm bonded inside the shell and butted against the x=-136 bulkhead; two PA-CF rod clamps, 2x M3 each into T-nuts/inserts in the plate",
-    "MS_M3_insert_pullout": 0.3285
+    "MS_M3_insert_pullout": 0.2077
    },
    "ventral_skid": {
-    "R_vertical_N": 50.15,
-    "lateral_N": 25.07,
-    "plate_root_moment_Nm": 2.708,
-    "plate_sigma_MPa": 6.19,
-    "boom_torsion_Nm": 2.708,
-    "boom_bending_at_pod_end_Nm": 20.56,
+    "R_vertical_N": 55.16,
+    "lateral_N": 27.58,
+    "plate_root_moment_Nm": 2.979,
+    "plate_sigma_MPa": 6.809,
+    "boom_torsion_Nm": 2.979,
+    "boom_bending_at_pod_end_Nm": 22.62,
     "note": "5 mm CF/G10 plate, 105 mm root along the boom; G10 allowable ~250 MPa"
    }
   },
@@ -1682,17 +1684,13 @@
    "recommend": "boom bonded through two 2 mm ply / 3 mm PA-CF bulkheads at x=300 and x=440, plus 2x M3 clamp at x=440; keep >=140 mm engagement"
   },
   "rear_motor_mount": {
-   "F_ult_N": 26.49,
-   "recommend": "3 mm ply or PA-CF plate bonded to the shell sides and the boom-socket bulkhead; motor on 4x M3, ~7 N per bolt"
+   "F_ult_N": 39.73,
+   "recommend": "printed hollow pylon bonded onto the tail boom and into the foam (see structures_nacelle rear_pylon); motor on 4x M3, ~10 N per bolt"
   }
  },
  "aero_loads_check": {
   "present": true,
   "method": "Wing loads for structures: spanwise lift, shear, bending, torsion.  Writes analysis/out_wing_loads.json\nMethod: VLM (wing + H-tail, camber/twist, pitch rate for pull-ups) trimmed to n*W and Cm=0 about",
-  "schrenk_vs_vlm_6g_2.6kg_M_centre_Nm": {
-   "ours_schrenk": 17.87,
-   "vlm_scaled_to_6g": 17.94
-  },
   "cases": {
    "5g_36ms_3.0kg": {
     "n_limit": 5.0,

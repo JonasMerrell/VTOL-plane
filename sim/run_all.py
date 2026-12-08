@@ -237,7 +237,7 @@ def main():
                  "Dynamics reference CG x=63 (cruise config); with the pods tilted up the CG moves ~+4 mm aft."),
         front_pod=dict(e_thrust_mm=v.cfg.e_thrust_mm, h_axial_mm=v.cfg.h_axial_mm, r_podcg_ax_mm=v.cfg.r_podcg_ax_mm,
                        interpretation="v0.3: thrust line through the pivot, prop plane 76 mm along the axis, "
-                                      "motor CG 50 mm; tilt range 0..105 deg; KST X10 via 2:1 spur pair"),
+                                      "motor CG 50 mm; tilt range 0..105 deg; KST X10 via 1.5:1 spur pair (z16/z24)"),
         spins=dict(front_left=v.cfg.spin_L, front_right=v.cfg.spin_R, rear=v.cfg.spin_B,
                    convention="+1 = CCW seen from above in hover (= CW seen from behind in cruise)"),
         stall_speed_ms={m: float(np.sqrt(2 * m * G / (1.225 * v.geom["S"] * 1.2))) for m in (2.6, 3.0)},
@@ -295,8 +295,8 @@ def main():
 RATE_LIMITS_DPS = dict(Q_A_RATE_R_MAX=120.0, Q_A_RATE_P_MAX=120.0, Q_A_RATE_Y_MAX=60.0, FW_YAW_RATE=30.0)
 
 
-def servo_sizing(v, geo, gear=2.0, eta_gear=0.9, servo_kgcm_7v2=9.0):
-    """Pivot torque demand vs KST X10 through a 2:1 spur pair on the 7.2 V rail."""
+def servo_sizing(v, geo, gear=1.5, eta_gear=0.9, servo_kgcm_7v2=9.0):
+    """Pivot torque demand vs KST X10 through the 1.5:1 spur pair on the 7.2 V rail."""
     cap_pivot = servo_kgcm_7v2 * gear * eta_gear
     nmax = v.n_max(0.0, 6 * 4.2, "front")               # fresh pack, full throttle
     h = v.cfg.motor.J_rot * 2 * np.pi * nmax              # prop+bell angular momentum [N m s]
@@ -307,7 +307,7 @@ def servo_sizing(v, geo, gear=2.0, eta_gear=0.9, servo_kgcm_7v2=9.0):
     sim_peak = max(max(g["peaks"].values()) for g in base)
     worst = sim_peak + gyro_hover * KGCM               # sim peak + gyro at the roll-rate limit, in phase
     return dict(
-        drive="KST X10 -> z20/z40 spur pair (2:1) -> 5 mm shaft in 2x MR105", rail_V=7.2,
+        drive="KST X10 -> z16 pinion / z24 sector on the tilt head (1.5:1), 5 mm shaft in 2x 695", rail_V=7.2,
         servo_kgcm_at_7V2=servo_kgcm_7v2, gear_ratio=gear, gear_efficiency=eta_gear,
         pivot_capacity_kgcm=cap_pivot, pivot_capacity_ideal_kgcm=servo_kgcm_7v2 * gear,
         rate_limits_dps=RATE_LIMITS_DPS, prop_angular_momentum_Nms=h, rpm_max=nmax * 60,
@@ -471,7 +471,7 @@ def make_plots(hv, cross, trans, back, gust, cru, geo):
     for ax in axs:
         ax.axhline(16.2, color=INK, lw=0.8, ls="--")
         ax.set_xlabel("t [s]")
-    axs[0].text(0.5, 16.6, "pivot capacity: X10 9 kg cm @7.2 V x 2:1 x 0.9", fontsize=7, color=INK)
+    axs[0].text(0.5, 16.6, "pivot capacity: X10 9 kg cm @7.2 V x 1.5:1 x 0.9", fontsize=7, color=INK)
     axs[0].set_ylim(0, 18.5)
     axs[0].set_ylabel("|pivot torque| [kg cm]"); axs[2].legend(fontsize=7)
     fig.tight_layout(); fig.savefig(os.path.join(PLOTS, "servo_torque_geometry.png"), dpi=130); plt.close(fig)

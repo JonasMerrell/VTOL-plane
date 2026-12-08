@@ -3,6 +3,8 @@ import json, sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(HERE, "params.json")))
 PX, RX = P["front_motors"]["pivot_x"], P["rear_motor"]["x"]
+# wire lengths and fastener count come from the CAD harness (cad/harness_report.py -> out_harness.json)
+HARN = json.load(open(os.path.join(HERE, "out_harness.json")))
 
 ITEMS = [  # name, mass g, x, y, z
     ("wing panels (XPS, glass, sleeves, hardpoints, ribs) x2", 328, 95, 0, 3),
@@ -19,11 +21,11 @@ ITEMS = [  # name, mass g, x, y, z
     ("front props 10x8E + adapters x2", 34, PX - 76, 0, 0),
     ("front ESCs 60A x2 (in nacelles)", 30, -40, 0, 0),
     ("tilt servos x2", 60, PX + 46, 0, 0),
-    # printed nacelle parts: masses from the CAD volumes/areas (2 walls of 0.4 mm + 10 % infill, ASA 1.1 g/cm3;
-    # heads PA-CF with 40 % infill; pinions solid) - see cad/build_airframe.py, studio "Tilt nacelles"
+    # printed nacelle parts: masses from the CAD volumes/areas (2 walls of 0.4 mm + 10 % infill, ABS 1.1 g/cm3;
+    # heads PET-CF with 40 % infill; pinions solid) - see cad/build_airframe.py, studio "Tilt nacelles"
     ("tilt pods (printed) x2", 116, -28, 0, 0),
     ("ESC + servo covers, nacelle tail fairings (printed) x2", 27, 133, 0, 0),
-    ("tilt heads (PA-CF) + pinions x2", 35, PX - 12, 0, 0),
+    ("tilt heads (PET-CF) + pinions x2", 35, PX - 12, 0, 0),
     ("tilt shafts 5 mm, 695 bearings, screws x2", 34, PX, 0, 0),
     ("rear motor XRotor 2812", 83, RX, 0, 68),
     ("rear prop 12x6E + adapter", 22, RX, 0, 90),
@@ -34,10 +36,17 @@ ITEMS = [  # name, mass g, x, y, z
     ("FC Matek H743-WING V3", 30, 120, 0, -12),
     ("GPS M10Q + mast", 15, 235, 0, 50),
     ("RX RP4TD + antennas", 4, 212, 0, -38),
-    ("VTX Avatar HD Pro + antennas", 20, -283, 0, -6),
-    ("camera Avatar Pro + mount", 14, -340, 0, -18),
-    ("airspeed DLVR + pitot + tube", 10, 100, 0, -34),
-    ("wiring, XT90, caps, 14/10 AWG", 90, 30, 0, -20),
+    ("VTX Avatar GT (45 g, to be weighed) + 2 antennas", 55, -283, 0, -12),
+    ("VTX/camera sled (printed) + nose floor (ply)", 18, -262, 0, -30),
+    ("camera Avatar HD Pro", 10, -300, 0, 55),
+    ("camera gimbal: pan + tilt servo, fork, cradle, base", 30, -298, 0, 38),
+    ("airspeed DLVR + pitot + hoses (starboard wing)", 10, 40, 0, 2),
+    ("wiring as modelled + 15 % service loops", round(1.15 * HARN["wire_g"]), round(HARN["wire_cg_x"]), 0, -8),
+    ("connectors (3 XT60 pairs, signal plugs) + 4 capacitors", 40, 40, 0, -5),
+    ("fasteners not counted in other items", 45, 150, 0, 0),
+    ("8.4 V BEC for the tilt servos", 9, 173, 0, -15),
+    ("avionics tray, hatch tongues and screw plates, nut plates (ply)", 30, 150, 0, -15),
+    ("wing root blocks, rear motor plate, horns, pushrods, joiner", 22, 300, 0, 0),
 ]
 BATTS = {"6S2P P50B 21700": 900, "6S3P P50B 21700": 1350, "LiPo 6S 5000": 750, "LiPo 6S 8000": 1150}
 BATT_Z = -42

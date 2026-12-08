@@ -1,6 +1,6 @@
 {
   "_doc": "Single source of truth for the VTOL design. Units: mm, g, deg. Axes: origin at wing root leading edge on the centreline; +X aft, +Y right (starboard), +Z up. Itemised mass/CG lives in design/mass_cg.py.",
-  "version": "0.5",
+  "version": "0.7",
   "mass_budget_g": {
     "_note": "superseded by design/mass_cg.py (itemised, with positions); kept for the analysis scripts that read it",
     "wing_cores_xps": 98, "wing_glass_epoxy": 115, "wing_spar_tubes": 75, "aileron_servos": 30,
@@ -11,7 +11,7 @@
     "_subtotal_empty": 1458,
     "battery_liion_6s2p_21700": 900, "battery_lipo_6s_5000": 750, "battery_liion_6s3p_21700": 1350
   },
-  "design_mass_g": 2600, "max_mass_g": 3000,
+  "design_mass_g": 2800, "max_mass_g": 3300,
   "wing": {
     "span": 1500, "root_chord": 230, "tip_chord": 145, "quarter_chord_sweep_deg": 0.0,
     "dihedral_deg": 0.0, "incidence_root_deg": 1.5, "washout_deg": 1.5,
@@ -24,7 +24,7 @@
   "front_motors": {"y": 270, "pivot_x": -110, "pivot_z": 0, "prop_in": 10, "prop": "APC 10x8E", "motor": "Hobbywing XRotor 2812 900KV",
     "tilt_range_deg": [0, 105], "thrust_line": "through the tilt pivot (servo load ~3x lower)",
     "rotation": "front left CCW, front right CW (seen from above, hover)",
-    "tilt_servo": "KST X10 (~9 kg.cm @ 7.2 V) via 1.5:1 m1.5 spur gears (z16/z24, 6 mm face) on a 5 mm steel shaft in 2x 695 bearings; servo programmed for >=160 deg travel", "esc": "60 A AM32/BLHeli_32 single, in the nacelle",
+    "tilt_servo": "KST X10 on an 8.4 V BEC (10.8 kg.cm; ~9 kg.cm @ 7.2 V gives only 1.75x on the worst transient) via 1.5:1 m1.5 spur gears (z16/z24, 6 mm face) on a 5 mm steel shaft in 2x 695 bearings; servo programmed for >=160 deg travel", "esc": "60 A AM32/BLHeli_32 single, in the nacelle",
     "note": "0 deg = forward flight, 90 = hover, up to 105 for vectored yaw (Q_TILT_YAW_ANGLE 15)"},
   "rear_motor": {"x": 409, "y": 0, "prop_in": 12, "prop": "APC 12x6E (stop fore-aft in cruise if the ESC allows)", "motor": "Hobbywing XRotor 2812 900KV",
     "esc": "60 A single, in the fuselage tail cone", "note": "fixed lift motor; 1/3 hover load with CG x=63"},
@@ -32,7 +32,7 @@
   "fuselage": {"nose_x": -360, "pod_end_x": 440, "max_width": 98, "max_height": 100, "wall": 5, "sections": "cad/fuselage_sections.json",
     "hatch": {"x0": -215, "x1": -5, "split_z": 2}, "avionics_hatch": {"x0": 80, "x1": 262, "split_z": 6},
     "battery_bay": {"x0": -136, "x1": 106, "inner_w": 76, "floor_z": -69, "bulkheads_x": [-136, 106],
-      "battery_cg_x": {"6S2P 21700 (126x70x44)": -18.9, "6S3P 21700 (189x70x44)": 8.4, "LiPo 6S 5000": -35.3, "LiPo 6S 8000": -1.1},
+      "battery": "6S2P 21700 (Jonas, 2026-12-07); other packs fit but are not the design case", "battery_cg_x": {"6S2P 21700 (126x70x44)": -9.4, "6S3P 21700 (189x70x44)": 14.7, "LiPo 6S 5000": -23.9, "LiPo 6S 8000": 6.3},
       "note": "battery slides aft under the spar (spar bottom z=-3) through the top hatch; Velcro + 2 straps"}},
   "tail_boom": {"od": 16, "id": 14, "x0": 300, "x1": 900, "z": -5, "type": "roll-wrapped +-45 CF"},
   "htail": {"x_le": 780, "span": 420, "root_chord": 85, "tip_chord": 70, "airfoil": "naca0009", "elevator_chord_frac": 0.35, "turbulator": "zig-zag tape at 25% chord"},

@@ -161,12 +161,12 @@
  },
  "excitation": {
   "rear_prop": "APC 12x6E",
-  "rear_motor_hover_rpm": 5568.0,
-  "hover_rpm_3kg": 6001.0,
+  "rear_motor_hover_rpm": 5784.0,
+  "hover_rpm_3kg": 6273.0,
   "rpm_for_1p8kg": 8015.0,
   "rpm_max": 12000,
-  "f1P_hover_Hz": 92.79,
-  "f2P_hover_Hz": 185.6,
+  "f1P_hover_Hz": 96.4,
+  "f2P_hover_Hz": 192.8,
   "f1P_range_Hz": [
    50.0,
    200.0

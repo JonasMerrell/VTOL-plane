@@ -27,6 +27,11 @@ MASS = P["design_mass_g"] / 1000.0          # kg
 MASS_MAX = P["max_mass_g"] / 1000.0
 V_MAX, V_DIVE = 50.0, 58.0                   # level top speed ~50 m/s (propulsion); design dive 58 m/s
 V_REQ = 1.2 * V_DIVE                          # aeroelastic requirement, m/s
+# largest static thrust the motors can actually make (analysis/out_propulsion.json, full pack, current-limited):
+# front XRotor 2812 + APC 10x8E 2.50 kgf, rear + 12x6E ~2.7 kgf.  Limit loads; x1.5 for ultimate.
+T_FRONT_MAX = 2.50 * G0
+T_REAR_MAX = 2.70 * G0
+RPM_FRONT_MAX = 12220.0
 
 W = P["wing"]
 SEMI = W["span"] / 2.0                        # 750 mm
@@ -48,6 +53,8 @@ MAT = {
     "steel_8.8": dict(sig_u=800.0, tau_u=480.0),
     "nylon66": dict(sig_u=75.0, tau_u=45.0),
     "pa_cf_print": dict(E=4.0e3, sig_u=60.0, sig_bearing=50.0, note="PA-CF printed, z-direction ~50%"),
+    "pet_cf_print": dict(E=5.0e3, sig_u=60.0, sig_bearing=50.0, note="PET-CF printed (the tilt heads, horns, root blocks), z-direction ~50%"),
+    "abs_print": dict(E=2.2e3, sig_u=38.0, sig_bearing=32.0, note="ABS printed (pods, covers, pylon, tail mount)"),
     "petg_print": dict(E=2.0e3, sig_u=40.0, sig_bearing=35.0),
     "asa_print": dict(E=2.0e3, sig_u=38.0, sig_bearing=32.0),
     "birch_ply": dict(E=8.0e3, sig_u=40.0, tau_u=8.0, rho=680),

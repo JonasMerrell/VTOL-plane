@@ -172,3 +172,38 @@ The printed parts are now real geometry instead of envelopes (see "Printed parts
 Re-run on the new masses: `mission_sim.py`, `structures_all.py --skip-flutter` (same pass/fail as v0.4; the only negative margins are the rejected options). The 6-DOF sim already covers 2.6 and 3.0 kg. The tilt head was checked against the pod at 105 deg tilt, and both battery envelopes against the shell, spar, pin and bulkheads, with `classify_points` on the built model.
 
 Not re-run: flutter (nacelle mass per side went from 0.20 to 0.25 kg, ahead of the elastic axis, which is the favourable direction) and the aero drag build-up (the wider pod adds roughly 1 % to the drag area).
+
+## v0.6: VTOL strength check on the as-built parts (2026-12-07)
+
+- Loads raised to the real maximum static thrust (front 2.50 kgf, rear 2.70 kgf; was 1.8 kgf) in `structures_common.py`, used by the wing, fuselage and nacelle scripts.
+- `structures_nacelle.py` rewritten for the v0.5 hardware (it still described the v0.3 saddle, MR105 bearings and a 2:1 gear). New checks: gear z16/z24, shaft and 695 bearings, tilt head, pod tongue, ESC-bay shell, pod-to-wing grip, rear pylon, tilt-axis wobble mode.
+- Sim corrected to the 1.5:1 gear (it assumed 2:1) and to the new mass item names, then re-run. Tilt servo margin on the worst transient drops from 2.3 to 1.75 at 7.2 V; 2.1 at 8.4 V.
+- FEA in rCAD (scratch copy of the model, not saved to the server): tilt head and tilt pod at ultimate loads, solid isotropic material. The pod only meshes properly at 1.5 mm elements because of the 1.6 mm shell around the ESC bay.
+- Actions from the check: 8.4 V BEC for the tilt servos, metal pinion, bond the pods to the wing skin, sleeve the through-bolts, glass wrap on the pylon keel, tied-down run-up sweep.
+- No geometry was changed.
+
+## v0.7: every wire, screw and electrical part modelled (2026-12-07)
+
+Jonas: 6S2P 21700 pack; prints in PET-CF, ABS, TPU; aluminium on a 3-axis mill; 2-axis gimbal for the camera; STEP models of the Avatar GT VTX, the HD Pro camera and a motor family supplied.
+
+What the detailed model and `tests/check_harness.py` found, and what changed:
+
+| Finding | Change |
+|---|---|
+| Front motor screws cannot be reached once the head is on the pod (the tongue is behind them) | motor goes on the head first; the head comes off by pushing the shaft out (set screws reachable from below). Screw heads recessed 2.5 mm so M3x8 gives 4.5 mm in the motor |
+| Rear motor screws were under the motor, over the boom, inside a bonded pylon | separate 3 mm aluminium motor plate: motor on the plate from below on the bench, plate onto the pylon with 2 M3 from above; pylon top lengthened to 60 mm |
+| The pinion could not be fitted: its pocket was closed on all sides | side window in the pod with a printed gear cover (2 M2), pinion screw reachable through a hole in the cover |
+| Tilt servo had a body pocket but no lug seat or screws | lug slot, 2 M2 from the inboard window |
+| GPS mast screws were under the GPS tray | flange enlarged, screws moved to y = +-16 outside the tray, ply backing plates with nuts inside the hatch |
+| Fin passed through the stabiliser; stab overlapped the boom by 3 mm | fin stands on the stab with a ply tongue through it into the tail mount; boom groove in the stab |
+| Tail boom was a solid rod in the model | bored to 16 x 14; servo leads run inside and leave through a 6 mm hole on the port side at x = 764 |
+| Wing root overlapped the fuselage wall | seats cut in the fuselage sides and the avionics hatch |
+| No path for any wire in the wing | two tunnels in each core (12 mm ahead of the spar, 6 mm behind), feed bore to the nacelle, slot in the fuselage side for the pigtails |
+| Wires through the spar, the locating pin, the FC standoffs, the receiver, the tilt pod | rerouted (under the spar, along the tray edges, through enlarged ports) |
+| Airspeed sensor in the fuselage, pitot on a removable wing | sensor moved into the starboard wing next to the pitot; 4-wire I2C through the root connector |
+| Hatches, wings, FC, VTX had no fastening | hatch tongue + one M3 nylon screw each; one M3 wing bolt per side from inside; FC on TPU standoffs; VTX on a sled held by 2 M3 |
+| Camera fixed in the nose | 2-axis servo gimbal on the nose top; nose closed; VTX antennas moved aft |
+
+Mass: the modelled wiring (9.6 m), connectors, fasteners, ply hard points, the heavier GT VTX and the gimbal add about 300 g. Empty 1935 g, 2.84 kg with the 6S2P pack, battery centre at x = -9.4. `params.json` design mass 2.8 kg, maximum 3.3 kg; mission and structures re-run (`mission_sim.py`, `structures_all.py --skip-flutter`). Not re-run: flutter, the 6-DOF sim (it covers 2.6 and 3.0 kg), the aero build-up (gimbal drag not included).
+
+Not modelled as geometry: the copper inside connectors, heat-shrink, cable ties, tape hinges, epoxy fillets (listed as joints in `docs/wiring_and_fasteners.md`). Servo and FC dimensions are from data sheets, not measured parts.

@@ -222,9 +222,9 @@ def main():
                               bulkhead_force_N=Mboom * 1000 / Ls,
                               recommend="boom bonded through two 2 mm ply / 3 mm PA-CF bulkheads at x=300 and x=440, "
                                         "plus 2x M3 clamp at x=440; keep >=140 mm engagement")
-    T_rear_ult = 1.5 * 1.8 * sc.G0
-    out["rear_motor_mount"] = dict(F_ult_N=T_rear_ult, recommend="3 mm ply or PA-CF plate bonded to the shell sides "
-                                   "and the boom-socket bulkhead; motor on 4x M3, ~%.0f N per bolt" % (T_rear_ult / 4))
+    T_rear_ult = 1.5 * sc.T_REAR_MAX
+    out["rear_motor_mount"] = dict(F_ult_N=T_rear_ult, recommend="printed hollow pylon bonded onto the tail boom and into the "
+                                   "foam (see structures_nacelle rear_pylon); motor on 4x M3, ~%.0f N per bolt" % (T_rear_ult / 4))
     sc.save_json("out_structures_fuselage.json", sc.rnd(out))
     fig, ax = plt.subplots(2, 1, figsize=(9, 6), sharex=True)
     for k, (V, M) in cases.items():

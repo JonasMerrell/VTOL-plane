@@ -2,148 +2,150 @@
  "rotor": {
   "I_prop_kgm2": 8.129e-05,
   "I_bell_kgm2": 1.162e-05,
-  "I_total_kgm2": 9.291e-05,
   "I_design_kgm2": 0.0001115,
-  "H_12000rpm_Nms": 0.1401,
-  "hover_rpm": 6858.0,
-  "rpm_for_1p8kg": 9859.0,
-  "prop_torque_at_1p8kg_Nm": 0.3116,
-  "assumptions": "10in prop 18 g (k=0.28 m R^2), 2814 bell 45 g ring r=14.5-17.5 mm, +20 % margin"
+  "hover_rpm_3kg": 7717.0
  },
- "case_d": {
-  "tilt_rate_rad_s": 5.236,
-  "gyro_moment_fast_tilt_Nm": 0.7336,
-  "gyro_moment_body_rate_300dps_Nm": 0.7336,
-  "M_into_bearings_and_wing_limit_Nm": 1.467,
-  "note": "tilt-rate gyro moment acts about the axis normal to tilt axis and rotor axis -> nacelle boom/bearings/wing (in-plane or rolling), NOT on the servo; body roll (hover) or yaw (cruise) rate gives a gyro moment ABOUT the tilt axis -> on the servo"
- },
- "tilt_servo": {
-  "drive": "KST X10 + 2:1 spur gear",
-  "X10_stall_at_7V2_Nm": 0.932,
-  "shaft_torque_available_Nm": 1.864,
-  "MS_vs_limit": 0.8916,
-  "gyro_from_body_rate_Nm": 0.7336,
-  "tilt_inertia_Nm": 0.0222,
-  "thrust_offset_Nm": 0.05297,
-  "prop_normal_force_Nm": 0.1766,
-  "total_limit_Nm": 0.9853,
-  "required_stall_torque_Nm": 1.971,
-  "recommend": "X10 via 2:1 gives 1.86 N m at the shaft vs 0.99 N m limit demand (stall margin 89 %); the 300 deg/s body-rate gyro term dominates, so keep Q roll/yaw rate limits <= 300 deg/s"
- },
- "joint_ultimate_loads": {
-  "hover_max_thrust": {
-   "Fz": 26.49,
-   "My_torsion": 4.229,
-   "Mx": 1.1,
-   "Mz": 0.4673
-  },
-  "hover_2x_dynamic": {
-   "Fz": 25.51,
-   "My_torsion": 4.073,
-   "Mx": 0.0,
-   "Mz": 0.0
-  },
-  "fast_tilt_12000rpm": {
-   "Fz": 26.49,
-   "My_torsion": 2.96,
-   "Mx": 2.201,
-   "Mz": 0.4673
-  },
-  "flight_6g_inertia": {
-   "Fz": -14.77,
-   "My_torsion": -2.076,
-   "Mx": 0.0,
-   "Mz": 0.0
-  },
-  "landing_8g": {
-   "Fz": -19.7,
-   "My_torsion": -2.767,
-   "Mx": 0.0,
-   "Mz": 0.0
-  },
-  "crash_10g_fwd": {
-   "Fx": 24.62,
-   "Fz": 0.0,
-   "My_torsion": 0.4925,
-   "Mx": 0.0,
-   "Mz": 0.0
+ "loads": {
+  "T_front_max_limit_N": 24.53,
+  "rpm_max": 12220.0,
+  "prop_torque_limit_Nm": 0.4776,
+  "H_Nms": 0.1427,
+  "gyro_fast_tilt_limit_Nm": 0.8218,
+  "gyro_body_rate_limit_Nm": 0.747,
+  "ult": {
+   "F_thrust_N": 36.79,
+   "M_normal_to_tilt_axis_Nm": 2.353,
+   "M_prop_torque_Nm": 0.7164,
+   "M_about_tilt_axis_Nm": 1.589
   }
  },
- "joint_envelope_ult": {
-  "Fz_up": 26.49,
-  "Fz_down": 19.7,
-  "Fx": 24.62,
-  "T_noseup": 4.229,
-  "T_nosedown": 2.767,
-  "Mx": 2.201,
-  "Mz": 0.4673
- },
- "hardpoint": {
-  "x_EA_mm": 49.67,
-  "chord_mm": 199.4,
-  "torsion_arm_pivot_to_EA_mm": 159.7,
-  "saddle": "PA-CF printed, 50 mm span, 12.2 mm lined bore (sliding on the 12x10 tube), bonded to 2 ribs",
-  "ribs": "2x 1.5 mm birch ply ribs at y=245 and y=295, bonded to both skins with micro-balloon fillets",
-  "rod": "3 mm CF rod at x=110 mm (55% chord) through both ribs, 60 mm long",
-  "local_glass": "+1x80 g/m2 +-45 patch y=210..330 on both surfaces, wrapped onto the LE",
-  "F_rod_N": 78.56,
-  "rod_bearing_ply_MPa": 8.728,
-  "rod_bending_MPa": 370.4,
-  "skin_shear_flow_N_per_mm": 0.8314,
-  "rib_bond_shear_MPa": 0.1663,
-  "saddle_bond_shear_MPa": 0.257,
-  "bore_bearing_MPa": 0.04415,
-  "MS_rod_bearing_ply": 3.583,
-  "MS_saddle_bond": 30.12,
-  "MS_skin_shear": 7.949,
-  "est_mass_per_side_g": 22.0
- },
- "bolts": {
-  "M3_steel_8_8": {
-   "shear_cap_N": 2414.0,
-   "tension_cap_N": 4024.0
+ "tilt_servo": {
+  "drive": "KST X10 -> z16 pinion -> z24 sector on the tilt head (1.5:1), efficiency 0.9",
+  "gyro_from_300dps_body_rate_Nm": 0.747,
+  "tilt_inertia_Nm": 0.05578,
+  "thrust_offset_Nm": 0.07358,
+  "prop_normal_force_Nm": 0.4476,
+  "cruise_4g_pullup_Nm": 0.2462,
+  "total_limit_Nm": 1.324,
+  "pivot_torque_available_Nm": {
+   "7.2 V": 1.258,
+   "8.4 V": 1.43
   },
-  "heat_set_insert_M3_pullout_N": 400.0,
-  "heat_set_insert_M4_pullout_N": 650.0,
-  "F_shear_per_bolt_N": 31.94,
-  "F_tension_per_bolt_N": 139.6,
-  "MS_insert_pullout_M3": 1.865,
-  "recommend": "4x M3 steel (8.8 / A2-70) into brass heat-set inserts in the PA-CF saddle, 2 rows 25x20 mm; M3 insert pull-out ~400 N; use M4 if the nacelle boom is a separate printed part"
- },
- "tilt_shaft": {
-  "bearing_spacing_mm": 52,
-  "bearing_load_N": 140.3,
-  "MR105_static_rating_N": 160.0,
-  "MS_bearing": 0.1403,
-  "shaft_bending_MPa": 163.0,
-  "MS_shaft_steel": 3.909,
-  "gear_tooth_Ft_N": 124.3,
-  "gear_radial_N": 45.23,
-  "gear": {
-   "m1 5 mm face (as specified)": {
-    "Ft_N": 124.3,
-    "sigma_pinion_MPa": 85.99,
-    "sigma_gear30T_MPa": 69.42,
-    "MS_static_PA_CF": -0.3023,
-    "MS_fatigue_PA_CF_25MPa": -0.7093
-   },
-   "m1 8 mm face": {
-    "Ft_N": 124.3,
-    "sigma_pinion_MPa": 53.75,
-    "sigma_gear30T_MPa": 43.39,
-    "MS_static_PA_CF": 0.1164,
-    "MS_fatigue_PA_CF_25MPa": -0.5348
-   },
-   "m1.5 6 mm face (15T/30T, d 22.5/45)": {
-    "Ft_N": 82.84,
-    "sigma_pinion_MPa": 31.85,
-    "sigma_gear30T_MPa": 25.71,
-    "MS_static_PA_CF": 0.8839,
-    "MS_fatigue_PA_CF_25MPa": -0.2151
-   },
-   "note": "Lewis, load at the tooth tip, servo stall torque 0.93 N m through the 15T pinion. Printed PA-CF teeth: ~60 MPa static, ~25 MPa for repeated stall/vibration. Use a steel/brass m1 pinion on the X10 spline and a printed 30T gear, or go to m1.5."
+  "ratio_available_to_limit": {
+   "7.2 V": 0.9503,
+   "8.4 V": 1.08
   },
-  "recommend": "5 mm steel shaft, 2x MR105ZZ at 52 mm OK; gear: see 'gear'"
+  "travel_needed_deg": 157.5,
+  "note": "300 deg/s is a structural allowance; at the ArduPilot limit of 120 deg/s the sim gives the margins in sim/out_sim.json servo_sizing. 157 deg of servo travel needs the X10 programmed wide."
  },
- "landing_leg_note": "Do NOT put landing legs under the nacelles: 8 g landing would add 7.0 N m torsion at the root and roughly double the joint torque (leg reaction ~65 N)."
+ "gear": {
+  "7.2 V": {
+   "Ft_N": 77.66,
+   "sigma_pinion_MPa": 29.15,
+   "sigma_sector_MPa": 25.61,
+   "MS_pinion_static_60MPa": 1.058,
+   "MS_sector_static_60MPa": 1.343,
+   "MS_pinion_repeated_25MPa": -0.1424,
+   "MS_sector_repeated_25MPa": -0.02366
+  },
+  "8.4 V": {
+   "Ft_N": 88.29,
+   "sigma_pinion_MPa": 33.14,
+   "sigma_sector_MPa": 29.11,
+   "MS_pinion_static_60MPa": 0.8104,
+   "MS_sector_static_60MPa": 1.061,
+   "MS_pinion_repeated_25MPa": -0.2457,
+   "MS_sector_repeated_25MPa": -0.1412
+  },
+  "note": "servo stall is the largest tooth load. Printed PET-CF: ~60 MPa once, ~25 MPa for repeated stall. The z24 sector on the head is fine printed; the z16 pinion is marginal for repeated stall -> brass/steel/aluminium pinion (aluminium can be cut on the 3-axis mill, the spline socket then needs a servo-horn adapter), or print it and treat it as a wear part"
+ },
+ "shaft_and_bearings": {
+  "bearing": "695ZZ 5x13x4, static rating 430 N",
+  "bearing_load_ult_N": 224.4,
+  "MS_bearing_static": 0.9162,
+  "shaft_bending_MPa": 100.6,
+  "MS_shaft_bending": 6.954,
+  "shaft_shear_MPa": 11.43,
+  "cheek_bore_bearing_MPa": 7.48,
+  "MS_cheek_bore": 5.684,
+  "seat_wall_bearing_MPa": 4.316,
+  "MS_seat_ABS": 6.415
+ },
+ "tilt_head": {
+  "cheek_axial_MPa": 0.9013,
+  "plate_bending_across_layers_MPa": 13.72,
+  "MS_plate_interlayer": 1.187,
+  "motor_screw_N_each": 97.0,
+  "note": "plate bending across the layers is the governing hand check: print the head with >= 4 walls / 60 % infill, or lay it so the plate is in the layer plane if the gear teeth still print clean"
+ },
+ "pod_tongue": {
+  "section": "25 x 20 mm at x=-95",
+  "bending_MPa": 0.3311,
+  "torsion_MPa": 0.9566
+ },
+ "pod_esc_bay_shell": {
+  "wall_mm": 1.6,
+  "M_ult_Nm": 4.12,
+  "bending_MPa": 1.994,
+  "MS_bending_ABS_interlayer": 8.531,
+  "torsion_closed_MPa": 0.4128,
+  "note": "closed-section value; the hatch opening is short (40 mm of 54) and closed by solid ends, FEA confirms no hot spot there. Keep the wall at 4 perimeters (1.6 mm), no thinner."
+ },
+ "pod_on_wing": {
+  "grip_length_mm": 58.35,
+  "grip_width_mm": 44.0,
+  "M_ult_Nm": 5.401,
+  "bearing_pressure_if_not_bonded_MPa": 0.2307,
+  "MS_foam_crush_if_not_bonded": 0.08385,
+  "bond_shear_if_bonded_MPa": 0.1241,
+  "MS_bond": 63.45,
+  "wing_torsion_ult_Nm": 5.874,
+  "skin_shear_flow_N_per_mm": 1.155,
+  "MS_skin_shear": 5.443,
+  "note": "the pod MUST be bonded to the glass skin (epoxy + micro-balloons over the whole grip): dry, the peak pressure is close to the foam crush strength. The 2x M3 through-bolts only stop it sliding; sleeve them (6 mm CF/ply tube bonded through the wing) so they cannot crush the foam."
+ },
+ "rear_pylon": {
+  "T_rear_ult_N": 39.73,
+  "gyro_ult_Nm": 1.738,
+  "wall_bending_MPa": 0.7829,
+  "MS_wall_ABS_interlayer": 23.27,
+  "boom_bond_stress_MPa": 1.108,
+  "MS_boom_bond": 6.223,
+  "motor_screw_N_each": 74.78,
+  "note": "thrust pulls the pylon up off the boom, so the bond works in tension/peel: sand the boom, fillet the joint and add one wrap of glass tow or a 20 mm glass strap over the keel ends; the foam around the pylon is a second load path. M3 screws from below need washers under the heads."
+ },
+ "tilt_dynamics": {
+  "I_tilt_kgm2": 0.0003874,
+  "tilt_mode_Hz": {
+   "k_servo_20_Nm_per_rad": 54.25,
+   "k_servo_40_Nm_per_rad": 76.71,
+   "k_servo_80_Nm_per_rad": 108.5
+  },
+  "rotor_1P_hover_Hz": 128.6,
+  "rotor_1P_max_Hz": 203.7,
+  "backlash_at_head_deg": 0.382,
+  "note": "servo stiffness is an assumption: the tilt mode may sit near the hover 1/rev. Balance the props and do a tied-down run-up sweep at hover tilt before the first flight; if the head buzzes, add a friction washer on the shaft or tighten the mesh."
+ },
+ "fea": {
+  "tool": "rCAD linear FEA, 10-node tets, ultimate loads, solid isotropic material (print layers not modelled)",
+  "tilt_head": {
+   "material": "run as PA6-CF (humid), yield 55 MPa; PET-CF is at least as strong and takes up no water",
+   "loads": "37 N thrust + 2.2 N m + 0.7 N m prop torque + 1.4 N m about the tilt axis, shaft bores fixed",
+   "mesh_mm": 2.0,
+   "max_von_mises_MPa": 13.2,
+   "where": "edge of the shaft bore (fixed support)",
+   "factor_of_safety": 4.2,
+   "elsewhere": "factor of safety > 10",
+   "deflection_mm": 0.1
+  },
+  "tilt_pod": {
+   "material": "run as ASA, yield 44 MPa; ABS is equivalent",
+   "loads": "37 N thrust + 2.2 N m + 0.7 N m at the pivot via the bearing seats, wing slot fixed",
+   "mesh_mm": 1.5,
+   "tongue_tip_deflection_mm": 0.27,
+   "general_factor_of_safety": "> 8 everywhere, including the ESC-bay shell",
+   "peak_note": "64 MPa at one node on the feather edge where the pod skin meets the wing leading edge: a fixed-support singularity; the real wing is foam and gives"
+  },
+  "knockdown": "halve the factors for layer adhesion: head > 2 at the bore, > 5 elsewhere; pod > 4"
+ }
 }

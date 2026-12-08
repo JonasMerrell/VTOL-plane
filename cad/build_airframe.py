@@ -10,6 +10,7 @@ import json, os, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geom import P, section
+import harness as HN
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DOC = os.path.join(HERE, "VTOL Plane.json")
@@ -70,6 +71,8 @@ class Script:
                 calls.append({"tool": "new_part_studio", "args": {"name": st["name"]}})
             if DEV and i == 0:        # dev build: only the printed-part studios
                 calls.append(st["calls"][0]); continue
+            if ONLY and i not in ONLY:
+                continue
             calls += st["calls"]
             if st["names"]:
                 calls.append({"tool": "set_parts", "args": {"parts": st["names"]}})
@@ -189,6 +192,34 @@ def gear_outline(m, z, cx, cz, phase_deg=0.0, sector=None, backlash=0.12, nf=5):
     return pts
 
 
+def prim(p, name=None):
+    """a harness primitive (axis-aligned box or cylinder) as a new body"""
+    if p[0] == "box":
+        return xbox(*p[1:], name=name)
+    _, ax, a, b, r, t0, t1 = p
+    return {"x": xprism, "y": lambda it, lo, hi, nm: yprism(it, hi, lo, nm), "z": zprism}[ax](circ((a, b), r), t0, t1, name)
+
+
+def harness_cuts(targets):
+    """one boolean per target body for every harness cut-out and fastener hole aimed at it. targets: key -> body"""
+    tools = {}
+    for c in HN.all_items(HN.CUTS):
+        if c["target"] in targets and not (c["side"] == "R" and c["target"] in HN.CAD_MIRRORED):
+            tools.setdefault(c["target"], []).append(prim(c["prim"], c["name"]))
+    for f in HN.all_items(HN.FASTENERS):
+        ax = np.array(HN.AX[f["head"]], float)
+        for tgt, r, depth in f["holes"]:
+            if tgt in targets and not (f["side"] == "R" and tgt in HN.CAD_MIRRORED):
+                a = np.array(f["at"]) + 0.01 * ax
+                b = a - (depth + 0.01) * ax
+                k = int(np.argmax(np.abs(ax)))
+                o = [v for i, v in enumerate(a) if i != k]
+                tools.setdefault(tgt, []).append(prim(HN.cyl("xyz"[k], o[0], o[1], r, a[k], b[k]), f["name"] + " hole"))
+    for tgt, tl in tools.items():
+        cut(targets[tgt], *tl)
+
+
+ONLY = [int(v) for v in os.environ.get("VTOL_ONLY", "").split(",") if v]   # with VTOL_DEV: build just these studios
 DEV = os.environ.get("VTOL_DEV")      # quick partial build of the printed parts into a scratch document
 S = Script()
 S.call("new_document", units="mm")
@@ -289,8 +320,7 @@ S.sub((fus, 0), [(spar, 0), (pin, 0)], keep=True)
 
 NY = -FM["y"]; PX = FM["pivot_x"]
 # aileron servo (Emax ES3054 28x13x31) in the wing, under a hatch
-asv = S.sketch_at("Top", -6, box_items(95, 123, -(a0 - 30) - 6.5, -(a0 - 30) + 6.5))
-aservo = S.feature("extrude", "Aileron servo L", profiles=[{"sketch": asv}], depth="12", op="new")
+cut(wingL, xbox(94.7, 123.3, -(a0 - 30) - 6.8, -(a0 - 30) + 6.8, -12, 6.3, "Aileron servo pocket (from below)"))
 
 # ================================================================ REAR LIFT MOTOR
 RX = RM["x"]
@@ -301,13 +331,12 @@ def pyl_loft(st, name=None):
     return S.feature("loft", name, profiles=[{"sketch": k} for k in sk], op="new")
 
 
-PYL = [(-5, RX - 34, RX + 24, 11), (12, RX - 33, RX + 23, 11), (47, RX - 22, RX + 22, 11.5), (52, RX - 22, RX + 22, 11.5)]
+PYL = [(-5, RX - 34, RX + 26, 11), (12, RX - 33, RX + 27, 11), (47, RX - 30, RX + 30, 11.5), (52, RX - 30, RX + 30, 11.5)]
+RPZ = HN.RPZ   # rear motor base plane, on the 3 mm motor plate
 cut(fus, pyl_loft(PYL, "Pylon pocket cutter"), xprism(circ((0, 6.5), 3.3), 362, RX - 28, "Rear motor wire duct"))
-rmk = S.sketch_at("Top", 52, [{"type": "circle", "center": [RX, 0], "radius": 17.5}])
-rmotor = S.feature("extrude", "Rear lift motor", profiles=[{"sketch": rmk}], depth="32", op="new")
-rhk = S.sketch_at("Top", 84, [{"type": "circle", "center": [RX, 0], "radius": 7}])
+rhk = S.sketch_at("Top", RPZ + 25, [{"type": "circle", "center": [RX, 0], "radius": 7}])
 rhub = S.feature("extrude", "Rear prop hub", profiles=[{"sketch": rhk}], depth="12", op="new")
-rpk = S.sketch_at("Top", 90, [{"type": "circle", "center": [RX, 0], "radius": RM["prop_in"] * 12.7}])
+rpk = S.sketch_at("Top", RPZ + 30, [{"type": "circle", "center": [RX, 0], "radius": RM["prop_in"] * 12.7}])
 rdisc = S.feature("extrude", "Rear prop disc (10in, stops in cruise)", profiles=[{"sketch": rpk}], depth="2", op="new")
 
 # ================================================================ TAIL BOOM + TAIL
@@ -337,7 +366,7 @@ FZ0 = SZ + 4
 vch = lambda h: VT["root_chord"] - (VT["root_chord"] - VT["tip_chord"]) * h / VT["height"]
 vle = lambda h: VT["x_le"] + 0.35 * (VT["root_chord"] - vch(h))       # slight LE sweep
 fin_sec = lambda h: section("naca0009", vch(h), 0, vle(h), 0, n=25, te_mm=0.6)
-fr = S.sketch_at("Top", FZ0 - 12, airfoil_items(fin_sec(0)), "Fin root")
+fr = S.sketch_at("Top", FZ0, airfoil_items(fin_sec(0)), "Fin root")   # the fin stands on the stab
 ftp = S.sketch_at("Top", FZ0 + VT["height"], airfoil_items(fin_sec(VT["height"])), "Fin tip")
 fin = S.feature("loft", "Fin", profiles=[{"sketch": fr}, {"sketch": ftp}], op="new", ruled=True)
 rf = VT["rudder_chord_frac"]
@@ -348,14 +377,11 @@ rbox = S.feature("extrude", "Rudder cutter", profiles=[{"sketch": rk}], depth="6
 rud = S.feature("loft", "Rudder blank", profiles=[{"sketch": fr}, {"sketch": ftp}], op="new", ruled=True)
 S.feature("boolean", "Rudder", kind="intersect", target=S.body(rud), tools=[S.body(rbox)], keep_tools=True)
 S.sub((fin, 0), [(rbox, 0)])
-S.sub((fin, 0), [(boom, 0)], keep=True)
 # ventral fin / tail skid (rear landing point)
 vk = S.sketch_at("Front", 2.5, [{"type": "polyline", "points": r3([[VT["x_le"] + 10, BZ], [VT["x_le"] + 115, BZ], [VT["x_le"] + 110, BZ - 108], [VT["x_le"] + 80, BZ - 108]]), "closed": True}])
 vfin = S.feature("extrude", "Ventral fin / tail skid", profiles=[{"sketch": vk}], depth="5", op="new")
 # tail servos (9 g, 23 x 12.2 x 22.5): elevator under the stab on the port side (arm outboard, pushrod aft to the
 # port elevator; the two elevator halves are joined by a 2 mm wire U-joiner), rudder flat in the fin
-eservo = xbox(790, 813, -34, -11.5, -18, -5.8, "Elevator servo")
-rservo = xbox(790, 813, -6.1, 6.1, 24, 47, "Rudder servo")
 cut(fin, xbox(789.5, 813.5, -8, 8, 23.5, 47.5, "Rudder servo pocket"))
 
 # ================================================================ AVIONICS (placeholder solids at true size)
@@ -364,17 +390,10 @@ def blk(name, x0, x1, y0, y1, z0, h):
     return S.feature("extrude", name, profiles=[{"sketch": k}], depth=str(h), op="new")
 
 BB = FU["battery_bay"]
-BXC = -19.0   # battery CG for CG 63 with 6S2P (design/out_mass_cg.json); 6S3P (189 long) sits at x=+8.4
-batt = blk("Battery 6S2P 21700 (126x70x44)", BXC - 63, BXC + 63, -35, 35, -66, 44)
-fc = blk("FC Matek H743-WING V3", 95, 149, -18, 18, -18, 13)
-esc = blk("Rear ESC 60A", 335, 372, -7.25, 7.25, -22, 6)
+BXC = HN.BXC   # battery CG for CG 63 with 6S2P (design/out_mass_cg.json); 6S3P (189 long) sits at x=+8.4
 bulk = [blk(f"Bulkhead x={bx}", bx - 1.5, bx + 1.5, -40, 40, -66, 46) for bx in (-136, 106)]  # 3 mm ply
 spacer = blk("Battery spacer 6S2P (printed)", -134.5, BXC - 63.5, -30, 30, -60, 30)
 cut(spacer, xbox(-132.9, BXC - 65.1, -28.4, 28.4, -58.4, -29, "Spacer hollow"))
-vtx = blk("VTX Walksnail Avatar HD Pro", -300, -266.5, -17, 17, -12, 10.5)
-rx = blk("RX RadioMaster RP4TD", 232, 256, -8, 8, -40, 4)
-asp = blk("Airspeed Matek ASPD-DLVR", 175, 198, -12, 12, -40, 12.5)
-gps = blk("GPS Matek M10Q-5883", 225, 245, -10, 10, 62, 12.4)
 cut(hatch2, zprism(circ((235, 0), 3), 10, 63, "GPS cable bore"))
 # front landing skid bow (printed PETG/TPU or 4 mm CF rod), track 300 mm
 bow_c = [(-150, -152), (-40, -75), (40, -75), (150, -152)]
@@ -382,25 +401,6 @@ bow = r3([(y, z + 3) for y, z in bow_c] + [(y, z - 3) for y, z in bow_c[::-1]]) 
 bwk = S.sketch_at("Right", -158, [{"type": "polyline", "points": bow, "closed": True}])
 skid = S.feature("extrude", "Front skid bow", profiles=[{"sketch": bwk}], depth="16", op="new")
 S.sub((fus, 0), [(skid, 0)], keep=True)                       # groove for the bow in the belly skin
-cam_k = S.sketch_at("Right", -352, box_items(-9.5, 9.5, -27.5, -8.5))
-cam = S.feature("extrude", "Camera Walksnail Pro (19mm)", profiles=[{"sketch": cam_k}], depth="24", op="new")
-cpk = S.sketch_at("Right", -365, box_items(-10.5, 10.5, -28.5, -7.5))
-cpocket = S.feature("extrude", "Camera pocket cutter", profiles=[{"sketch": cpk}], depth="45", op="new")
-S.sub((fus, 0), [(cpocket, 0)])
-# VTX antennas (LHCP stubby Ø15x45): V on the nose top, ±35°
-ants = []
-for sgn in (-1, 1):
-    ak = S.sketch_at("Top", 22, [{"type": "circle", "center": [-283, sgn * 24], "radius": 7.5}])
-    ants.append(S.feature("extrude", f"VTX antenna {'L' if sgn < 0 else 'R'}", profiles=[{"sketch": ak}], depth="45", op="new"))
-# ELRS T-antennas: two orthogonal dipoles out of the aft fuselage sides (down/out 45°)
-# one vertical (down through the belly, port side) and one horizontal (out of the stbd side) -> orthogonal polarisation
-e1k = S.sketch_at("Top", 15, [{"type": "circle", "center": [205, -24], "radius": 1.5}])
-ants.append(S.feature("extrude", "ELRS antenna vertical", profiles=[{"sketch": e1k}], depth="65", op="new"))
-e2k = S.sketch_at("Front", -95, [{"type": "circle", "center": [244, -40], "radius": 1.5}])
-ants.append(S.feature("extrude", "ELRS antenna horizontal", profiles=[{"sketch": e2k}], depth="65", op="new"))
-# pitot tube on the starboard wing LE outside the prop wash
-ptk = S.sketch_at("Right", -90, [{"type": "circle", "center": [430, 2], "radius": 2.5}])
-pitot = S.feature("extrude", "Pitot tube (stbd wing)", profiles=[{"sketch": ptk}], depth="100", op="new")
 
 # ================================================================ FRONT NACELLE + TILT MECHANISM (port)
 # Layout (yl = Y - NY, outboard is -yl on the port side), tilt head shown in the cruise position:
@@ -479,26 +479,27 @@ cut(head,
     zprism(circ((PX, NY + 16), 1.25), -10, 0, "M3 set screw"),
     zprism(circ((PX, NY - 16), 1.25), -10, 0, "M3 set screw"))
 # ---- motor (Ø35 x 32), prop hub and disc; thrust axis along -X, through the pivot
-motor = xprism(circ((NY, 0), 17.5), PX - 66, PX - 34, "Front motor L")
-hub = xprism(circ((NY, 0), 7), PX - 80, PX - 66, "Prop hub L")
+hub = xprism(circ((NY, 0), 7), PX - 80, PX - 68, "Prop hub L")
 pdisc = xprism(circ((NY, 0), FM["prop_in"] * 12.7), PX - 74, PX - 72, "Prop disc L (10in)")
 # ---- shaft, bearings, servo, pinion, ESC
 shaft = yprism(circ((PX, 0), 2.5), NY + 19, NY - 19, "Tilt shaft L (5 x 38 steel)")
 brg = [yprism(circ((PX, 0), 6.5) + circ((PX, 0), 2.5), NY + y1, NY + y0, "Bearing 695") for y0, y1 in ((8.5, 12.5), (-12.5, -8.5))]
-tservo = yprism(box_items(PIN_X - 7, PIN_X + 23, -5, 5), NY + 17.5, NY - 12, "Tilt servo L (KST X10)")
 pinion = yprism(poly(gear_outline(GEAR_M, Z_PIN, PIN_X, 0, 180.0 / Z_PIN)) + circ((PIN_X, 0), 1.6), NY - 13, NY - 19, "Tilt pinion L (m1.5 z16)")
 cut(pinion, yprism(circ((PIN_X, 0), 2.98), NY - 12.9, NY - 17, "Servo spline socket"))
-leg = xbox(-45, -8, NY - 7.25, NY + 7.25, -20.2, -14.2, "Front ESC L")
+# gear cover: closes the window that gives access to the pinion; the pinion screw is reached through its hole
+gcover = nac_piece(PIN_X - 15.2, PIN_X + 15.7, -40, -20.4, -15.2, 15.2, "Gear cover L")
+cut(gcover, yprism(circ((PIN_X, 0), 3.2), NY - 20, NY - 41, "Pinion screw access"))
+harness_cuts({"pod": pod, "head": head, "gcover": gcover})
 nac_src = [(pod, 0), (fair, 0), (esccov, 0), (svcov, 0), (head, 0), (pinion, 0), (brg[0], 0), (brg[1], 0), (shaft, 0),
-           (motor, 0), (hub, 0), (pdisc, 0), (tservo, 0), (leg, 0)]
+           (hub, 0), (pdisc, 0), (gcover, 0)]
 nmir = S.feature("mirror", "Mirror port->stbd", bodies=[S.body(*b) for b in nac_src], plane={"kind": "origin_plane", "plane": "Front"})
 for (src, nm, col, kw) in [((pod, 0), "Tilt pod (printed)", C_PRINT, {}), ((fair, 0), "Nacelle tail fairing (printed)", C_PRINT, {}),
                            ((esccov, 0), "ESC cover (printed)", "#b8431a", {}), ((svcov, 0), "Servo cover (printed)", "#b8431a", {}),
-                           ((head, 0), "Tilt head (printed PA-CF)", C_CF, {}), ((pinion, 0), "Tilt pinion z16 (printed)", C_ANT, {}),
+                           ((head, 0), "Tilt head (printed PET-CF)", C_CF, {}), ((pinion, 0), "Tilt pinion z16 (printed)", C_ANT, {}),
                            ((brg[0], 0), "Bearing 695 inner", C_MOTOR, {"finish": "metal"}), ((brg[1], 0), "Bearing 695 outer", C_MOTOR, {"finish": "metal"}),
-                           ((shaft, 0), "Tilt shaft 5mm", C_MOTOR, {"finish": "metal"}), ((motor, 0), "Front tilt motor XRotor 2812", C_MOTOR, {"finish": "metal"}),
+                           ((shaft, 0), "Tilt shaft 5mm", C_MOTOR, {"finish": "metal"}),
                            ((hub, 0), "Front prop hub", C_CF, {}), ((pdisc, 0), "Front prop disc 10x8", C_PROP, {"finish": "glass"}),
-                           ((tservo, 0), "Tilt servo KST X10", C_SERVO, {}), ((leg, 0), "Front ESC 60A", C_ELEC, {})]:
+                           ((gcover, 0), "Gear cover (printed)", "#b8431a", {})]:
     S.name(src, nm + " L", col, **kw)
     S.name((nmir, nac_src.index(src)), nm + " R", col, **kw)
 S.use(0)
@@ -508,21 +509,15 @@ S.use(0)
 S.use(2, "Pylon, tail mount, mast, clamp (printed)")
 # local copies of the airframe shapes these parts fit against (used up as cutters)
 boom_d = (xprism(circ((0, BZ), TB["od"] / 2), TB["x0"], TB["x1"] + 30, "Boom (cutter)"), 0)
-fsk = [S.sketch_at("Top", z, airfoil_items(fin_sec(h))) for z, h in ((FZ0 - 12, 0), (FZ0 + VT["height"], VT["height"]))]
-fin_d = (S.feature("loft", "Fin (cutter)", profiles=[{"sketch": k} for k in fsk], op="new", ruled=True), 0)
 hatch2_d = (fus_loft(FST[5:9], name="Avionics hatch shape (cutter)"), 0)
 skid_d = (xprism([{"type": "polyline", "points": bow, "closed": True}], -158, -142, "Skid bow (cutter)"), 0)
 # ---- rear motor pylon: hollow streamlined mast that reaches down through the foam and is bonded onto the tail boom,
 # open at the bottom so the 4 motor screws (M3 on a 19 mm circle) go in from below; phase wires run down inside
 pylon = pyl_loft(PYL, "Rear motor pylon")
-join(pylon, zprism(circ((RX, 0), 19), 47, 52, "Motor pad"))
-mbr = 19 / 2 * np.sqrt(0.5)
 cut(pylon,
-    pyl_loft([(-6, RX - 32, RX + 22, 9), (12, RX - 31, RX + 21, 9), (47, RX - 20, RX + 20, 9.5)], "Pylon cavity"),
+    pyl_loft([(-6, RX - 32, RX + 24, 9), (12, RX - 31, RX + 25, 9), (47, RX - 27, RX + 27, 9.5)], "Pylon cavity"),
     zprism(circ((RX, 0), 5), 46, 53, "Motor shaft clearance"),
-    zprism(circ((RX - 15.5, 0), 3.5), 46, 53, "Phase wire hole"),
-    *[zprism(circ((RX + sx * mbr, sy * mbr), 1.7), 46, 53, "M3 motor screw") for sx in (-1, 1) for sy in (-1, 1)],
-    xprism(circ((0, 6.5), 3.3), 362, RX - 28, "Wire duct to the ESC"))
+    xprism(circ((0, 6.5), 3.6), 362, RX - 28, "Wire duct to the ESC"))
 S.sub((pylon, 0), [boom_d], keep=True)                        # keel saddles the boom
 # ---- tail mount: split clamp on the boom (2x M3 pinch bolts), stab seat with 4x M3 nylon bolts,
 # slot for the fin root, lug posts for the elevator servo on the port side
@@ -534,37 +529,42 @@ join(tmount,
 stab_sk = [S.sketch_at("Front", o, airfoil_items(section("naca0009", hch(y), 0, hle(y), SZ, n=25, te_mm=0.6))) for o, y in ((hb2, hb2), (0, 0), (-hb2, hb2))]
 stabcut = S.feature("loft", "Stab seat cutter", profiles=[{"sketch": k} for k in stab_sk], op="new", ruled=True)
 S.sub((tmount, 0), [boom_d])
-S.sub((tmount, 0), [fin_d])
 cut(tmount, stabcut,
     xbox(771, 835, -0.75, 0.75, -23, -12, "Clamp slit"),
     yprism(circ((782, -18), 1.6), 13, -13, "M3 pinch bolt"),
     yprism(circ((824, -18), 1.6), 13, -13, "M3 pinch bolt"),
-    *[zprism(circ((x, y), 1.6), -5, 1, "M3 stab bolt") for x in (790, 822) for y in (-13.5, 13.5)],
-    *[yprism(circ((x, -11), 0.8), -23, -30, "Servo screw pilot") for x in (786.75, 816.25)])
+    yprism(circ((782, -18), 3.3), -9, -13, "Pinch bolt head recess"), yprism(circ((824, -18), 3.3), -9, -13, "Pinch bolt head recess"))
 # ---- GPS mast: saddle flange on the avionics hatch (2x M2), 10/6 mm tube with the cable inside, tray with a rim
-gpsm = zprism(circ((235, 0), 14), 18, 24.5, "GPS mast")
+gpsm = zprism(circ((235, 0), 19), 15, 24.5, "GPS mast")
 S.sub((gpsm, 0), [hatch2_d])
 join(gpsm,
      zprism(circ((235, 0), 5), 23, 60.5, "Mast tube"),
      zprism(box_items(223.6, 246.4, -11.4, 11.4), 60, 62, "GPS tray"),
      zprism(box_items(223.6, 246.4, -11.4, 11.4) + box_items(224.8, 245.2, -10.2, 10.2), 62, 65, "Tray rim"))
-cut(gpsm, zprism(circ((235, 0), 3), 10, 63, "GPS cable bore"),
-    zprism(circ((225, 0), 1.1), 10, 26, "M2 flange screw"), zprism(circ((245, 0), 1.1), 10, 26, "M2 flange screw"),
-    xbox(244, 247, -3, 3, 62, 66, "Cable notch"))
+cut(gpsm, zprism(circ((235, 0), 3), 10, 63, "GPS cable bore"), xbox(244, 247, -3, 3, 62, 66, "Cable notch"))
 # ---- skid clamp: saddle under the belly that traps the bow, 4x M3 into a ply plate bonded inside the floor
 sclamp = xbox(-166, -134, -30, 30, -84, -70, "Skid bow clamp")
 cut(sclamp, xprism(superellipse(98, 100, -24, n=6.0), -170, -130, "Belly shape"))
 S.sub((sclamp, 0), [skid_d])
-cut(sclamp, *[zprism(circ((x, y), 1.7), -85, -60, "M3 clamp screw") for x in (-162.5, -137.5) for y in (-22, 22)])
+harness_cuts({"pylon": pylon, "tmount": tmount, "gpsm": gpsm, "sclamp": sclamp})
 for b_, n_ in [(pylon, "Rear motor pylon (printed)"), (tmount, "Tail mount (printed)"), (gpsm, "GPS mast (printed)"), (sclamp, "Skid bow clamp (printed)")]:
     S.name((b_, 0), n_, C_PRINT)
 S.use(0)
 
 # ================================================================ MIRROR port -> starboard
-mir_src = [(wingL, 0), (ailL, 0), (ospar, 0), (aservo, 0), (elevL, 0), (stabL, 0)]   # stab last: its copy fuses with the original
+mir_src = [(wingL, 0), (ailL, 0), (ospar, 0), (elevL, 0), (stabL, 0)]   # stab last: its copy fuses with the original
 if not DEV:
+    harness_cuts({"fus": fus, "hatch": hatch, "hatch2": hatch2, "wing": wingL, "aileron": ailL, "boom": boom, "stab": stabL,
+                  "elevator": elevL, "fin": fin, "rudder": rud})
     mir = S.feature("mirror", "Mirror port->stbd", bodies=[S.body(*b) for b in mir_src], plane={"kind": "origin_plane", "plane": "Front"})
     M = {src: (mir, i) for i, src in enumerate(mir_src)}
+    S.feature("boolean", kind="subtract", target=S.body(*M[(wingL, 0)]), keep_tools=False,
+              tools=[S.body(prim(c["prim"], c["name"])) for c in HN.CUTS if c["target"] == "wing_r"])
+    # the wing roots sit in shallow seats in the fuselage sides (the panels butt at y = 46, the wall reaches 48.6)
+    S.sub((fus, 0), [(wingL, 0), M[(wingL, 0)]], keep=True)
+    S.sub((hatch2, 0), [(wingL, 0), M[(wingL, 0)]], keep=True)
+    S.feature("boolean", kind="subtract", target=S.body(elevL), keep_tools=False,
+              tools=[S.body(prim(c["prim"], c["name"])) for c in HN.CUTS if c["target"] == "elevator_l"])
 
 # ================================================================ names / colours
 def both(src, name, *a, **k):
@@ -575,50 +575,209 @@ def both(src, name, *a, **k):
 both((wingL, 0), "Wing panel", C_FOAM, finish="satin")
 both((ailL, 0), "Aileron", C_CTRL, finish="satin")
 both((ospar, 0), "Outer spar 10x8 CF", C_CF, finish="glossy")
-both((aservo, 0), "Aileron servo", C_SERVO)
 S.name((stabL, 0), "Stabiliser (one piece)", C_FOAM, finish="satin")
 both((elevL, 0), "Elevator", C_CTRL, finish="satin")
 S.name((spar, 0), "Main spar 12x10 CF", C_CF, finish="glossy")
 S.name((pin, 0), "Wing pin 4mm CF", C_CF)
-S.name((rmotor, 0), "Rear lift motor XRotor 2812", C_MOTOR, finish="metal")
 S.name((rhub, 0), "Rear prop hub", C_CF)
 S.name((rdisc, 0), "Rear prop disc 12x6", C_PROP, finish="glass")
 S.name((boom, 0), "Tail boom 16x14 CF", C_CF, finish="glossy")
 S.name((fin, 0), "Fin", C_FOAM, finish="satin")
 S.name((rud, 0), "Rudder", C_CTRL, finish="satin")
 S.name((vfin, 0), "Ventral fin / tail skid", C_CF)
-for b, n, c in [(batt, "Battery 6S2P 21700", C_BATT), (fc, "FC Matek H743-WING V3", C_ELEC), (esc, "Rear ESC 60A", C_ELEC), (skid, "Front skid bow", C_PRINT), (bulk[0], "Ply bulkhead fwd", "#b08850"), (bulk[1], "Ply bulkhead aft", "#b08850"), (spacer, "Battery spacer 6S2P (printed)", C_PRINT),
-                (vtx, "VTX Walksnail Avatar HD Pro", C_VID), (rx, "RX ELRS RP4TD", C_ELEC), (asp, "Airspeed DLVR", C_ELEC),
-                (gps, "GPS M10Q-5883", C_ELEC), (eservo, "Elevator servo", C_SERVO),
-                (rservo, "Rudder servo", C_SERVO),
-                (cam, "Camera Walksnail Pro", C_VID), (pitot, "Pitot tube", C_MOTOR)]:
+for b, n, c in [(skid, "Front skid bow", C_PRINT), (bulk[0], "Ply bulkhead fwd", "#b08850"), (bulk[1], "Ply bulkhead aft", "#b08850"),
+                (spacer, "Battery spacer 6S2P (printed)", C_PRINT)]:
     S.name((b, 0), n, c)
-for a in ants:
-    S.name((a, 0), "Antenna", C_ANT)
+
+# ================================================================ electrical parts, linkages, hard points (cad/harness.py)
+# rCAD's build time grows with the square of the number of bodies in a Part Studio, so these go into several small ones
+NEXT = [3]
+
+
+def new_studio(name):
+    S.use(NEXT[0], name)
+    NEXT[0] += 1
+    return NEXT[0] - 1
+
+
+def chunks(lst, n):
+    return [lst[i:i + n] for i in range(0, len(lst), n)]
+
+
+HPART = {}
+
+
+def touching(a, b, tol=0.02):
+    def bb(p):
+        if p[0] == "box":
+            return np.array([p[1], p[3], p[5]]), np.array([p[2], p[4], p[6]])
+        _, ax, u, v, r, t0, t1 = p
+        k = "xyz".index(ax)
+        lo, hi = np.zeros(3), np.zeros(3)
+        o = [i for i in range(3) if i != k]
+        lo[k], hi[k] = t0, t1
+        lo[o[0]], hi[o[0]], lo[o[1]], hi[o[1]] = u - r, u + r, v - r, v + r
+        return lo, hi
+    (al, ah), (bl, bh) = bb(a), bb(b)
+    return bool(np.all(al <= bh + tol) and np.all(bl <= ah + tol))
+
+
+for ci, chunk in enumerate(chunks(HN.all_items(HN.PARTS), 12)):
+  new_studio("Electronics and hardware %d" % (ci + 1))
+  for it in chunk:
+    # primitives that touch are joined; separate pieces (4 standoffs, 2 plates) stay separate bodies of the same part
+    groups = []
+    for p_ in it["prims"]:
+        hit = [g for g in groups if any(touching(p_, q) for q in g)]
+        for g in hit:
+            groups.remove(g)
+        groups.append(sum(hit, []) + [p_])
+    HPART[it["name"]] = []
+    for g in groups:
+        HPART[it["name"]] += [prim(p_) for p_ in g]     # no unions: rCAD's fuse can hang on tangent cylinders
+    if it["name"].startswith("Rear motor plate"):
+        harness_cuts({"mplate": HPART[it["name"]][0]})
+    for k, b_ in enumerate(HPART[it["name"]]):
+        S.name((b_, 0), it["name"] + ("" if k == 0 else " (%d)" % (k + 1)), it["colour"])
+
+# ================================================================ STUDIOS 4-6: wiring, every wire swept along its route
+def sweep_wire(w):
+    """one body per wire: a cylinder per straight segment (overlapping at the bends), joined"""
+    pts = [np.array(p, float) for p in w["pts"]]
+    pts = [p for i, p in enumerate(pts) if i == 0 or np.linalg.norm(p - pts[i - 1]) > 1e-6]
+    r = round(w["od"] / 2, 3)
+    base = ("Right", "Front", "Top")
+    off = lambda k, v: -v if k == 1 else v                               # Front offset d is the plane y = -d
+    uv = lambda k, q: [round(float(q[i]), 3) for i in range(3) if i != k]
+    segs = []
+    for i in range(len(pts) - 1):
+        a, b = pts[i], pts[i + 1]
+        d = (b - a) / np.linalg.norm(b - a)
+        a = a - d * (0.8 * r if i > 0 else 0)                            # overlap the neighbours so the bends close
+        b = b + d * (0.8 * r if i < len(pts) - 2 else 0)
+        moving = [k for k in range(3) if abs(b[k] - a[k]) > 1e-6]
+        if len(moving) == 1:
+            k = moving[0]
+            segs.append(prim(HN.cyl("xyz"[k], *uv(k, a), r, a[k], b[k])))
+        else:                                                            # slanted, in a plane x, y or z = const
+            c = [k for k in range(3) if k not in moving][0]
+            k = int(np.argmax(np.abs(b - a)))
+            path = S.sketch_at(base[c], off(c, a[c]), [{"type": "polyline", "points": [uv(c, a), uv(c, b)], "closed": False}])
+            prof = S.sketch_at(base[k], off(k, a[k]), [{"type": "circle", "center": uv(k, a), "radius": r}])
+            segs.append(S.feature("sweep", profiles=[{"sketch": prof}], op="new",
+                                  path=[{"kind": "sketch_curve", "sketch": path, "curve": 3}]))
+    return segs
+
+
+for ci, chunk in enumerate(chunks(HN.all_items(HN.WIRES), 6)):
+    new_studio("Wiring %d" % (ci + 1))
+    for w in chunk:
+        for k, f in enumerate(sweep_wire(w)):
+            S.name((f, 0), "Wire: " + w["name"] + ("" if k == 0 else " (%d)" % (k + 1)), w["colour"])
+
+# ================================================================ STUDIOS 7-9: reference models (motor, VTX, camera)
+REF = os.path.join(HERE, "ref")
+ROT = lambda ax, deg: (ax, deg)
+IMPORTS = [("motor", "Motor (reference model: 3115 scaled to the 2812 can)", "motor_3115.step", 0.936,
+            {0: "base", 1: "stator", 14: "bell", 15: "accent", 30: "shaft", 31: "lead 1", 32: "lead 2", 33: "lead 3"}),
+           ("vtx", "VTX Walksnail Avatar GT (reference model)", "walksnail_avatar_gt.step", 1.0,
+            {i: "part %d" % i for i in list(range(24, 45)) + [51, 52, 53, 54, 55]}),
+           ("cam", "Camera Walksnail HD Pro (reference model)", "walksnail_hd_pro_camera.step", 1.0,
+            {0: "lens", 1: "lens ring", 2: "board", 3: "back plate", 12: "housing"})]
+REFBODIES = {}
+REFSTUDIO = {}
+for key, sname, fn, sc_, keep in IMPORTS:
+    si = REFSTUDIO[key] = new_studio(sname)
+    S._next()
+    S.call("import_file", path=os.path.join(REF, fn), name=sname.split(" (")[0], scale=sc_)
+    REFBODIES[si] = keep
+
+
+def rot(axis, deg):
+    a = np.radians(deg); c, s_ = np.cos(a), np.sin(a)
+    x, y, z = axis
+    return np.array([[c + x * x * (1 - c), x * y * (1 - c) - z * s_, x * z * (1 - c) + y * s_],
+                     [y * x * (1 - c) + z * s_, c + y * y * (1 - c), y * z * (1 - c) - x * s_],
+                     [z * x * (1 - c) - y * s_, z * y * (1 - c) + x * s_, c + z * z * (1 - c)]])
+
+
+def axis_angle(R):
+    ang = np.degrees(np.arccos(np.clip((np.trace(R) - 1) / 2, -1, 1)))
+    if ang < 1e-6:
+        return None
+    if abs(ang - 180) < 1e-4:
+        v = np.sqrt(np.clip((np.diag(R) + 1) / 2, 0, 1))
+        k = int(np.argmax(v))
+        ax = np.array([(R[k, i] + R[i, k]) / (4 * v[k]) if i != k else v[k] for i in range(3)])
+    else:
+        ax = np.array([R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]]) / (2 * np.sin(np.radians(ang)))
+    return {"axis": [round(float(v), 6) for v in ax], "angle": round(float(ang), 4)}
+
+
+I3 = np.eye(3)
+PIV = np.array([PX, 0.0, 0.0])
+# placements of the reference models: (name, studio, rotation, position, tilts with the head)
+PLACE = [("Front motor L", REFSTUDIO["motor"], rot((0, 1, 0), -90), (PX - 34, NY, 0), True), ("Front motor R", REFSTUDIO["motor"], rot((0, 1, 0), -90), (PX - 34, -NY, 0), True),
+         ("Rear motor", REFSTUDIO["motor"], I3, (RX, 0, RPZ), False),
+         ("VTX Avatar GT", REFSTUDIO["vtx"], rot((0, 0, 1), -90), (-283, 0, -29.3), False),
+         ("Camera HD Pro", REFSTUDIO["cam"], rot((0, 0, 1), 90), (HN.GX - 10.35, 0, HN.GZ), False)]
+HEADDIR = {"+z": I3, "-z": rot((1, 0, 0), 180), "+x": rot((0, 1, 0), 90), "-x": rot((0, 1, 0), -90),
+           "+y": rot((1, 0, 0), -90), "-y": rot((1, 0, 0), 90)}
+STD = {"shcs": "ISO 4762", "button": "ISO 7380", "set": "ISO 4026", "nut": "ISO 4032", "locknut": "DIN 985"}
+
+
+def placed(R0, t0, tilt_deg):
+    """assembly_insert rotate/position for a part placed by (R0, t0) and then tilted about the pivot line"""
+    R, t = np.array(R0, float), np.array(t0, float)
+    if tilt_deg:
+        T = rot((0, 1, 0), tilt_deg)
+        R, t = T @ R, T @ (t - PIV) + PIV
+    a = {"position": [round(float(v), 3) for v in t]}
+    aa = axis_angle(R)
+    if aa:
+        a["rotate"] = aa
+    return a
 
 
 # ================================================================ assemblies: cruise (as modelled) and hover (front heads tilted 90 deg)
-TILT = {"Tilt head", "Front tilt motor", "Front prop hub", "Front prop disc", "Tilt shaft"}
+TILT = ("Tilt head", "Front prop hub", "Front prop disc", "Tilt shaft")
+SHELL = ("Fuselage", "Battery hatch", "Avionics hatch", "Wing panel", "Tilt pod", "Nacelle tail fairing", "Aileron L", "Aileron R",
+         "Stabiliser", "Elevator L", "Elevator R", "Fin", "Rudder", "Front prop disc", "Rear prop disc", "Gear cover", "ESC cover", "Servo cover")
 S.use(len(S.st) - 1)
-for ai, (aname, tilt_deg) in enumerate([] if DEV else [("Cruise configuration", 0), ("Hover configuration", 90)]):
+# assembly 2 shows the systems alone: everything except the shells, so the wiring and the hardware can be seen
+for ai, (aname, tilt_deg) in enumerate([] if DEV == "noasm" else [("Cruise configuration", 0), ("Hover configuration", 90),
+                                                                  ("Systems (shells hidden)", 0)]):
     S.postcall("create_assembly", name=aname)
     for si, st in enumerate(S.st):
         for d in st["names"]:
-            if d.get("hidden"):
+            if d.get("hidden") or (DEV and si == 0) or (ONLY and si not in ONLY):
+                continue
+            if ai == 2 and d["name"].startswith(SHELL) and not d["name"].startswith("Fin tongue"):
                 continue
             a = {"assembly": ai, "studio": si, "body": d["body"], "name": d["name"], "fixed": True}
-            if tilt_deg and any(d["name"].startswith(t) for t in TILT):
-                # rotate about the pivot line (x=PX, z=0, parallel to Y): R about origin then translate by P - R(P)
-                th = np.radians(tilt_deg)
-                a["rotate"] = {"axis": [0, 1, 0], "angle": tilt_deg}
-                a["position"] = [round(PX - PX * np.cos(th), 3), 0, round(PX * np.sin(th), 3)]
+            if tilt_deg and d["name"].startswith(TILT):
+                a.update(placed(I3, (0, 0, 0), tilt_deg))
             S.postcall("assembly_insert", **a)
+    for pname, si, R0, t0, tilts in PLACE:
+        for bi, bname in ([] if ONLY and si not in ONLY else REFBODIES[si].items()):
+            S.postcall("assembly_insert", assembly=ai, studio=si, body=[1, bi], name=pname + ": " + bname, fixed=True,
+                       **placed(R0, t0, tilt_deg if tilts else 0))
+    for f in HN.all_items(HN.FASTENERS):
+        a = {"assembly": ai, "standard": STD[f["kind"]], "size": f["size"], "name": f["name"], "fixed": True}
+        if f["length"]:
+            a["length"] = f["length"]
+        a.update(placed(HEADDIR[f["head"]], f["at"], tilt_deg if f["tilt"] else 0))
+        S.postcall("insert_standard_part", **a)
 # every printed part in one assembly: export it as STEP to get the whole print set, one body per part
-PRINTED = [(si, d) for si, st in enumerate(S.st) for d in st["names"] if "(printed" in d["name"]]
-if not DEV:
+PRINTED = [(si, d) for si, st in enumerate(S.st) for d in st["names"] if "(printed" in d["name"] and not (DEV and si == 0) and not (ONLY and si not in ONLY)]
+if DEV != "noasm":
     S.postcall("create_assembly", name="Printed parts")
     for si, d in PRINTED:
-        S.postcall("assembly_insert", assembly=2, studio=si, body=d["body"], name=d["name"], fixed=True)
+        S.postcall("assembly_insert", assembly=3, studio=si, body=d["body"], name=d["name"], fixed=True)
+# where the reference models sit, for tests/check_harness.py (their studios hold them at the origin)
+json.dump({"n_studios": len(S.st), "ref_studios": sorted(REFSTUDIO.values()),
+           "place": [dict(name=n_, studio=si, R=np.array(R0).tolist(), t=list(t0), bodies=list(REFBODIES[si].values())) for n_, si, R0, t0, _ in PLACE]},
+          open(os.path.join(HERE, "out_layout.json"), "w"), indent=1)
 if DEV:
     OUT_DOC = os.path.join(DEV, "dev.json")
 S.postcall("save_document", path=OUT_DOC)

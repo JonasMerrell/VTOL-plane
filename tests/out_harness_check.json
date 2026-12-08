@@ -1,0 +1,1639 @@
+{
+ "doc": "/home/jonas/.t3/projects/vtol-plane/cad/VTOL Plane.json",
+ "mode": "built",
+ "bodies": 94,
+ "wires": [
+  {
+   "name": "Battery lead +",
+   "od": 4.5,
+   "length_mm": 52,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Battery lead -",
+   "od": 4.5,
+   "length_mm": 67,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "FC battery pigtail +",
+   "od": 4.5,
+   "length_mm": 212,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "FC battery pigtail -",
+   "od": 4.5,
+   "length_mm": 223,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Wing power + L",
+   "od": 3.6,
+   "length_mm": 148,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Wing power + R",
+   "od": 3.6,
+   "length_mm": 148,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Wing power - L",
+   "od": 3.6,
+   "length_mm": 151,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Wing power - R",
+   "od": 3.6,
+   "length_mm": 151,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Nacelle power + L",
+   "od": 3.6,
+   "length_mm": 300,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Nacelle power + R",
+   "od": 3.6,
+   "length_mm": 300,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Nacelle power - L",
+   "od": 3.6,
+   "length_mm": 299,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Nacelle power - R",
+   "od": 3.6,
+   "length_mm": 299,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Nacelle signal cable (ESC signal + tilt servo) L",
+   "od": 3.4,
+   "length_mm": 334,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Nacelle signal cable (ESC signal + tilt servo) R",
+   "od": 3.4,
+   "length_mm": 334,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "ESC signal branch L",
+   "od": 2.2,
+   "length_mm": 19,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "ESC signal branch R",
+   "od": 2.2,
+   "length_mm": 19,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Tilt servo lead L",
+   "od": 2.6,
+   "length_mm": 13,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Tilt servo lead R",
+   "od": 2.6,
+   "length_mm": 13,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Front phase wire 1 L",
+   "od": 2.6,
+   "length_mm": 103,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Front phase wire 1 R",
+   "od": 2.6,
+   "length_mm": 103,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Front phase wire 2 L",
+   "od": 2.6,
+   "length_mm": 103,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Front phase wire 2 R",
+   "od": 2.6,
+   "length_mm": 103,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Front phase wire 3 L",
+   "od": 2.6,
+   "length_mm": 103,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Front phase wire 3 R",
+   "od": 2.6,
+   "length_mm": 103,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Aileron servo lead L",
+   "od": 2.6,
+   "length_mm": 325,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Aileron servo lead R",
+   "od": 2.6,
+   "length_mm": 325,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Airspeed I2C cable",
+   "od": 2.4,
+   "length_mm": 404,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Pitot hose (total)",
+   "od": 3.0,
+   "length_mm": 17,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Pitot hose (static)",
+   "od": 3.0,
+   "length_mm": 17,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Nacelle signal harness L",
+   "od": 3.4,
+   "length_mm": 101,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Nacelle signal harness R",
+   "od": 3.4,
+   "length_mm": 101,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Aileron harness L",
+   "od": 2.6,
+   "length_mm": 56,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Aileron harness R",
+   "od": 2.6,
+   "length_mm": 56,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "BEC input",
+   "od": 2.4,
+   "length_mm": 26,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "BEC output to the FC servo rail",
+   "od": 2.4,
+   "length_mm": 56,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Rear ESC power +",
+   "od": 3.6,
+   "length_mm": 221,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Rear ESC power -",
+   "od": 3.6,
+   "length_mm": 221,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Rear ESC signal",
+   "od": 2.2,
+   "length_mm": 240,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Rear phase wires (3 x 16 AWG)",
+   "od": 5.6,
+   "length_mm": 155,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Elevator servo lead",
+   "od": 2.6,
+   "length_mm": 727,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Rudder servo lead",
+   "od": 2.6,
+   "length_mm": 751,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "GPS + compass cable",
+   "od": 3.2,
+   "length_mm": 177,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Receiver cable",
+   "od": 2.6,
+   "length_mm": 105,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "ELRS antenna coax 1",
+   "od": 1.4,
+   "length_mm": 58,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "ELRS antenna coax 2",
+   "od": 1.4,
+   "length_mm": 77,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "VTX cable",
+   "od": 2.8,
+   "length_mm": 435,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "VTX antenna coax L",
+   "od": 1.4,
+   "length_mm": 76,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "VTX antenna coax R",
+   "od": 1.4,
+   "length_mm": 76,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Camera MIPI cable",
+   "od": 3.0,
+   "length_mm": 82,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Gimbal pan servo lead",
+   "od": 2.6,
+   "length_mm": 472,
+   "ok": true,
+   "through": {}
+  },
+  {
+   "name": "Gimbal tilt servo lead",
+   "od": 2.6,
+   "length_mm": 540,
+   "ok": true,
+   "through": {}
+  }
+ ],
+ "fasteners": [
+  {
+   "name": "Front motor screw L",
+   "size": "M3 x 8",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Tilt pod",
+    "Tilt shaft",
+    "Bearing",
+    "Tilt pinion",
+    "Gear cover",
+    "Tilt servo",
+    "Wing panel",
+    "Servo cover",
+    "Fuselage"
+   ],
+   "note": "fit the motor to the head before the head goes on the pod"
+  },
+  {
+   "name": "Front motor screw R",
+   "size": "M3 x 8",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Tilt pod",
+    "Tilt shaft",
+    "Bearing",
+    "Tilt pinion",
+    "Gear cover",
+    "Tilt servo",
+    "Wing panel",
+    "Servo cover",
+    "Fuselage"
+   ],
+   "note": "fit the motor to the head before the head goes on the pod"
+  },
+  {
+   "name": "Front motor screw L",
+   "size": "M3 x 8",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Tilt pod",
+    "Tilt shaft",
+    "Bearing",
+    "Tilt pinion",
+    "Gear cover",
+    "Tilt servo",
+    "Wing panel",
+    "Servo cover",
+    "Fuselage"
+   ],
+   "note": "fit the motor to the head before the head goes on the pod"
+  },
+  {
+   "name": "Front motor screw R",
+   "size": "M3 x 8",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Tilt pod",
+    "Tilt shaft",
+    "Bearing",
+    "Tilt pinion",
+    "Gear cover",
+    "Tilt servo",
+    "Wing panel",
+    "Servo cover",
+    "Fuselage"
+   ],
+   "note": "fit the motor to the head before the head goes on the pod"
+  },
+  {
+   "name": "Front motor screw L",
+   "size": "M3 x 8",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Tilt pod",
+    "Tilt shaft",
+    "Bearing",
+    "Tilt pinion",
+    "Gear cover",
+    "Tilt servo",
+    "Wing panel",
+    "Servo cover",
+    "Fuselage"
+   ],
+   "note": "fit the motor to the head before the head goes on the pod"
+  },
+  {
+   "name": "Front motor screw R",
+   "size": "M3 x 8",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Tilt pod",
+    "Tilt shaft",
+    "Bearing",
+    "Tilt pinion",
+    "Gear cover",
+    "Tilt servo",
+    "Wing panel",
+    "Servo cover",
+    "Fuselage"
+   ],
+   "note": "fit the motor to the head before the head goes on the pod"
+  },
+  {
+   "name": "Front motor screw L",
+   "size": "M3 x 8",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Tilt pod",
+    "Tilt shaft",
+    "Bearing",
+    "Tilt pinion",
+    "Gear cover",
+    "Tilt servo",
+    "Wing panel",
+    "Servo cover",
+    "Fuselage"
+   ],
+   "note": "fit the motor to the head before the head goes on the pod"
+  },
+  {
+   "name": "Front motor screw R",
+   "size": "M3 x 8",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Tilt pod",
+    "Tilt shaft",
+    "Bearing",
+    "Tilt pinion",
+    "Gear cover",
+    "Tilt servo",
+    "Wing panel",
+    "Servo cover",
+    "Fuselage"
+   ],
+   "note": "fit the motor to the head before the head goes on the pod"
+  },
+  {
+   "name": "Tilt shaft set screw L",
+   "size": "M3 x 4",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "on a flat filed on the shaft; loosen both to push the shaft out sideways"
+  },
+  {
+   "name": "Tilt shaft set screw R",
+   "size": "M3 x 4",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "on a flat filed on the shaft; loosen both to push the shaft out sideways"
+  },
+  {
+   "name": "Tilt shaft set screw L",
+   "size": "M3 x 4",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "on a flat filed on the shaft; loosen both to push the shaft out sideways"
+  },
+  {
+   "name": "Tilt shaft set screw R",
+   "size": "M3 x 4",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "on a flat filed on the shaft; loosen both to push the shaft out sideways"
+  },
+  {
+   "name": "Pod through-bolt L",
+   "size": "M3 x 45",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "through a 6 mm CF sleeve bonded in the wing; the pod itself is bonded to the skin"
+  },
+  {
+   "name": "Pod through-bolt R",
+   "size": "M3 x 45",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "through a 6 mm CF sleeve bonded in the wing; the pod itself is bonded to the skin"
+  },
+  {
+   "name": "Pod through-bolt nut L",
+   "size": "M3 x 0",
+   "tool": "5.5 mm socket",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": ""
+  },
+  {
+   "name": "Pod through-bolt nut R",
+   "size": "M3 x 0",
+   "tool": "5.5 mm socket",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": ""
+  },
+  {
+   "name": "Pod through-bolt L",
+   "size": "M3 x 45",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "through a 6 mm CF sleeve bonded in the wing; the pod itself is bonded to the skin"
+  },
+  {
+   "name": "Pod through-bolt R",
+   "size": "M3 x 45",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "through a 6 mm CF sleeve bonded in the wing; the pod itself is bonded to the skin"
+  },
+  {
+   "name": "Pod through-bolt nut L",
+   "size": "M3 x 0",
+   "tool": "5.5 mm socket",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": ""
+  },
+  {
+   "name": "Pod through-bolt nut R",
+   "size": "M3 x 0",
+   "tool": "5.5 mm socket",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": ""
+  },
+  {
+   "name": "Tilt servo screw L",
+   "size": "M2 x 8",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Servo cover"
+   ],
+   "note": "self-tapping into the printed pod (1.6 mm pilot)"
+  },
+  {
+   "name": "Tilt servo screw R",
+   "size": "M2 x 8",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Servo cover"
+   ],
+   "note": "self-tapping into the printed pod (1.6 mm pilot)"
+  },
+  {
+   "name": "Tilt servo screw L",
+   "size": "M2 x 8",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Servo cover"
+   ],
+   "note": "self-tapping into the printed pod (1.6 mm pilot)"
+  },
+  {
+   "name": "Tilt servo screw R",
+   "size": "M2 x 8",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Servo cover"
+   ],
+   "note": "self-tapping into the printed pod (1.6 mm pilot)"
+  },
+  {
+   "name": "Pinion screw L",
+   "size": "M3 x 6",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "into the servo output shaft, through the hole in the gear cover"
+  },
+  {
+   "name": "Pinion screw R",
+   "size": "M3 x 6",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "into the servo output shaft, through the hole in the gear cover"
+  },
+  {
+   "name": "Gear cover screw L",
+   "size": "M2 x 8",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "self-tapping into the printed pod"
+  },
+  {
+   "name": "Gear cover screw R",
+   "size": "M2 x 8",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "self-tapping into the printed pod"
+  },
+  {
+   "name": "Gear cover screw L",
+   "size": "M2 x 8",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "self-tapping into the printed pod"
+  },
+  {
+   "name": "Gear cover screw R",
+   "size": "M2 x 8",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "self-tapping into the printed pod"
+  },
+  {
+   "name": "Front prop nut L",
+   "size": "M5 x 0",
+   "tool": "8 mm spanner",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": ""
+  },
+  {
+   "name": "Front prop nut R",
+   "size": "M5 x 0",
+   "tool": "8 mm spanner",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": ""
+  },
+  {
+   "name": "Rear motor screw",
+   "size": "M3 x 6",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Rear motor pylon",
+    "Fuselage",
+    "Tail boom",
+    "Rear ESC",
+    "Avionics hatch"
+   ],
+   "note": "fit the motor to the plate on the bench, then screw the plate to the pylon"
+  },
+  {
+   "name": "Rear motor screw",
+   "size": "M3 x 6",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Rear motor pylon",
+    "Fuselage",
+    "Tail boom",
+    "Rear ESC",
+    "Avionics hatch"
+   ],
+   "note": "fit the motor to the plate on the bench, then screw the plate to the pylon"
+  },
+  {
+   "name": "Rear motor screw",
+   "size": "M3 x 6",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Rear motor pylon",
+    "Fuselage",
+    "Tail boom",
+    "Rear ESC",
+    "Avionics hatch"
+   ],
+   "note": "fit the motor to the plate on the bench, then screw the plate to the pylon"
+  },
+  {
+   "name": "Rear motor screw",
+   "size": "M3 x 6",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Rear motor pylon",
+    "Fuselage",
+    "Tail boom",
+    "Rear ESC",
+    "Avionics hatch"
+   ],
+   "note": "fit the motor to the plate on the bench, then screw the plate to the pylon"
+  },
+  {
+   "name": "Rear motor plate screw",
+   "size": "M3 x 8",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "into an M3 heat-set insert in the pylon top"
+  },
+  {
+   "name": "Rear motor plate screw",
+   "size": "M3 x 8",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "into an M3 heat-set insert in the pylon top"
+  },
+  {
+   "name": "Rear prop nut",
+   "size": "M5 x 0",
+   "tool": "8 mm spanner",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": ""
+  },
+  {
+   "name": "Tail mount pinch bolt",
+   "size": "M3 x 25",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": ""
+  },
+  {
+   "name": "Tail mount pinch nut",
+   "size": "M3 x 0",
+   "tool": "5.5 mm socket",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": ""
+  },
+  {
+   "name": "Tail mount pinch bolt",
+   "size": "M3 x 25",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": ""
+  },
+  {
+   "name": "Tail mount pinch nut",
+   "size": "M3 x 0",
+   "tool": "5.5 mm socket",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": ""
+  },
+  {
+   "name": "Stab bolt (nylon)",
+   "size": "M3 x 16",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "nylon, tapped into the printed tail mount; shear point in a crash"
+  },
+  {
+   "name": "Stab bolt (nylon)",
+   "size": "M3 x 16",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "nylon, tapped into the printed tail mount; shear point in a crash"
+  },
+  {
+   "name": "Stab bolt (nylon)",
+   "size": "M3 x 16",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "nylon, tapped into the printed tail mount; shear point in a crash"
+  },
+  {
+   "name": "Stab bolt (nylon)",
+   "size": "M3 x 16",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "nylon, tapped into the printed tail mount; shear point in a crash"
+  },
+  {
+   "name": "Elevator servo screw",
+   "size": "M2 x 8",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "self-tapping into the lug posts"
+  },
+  {
+   "name": "Elevator servo screw",
+   "size": "M2 x 8",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "self-tapping into the lug posts"
+  },
+  {
+   "name": "GPS mast screw",
+   "size": "M2 x 12",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "into an M2 nut on the backing plate inside the hatch; outside the GPS tray so the driver passes it"
+  },
+  {
+   "name": "GPS mast nut",
+   "ok": true,
+   "note": "bench assembly: pressed into the backing plate before it is bonded in"
+  },
+  {
+   "name": "GPS mast screw",
+   "size": "M2 x 12",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "into an M2 nut on the backing plate inside the hatch; outside the GPS tray so the driver passes it"
+  },
+  {
+   "name": "GPS mast nut",
+   "ok": true,
+   "note": "bench assembly: pressed into the backing plate before it is bonded in"
+  },
+  {
+   "name": "Skid clamp screw",
+   "size": "M3 x 25",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "into a T-nut in the nut plate on the floor"
+  },
+  {
+   "name": "Skid clamp screw",
+   "size": "M3 x 25",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "into a T-nut in the nut plate on the floor"
+  },
+  {
+   "name": "Skid clamp screw",
+   "size": "M3 x 25",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "into a T-nut in the nut plate on the floor"
+  },
+  {
+   "name": "Skid clamp screw",
+   "size": "M3 x 25",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "into a T-nut in the nut plate on the floor"
+  },
+  {
+   "name": "Battery hatch screw (nylon)",
+   "size": "M3 x 16",
+   "tool": "2 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "into the nut in the screw plate; the hatch nose is held by its tongue"
+  },
+  {
+   "name": "Avionics hatch screw (nylon)",
+   "size": "M3 x 16",
+   "tool": "2 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "into the nut in the screw plate; the hatch nose is held by its tongue"
+  },
+  {
+   "name": "Wing bolt L",
+   "size": "M3 x 16",
+   "tool": "2.5 mm L-key, short leg",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Avionics hatch",
+    "GPS"
+   ],
+   "note": "from inside the fuselage into the insert in the wing root block"
+  },
+  {
+   "name": "Wing bolt R",
+   "size": "M3 x 16",
+   "tool": "2.5 mm L-key, short leg",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Avionics hatch",
+    "GPS"
+   ],
+   "note": "from inside the fuselage into the insert in the wing root block"
+  },
+  {
+   "name": "FC screw",
+   "size": "M3 x 10",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Avionics hatch",
+    "GPS"
+   ],
+   "note": "through the rubber standoff into a nut under the tray"
+  },
+  {
+   "name": "FC screw",
+   "size": "M3 x 10",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Avionics hatch",
+    "GPS"
+   ],
+   "note": "through the rubber standoff into a nut under the tray"
+  },
+  {
+   "name": "FC screw",
+   "size": "M3 x 10",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Avionics hatch",
+    "GPS"
+   ],
+   "note": "through the rubber standoff into a nut under the tray"
+  },
+  {
+   "name": "FC screw",
+   "size": "M3 x 10",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Avionics hatch",
+    "GPS"
+   ],
+   "note": "through the rubber standoff into a nut under the tray"
+  },
+  {
+   "name": "Sled screw",
+   "size": "M3 x 8",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Battery hatch"
+   ],
+   "note": "into an M3 nut bonded under the nose floor"
+  },
+  {
+   "name": "Sled screw",
+   "size": "M3 x 8",
+   "tool": "2.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Battery hatch"
+   ],
+   "note": "into an M3 nut bonded under the nose floor"
+  },
+  {
+   "name": "VTX nut",
+   "ok": true,
+   "note": "bench assembly: the VTX's own four M2 screws clamp it to the sled; done on the bench"
+  },
+  {
+   "name": "VTX nut",
+   "ok": true,
+   "note": "bench assembly: the VTX's own four M2 screws clamp it to the sled; done on the bench"
+  },
+  {
+   "name": "VTX nut",
+   "ok": true,
+   "note": "bench assembly: the VTX's own four M2 screws clamp it to the sled; done on the bench"
+  },
+  {
+   "name": "VTX nut",
+   "ok": true,
+   "note": "bench assembly: the VTX's own four M2 screws clamp it to the sled; done on the bench"
+  },
+  {
+   "name": "Gimbal pan servo screw",
+   "size": "M2 x 8",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Camera",
+    "Gimbal tilt cradle",
+    "Gimbal pan fork",
+    "Gimbal tilt servo",
+    "Wire: Camera MIPI",
+    "Wire: Gimbal tilt"
+   ],
+   "note": "self-tapping into the gimbal base; fit the servo before the fork goes on its horn"
+  },
+  {
+   "name": "Gimbal pan servo screw",
+   "size": "M2 x 8",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Camera",
+    "Gimbal tilt cradle",
+    "Gimbal pan fork",
+    "Gimbal tilt servo",
+    "Wire: Camera MIPI",
+    "Wire: Gimbal tilt"
+   ],
+   "note": "self-tapping into the gimbal base; fit the servo before the fork goes on its horn"
+  },
+  {
+   "name": "Gimbal pan horn screw",
+   "size": "M2 x 6",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [
+    "Camera",
+    "Gimbal tilt cradle",
+    "Gimbal tilt servo",
+    "Wire: Camera MIPI",
+    "Wire: Gimbal tilt"
+   ],
+   "note": "fork onto the pan servo horn; reach it with the cradle and camera out"
+  },
+  {
+   "name": "Gimbal tilt pivot screw",
+   "size": "M2 x 4",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "port pivot: through the fork arm, threaded into the cradle"
+  },
+  {
+   "name": "Gimbal tilt servo screw",
+   "size": "M2 x 6",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "self-tapping through the servo lug into the starboard fork arm"
+  },
+  {
+   "name": "Gimbal tilt servo screw",
+   "size": "M2 x 6",
+   "tool": "1.5 mm hex",
+   "ok": true,
+   "blocked_by": {},
+   "with_removed": [],
+   "note": "self-tapping through the servo lug into the starboard fork arm"
+  },
+  {
+   "name": "Camera screw",
+   "ok": true,
+   "note": "bench assembly: through the cradle into the camera's side threads; done on the bench"
+  },
+  {
+   "name": "Camera screw",
+   "ok": true,
+   "note": "bench assembly: through the cradle into the camera's side threads; done on the bench"
+  }
+ ],
+ "overlaps": [
+  {
+   "a": "Fuselage (XPS + glass)",
+   "b": "Battery hatch",
+   "vertices_inside": 3
+  },
+  {
+   "a": "Fuselage (XPS + glass)",
+   "b": "Wing panel L",
+   "vertices_inside": 68
+  },
+  {
+   "a": "Fuselage (XPS + glass)",
+   "b": "Main spar 12x10 CF",
+   "vertices_inside": 229
+  },
+  {
+   "a": "Fuselage (XPS + glass)",
+   "b": "Wing pin 4mm CF",
+   "vertices_inside": 183
+  },
+  {
+   "a": "Fuselage (XPS + glass)",
+   "b": "Tail boom 16x14 CF",
+   "vertices_inside": 209
+  },
+  {
+   "a": "Fuselage (XPS + glass)",
+   "b": "Ply bulkhead fwd",
+   "vertices_inside": 5
+  },
+  {
+   "a": "Fuselage (XPS + glass)",
+   "b": "Ply bulkhead aft",
+   "vertices_inside": 26
+  },
+  {
+   "a": "Fuselage (XPS + glass)",
+   "b": "Front skid bow",
+   "vertices_inside": 12
+  },
+  {
+   "a": "Fuselage (XPS + glass)",
+   "b": "Wing panel R",
+   "vertices_inside": 68
+  },
+  {
+   "a": "Fuselage (XPS + glass)",
+   "b": "Rear motor pylon (printed)",
+   "vertices_inside": 139
+  },
+  {
+   "a": "Fuselage (XPS + glass)",
+   "b": "Skid bow clamp (printed)",
+   "vertices_inside": 2336
+  },
+  {
+   "a": "Avionics hatch (GPS on top)",
+   "b": "Wing panel L",
+   "vertices_inside": 6
+  },
+  {
+   "a": "Avionics hatch (GPS on top)",
+   "b": "Wing panel R",
+   "vertices_inside": 6
+  },
+  {
+   "a": "Wing panel L",
+   "b": "Aileron L",
+   "vertices_inside": 8
+  },
+  {
+   "a": "Wing panel L",
+   "b": "Main spar 12x10 CF",
+   "vertices_inside": 190
+  },
+  {
+   "a": "Wing panel L",
+   "b": "Outer spar 10x8 CF L",
+   "vertices_inside": 88
+  },
+  {
+   "a": "Wing panel L",
+   "b": "Wing pin 4mm CF",
+   "vertices_inside": 41
+  },
+  {
+   "a": "Wing panel L",
+   "b": "Tilt pod (printed) L",
+   "vertices_inside": 1054
+  },
+  {
+   "a": "Wing panel L",
+   "b": "Nacelle tail fairing (printed) L",
+   "vertices_inside": 39
+  },
+  {
+   "a": "Main spar 12x10 CF",
+   "b": "Outer spar 10x8 CF L",
+   "vertices_inside": 84
+  },
+  {
+   "a": "Main spar 12x10 CF",
+   "b": "Wing panel R",
+   "vertices_inside": 190
+  },
+  {
+   "a": "Main spar 12x10 CF",
+   "b": "Outer spar 10x8 CF R",
+   "vertices_inside": 84
+  },
+  {
+   "a": "Wing pin 4mm CF",
+   "b": "Wing panel R",
+   "vertices_inside": 41
+  },
+  {
+   "a": "Rear prop hub",
+   "b": "Rear motor: shaft",
+   "vertices_inside": 126
+  },
+  {
+   "a": "Tail boom 16x14 CF",
+   "b": "Ventral fin / tail skid",
+   "vertices_inside": 2
+  },
+  {
+   "a": "Tail boom 16x14 CF",
+   "b": "Rear motor pylon (printed)",
+   "vertices_inside": 115
+  },
+  {
+   "a": "Tail boom 16x14 CF",
+   "b": "Tail mount (printed)",
+   "vertices_inside": 122
+  },
+  {
+   "a": "Stabiliser (one piece)",
+   "b": "Tail mount (printed)",
+   "vertices_inside": 10
+  },
+  {
+   "a": "Fin",
+   "b": "Rudder",
+   "vertices_inside": 4
+  },
+  {
+   "a": "Ventral fin / tail skid",
+   "b": "Tail mount (printed)",
+   "vertices_inside": 13
+  },
+  {
+   "a": "Front skid bow",
+   "b": "Skid bow clamp (printed)",
+   "vertices_inside": 39
+  },
+  {
+   "a": "Wing panel R",
+   "b": "Aileron R",
+   "vertices_inside": 8
+  },
+  {
+   "a": "Wing panel R",
+   "b": "Outer spar 10x8 CF R",
+   "vertices_inside": 88
+  },
+  {
+   "a": "Wing panel R",
+   "b": "Tilt pod (printed) R",
+   "vertices_inside": 1055
+  },
+  {
+   "a": "Wing panel R",
+   "b": "Nacelle tail fairing (printed) R",
+   "vertices_inside": 39
+  },
+  {
+   "a": "Tilt pod (printed) L",
+   "b": "Bearing 695 inner L",
+   "vertices_inside": 37
+  },
+  {
+   "a": "Tilt pod (printed) L",
+   "b": "Bearing 695 outer L",
+   "vertices_inside": 37
+  },
+  {
+   "a": "Tilt head (printed PET-CF) L",
+   "b": "Tilt shaft 5mm L",
+   "vertices_inside": 250
+  },
+  {
+   "a": "Front prop hub L",
+   "b": "Front motor L: shaft",
+   "vertices_inside": 210
+  },
+  {
+   "a": "Tilt shaft 5mm L",
+   "b": "Bearing 695 inner L",
+   "vertices_inside": 168
+  },
+  {
+   "a": "Tilt shaft 5mm L",
+   "b": "Bearing 695 outer L",
+   "vertices_inside": 168
+  },
+  {
+   "a": "Tilt pod (printed) R",
+   "b": "Bearing 695 inner R",
+   "vertices_inside": 37
+  },
+  {
+   "a": "Tilt pod (printed) R",
+   "b": "Bearing 695 outer R",
+   "vertices_inside": 37
+  },
+  {
+   "a": "Tilt head (printed PET-CF) R",
+   "b": "Tilt shaft 5mm R",
+   "vertices_inside": 250
+  },
+  {
+   "a": "Bearing 695 inner R",
+   "b": "Tilt shaft 5mm R",
+   "vertices_inside": 168
+  },
+  {
+   "a": "Bearing 695 outer R",
+   "b": "Tilt shaft 5mm R",
+   "vertices_inside": 168
+  },
+  {
+   "a": "Front prop hub R",
+   "b": "Front motor R: shaft",
+   "vertices_inside": 210
+  },
+  {
+   "a": "Front motor L: base",
+   "b": "Front motor L: shaft",
+   "vertices_inside": 168
+  },
+  {
+   "a": "Front motor L: base",
+   "b": "Front motor L: leads 1",
+   "vertices_inside": 84
+  },
+  {
+   "a": "Front motor L: base",
+   "b": "Front motor L: leads 2",
+   "vertices_inside": 84
+  },
+  {
+   "a": "Front motor L: base",
+   "b": "Front motor L: leads 3",
+   "vertices_inside": 84
+  },
+  {
+   "a": "Front motor R: base",
+   "b": "Front motor R: shaft",
+   "vertices_inside": 168
+  },
+  {
+   "a": "Front motor R: base",
+   "b": "Front motor R: leads 1",
+   "vertices_inside": 84
+  },
+  {
+   "a": "Front motor R: base",
+   "b": "Front motor R: leads 2",
+   "vertices_inside": 84
+  },
+  {
+   "a": "Front motor R: base",
+   "b": "Front motor R: leads 3",
+   "vertices_inside": 84
+  },
+  {
+   "a": "Rear motor: base",
+   "b": "Rear motor: shaft",
+   "vertices_inside": 168
+  },
+  {
+   "a": "Rear motor: base",
+   "b": "Rear motor: leads 1",
+   "vertices_inside": 84
+  },
+  {
+   "a": "Rear motor: base",
+   "b": "Rear motor: leads 2",
+   "vertices_inside": 84
+  },
+  {
+   "a": "Rear motor: base",
+   "b": "Rear motor: leads 3",
+   "vertices_inside": 84
+  },
+  {
+   "a": "Front motor L: bell",
+   "b": "Front motor L: accent",
+   "vertices_inside": 504
+  },
+  {
+   "a": "Front motor R: bell",
+   "b": "Front motor R: accent",
+   "vertices_inside": 504
+  },
+  {
+   "a": "Rear motor: bell",
+   "b": "Rear motor: accent",
+   "vertices_inside": 504
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 1",
+   "b": "VTX Avatar GT: COMPOUND 3",
+   "vertices_inside": 249
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 1",
+   "b": "VTX Avatar GT: COMPOUND 5",
+   "vertices_inside": 811
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 1",
+   "b": "VTX Avatar GT: SOLID",
+   "vertices_inside": 3630
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 1",
+   "b": "VTX Avatar GT: COMPOUND 1",
+   "vertices_inside": 1066
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 2",
+   "b": "VTX Avatar GT: COMPOUND 3",
+   "vertices_inside": 461
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 2",
+   "b": "VTX Avatar GT: COMPOUND 5",
+   "vertices_inside": 811
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 2",
+   "b": "VTX Avatar GT: SOLID",
+   "vertices_inside": 3632
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 2",
+   "b": "VTX Avatar GT: COMPOUND 1",
+   "vertices_inside": 1066
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 3",
+   "b": "VTX Avatar GT: COMPOUND 2",
+   "vertices_inside": 7341
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 3",
+   "b": "VTX Avatar GT: COMPOUND 5",
+   "vertices_inside": 133
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 3",
+   "b": "VTX Avatar GT: COMPOUND 6",
+   "vertices_inside": 160
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 3",
+   "b": "VTX Avatar GT: SOLID",
+   "vertices_inside": 3631
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 3",
+   "b": "VTX Avatar GT: COMPOUND 1",
+   "vertices_inside": 1066
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 4",
+   "b": "VTX Avatar GT: COMPOUND 2",
+   "vertices_inside": 7341
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 4",
+   "b": "VTX Avatar GT: COMPOUND 6",
+   "vertices_inside": 184
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 4",
+   "b": "VTX Avatar GT: SOLID",
+   "vertices_inside": 3630
+  },
+  {
+   "a": "VTX Avatar GT: 91239A711_Button Head Hex Drive Screw 4",
+   "b": "VTX Avatar GT: COMPOUND 1",
+   "vertices_inside": 1066
+  },
+  {
+   "a": "VTX Avatar GT: COMPOUND 1",
+   "b": "VTX Avatar GT: COMPOUND 1",
+   "vertices_inside": 172
+  },
+  {
+   "a": "VTX Avatar GT: COMPOUND 2",
+   "b": "VTX Avatar GT: COMPOUND 3",
+   "vertices_inside": 391
+  },
+  {
+   "a": "VTX Avatar GT: COMPOUND 4",
+   "b": "VTX Avatar GT: COMPOUND 5",
+   "vertices_inside": 10
+  },
+  {
+   "a": "VTX Avatar GT: COMPOUND 4",
+   "b": "VTX Avatar GT: COMPOUND 6",
+   "vertices_inside": 20
+  },
+  {
+   "a": "VTX Avatar GT: COMPOUND 5",
+   "b": "VTX Avatar GT: COMPOUND 6",
+   "vertices_inside": 328
+  },
+  {
+   "a": "VTX Avatar GT: 20x20x8 cooling fan body",
+   "b": "VTX Avatar GT: SOLID",
+   "vertices_inside": 464
+  },
+  {
+   "a": "VTX Avatar GT: COMPOUND 1",
+   "b": "VTX Avatar GT: COMPOUND 1",
+   "vertices_inside": 4
+  }
+ ],
+ "summary": {
+  "wires": 51,
+  "wires_bad": 0,
+  "fasteners": 79,
+  "fasteners_bad": 0,
+  "overlaps": 86,
+  "wire_total_m": 9.6
+ }
+}

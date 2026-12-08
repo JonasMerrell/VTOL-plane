@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 # large generated STEP exports (regenerate from the rCAD document)
 cad/export/*.step
+cad/ref/*.step
+cad/out_layout.json

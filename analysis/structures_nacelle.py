@@ -1,5 +1,7 @@
-"""Tilt-motor nacelle: rotor inertia, gyroscopic & thrust moments during fast tilt (load case d),
-nacelle-to-wing joint loads and hard-point sizing (saddle, ribs, anti-rotation rod, bolts, tilt shaft).
+"""VTOL hardware as modelled in cad/build_airframe.py (v0.5): tilt head, 5 mm shaft in 2x 695, z16/z24 m1.5 gear,
+KST X10, printed tilt pod on the wing, rear motor pylon.  Loads use the largest thrust the motors can really make
+(sc.T_FRONT_MAX / T_REAR_MAX), gyroscopic moments at full rpm, servo stall; ultimate = 1.5 x limit.
+FEA of the two printed tilt parts was run in rCAD (see "fea" in the output).
 Writes analysis/out_structures_nacelle.json.
 
 Run:  python3 analysis/structures_nacelle.py
@@ -37,157 +39,160 @@ def rotor_inertia(m_prop=0.018, R=0.127, k_prop=0.28, m_bell=0.045, r_in=0.0145,
     return I_prop, I_bell, I_prop + I_bell
 
 
+def ms(allow, actual):
+    return allow / actual - 1 if actual > 0 else float("inf")
+
+
 def main():
     rpm, T, Q = apc_static()
-    W = sc.MASS * sc.G0
-    T_hover = W / 3
-    rpm_hover = float(np.interp(T_hover, T, rpm))
-    rpm_max18 = float(np.interp(1.8 * sc.G0, T, rpm))
-    Q_max = float(np.interp(1.8 * sc.G0, T, Q))
+    PA, ASA = sc.MAT["pet_cf_print"], sc.MAT["abs_print"]      # the materials Jonas prints: PET-CF heads, ABS pods
+    Tmax = sc.T_FRONT_MAX                                # limit: full throttle, full pack
+    rpm_max = sc.RPM_FRONT_MAX
+    Q_max = float(np.interp(rpm_max, rpm, Q))
+    rpm_hover = float(np.interp(sc.MASS_MAX * sc.G0 / 3, T, rpm))
     Ip, Ib, Ir = rotor_inertia()
-    Ir_design = 1.2 * Ir                       # +20 % for heavier props / spinner / prop adapter
-    w12 = 12000 * 2 * np.pi / 60
-    H = Ir_design * w12
-    tilt_rate = (np.pi / 2) / 0.3               # 90 deg in 0.3 s
-    body_rate = np.radians(300)                 # aggressive roll/yaw rate in hover or transition
-    M_gyro_tilt = H * tilt_rate
-    M_gyro_body = H * body_rate
-    # moment components (nacelle axes: tilt axis = y).  Tilt rate about y -> gyro moment about x/z (into bearings,
-    # nacelle boom and wing); body roll in hover / body yaw in cruise -> gyro moment ABOUT the tilt axis (servo!)
-    M_bearings = M_gyro_tilt + M_gyro_body     # worst vector sum (aligned, conservative)
-    M_servo_gyro = M_gyro_body
-    # tilting-mass inertia (motor + prop + mount about pivot), servo reaching full rate in 40 ms
-    I_tilt = 0.110 * 0.025 ** 2 + 0.020 * 0.045 ** 2 + Ip / 2 + 0.03 * 0.010 ** 2 + 0.11 * (0.0175 ** 2 / 4 + 0.03 ** 2 / 12)
-    M_tilt_inertia = I_tilt * tilt_rate / 0.04
-    e_thrust = 0.003                            # thrust line through the pivot (params), 3 mm tolerance
-    M_thrust_offset = 1.8 * sc.G0 * e_thrust
-    # prop normal (in-plane) force in transition at 15 m/s, 45 deg: N ~ 0.25 T, acting 40 mm from pivot
-    M_prop_normal = 0.25 * 1.8 * sc.G0 * 0.040
-    M_servo_lim = M_servo_gyro + M_tilt_inertia + M_thrust_offset + M_prop_normal
-    X10_stall = 9.5 * 0.0981                    # N m at ~7.2 V (10.8 kg cm at 8.4 V)
-    ratio = 2.0
-    servo = dict(drive="KST X10 + 2:1 spur gear", X10_stall_at_7V2_Nm=X10_stall, shaft_torque_available_Nm=ratio * X10_stall,
-                 MS_vs_limit=ratio * X10_stall / M_servo_lim - 1 if False else None,
-                 gyro_from_body_rate_Nm=M_servo_gyro, tilt_inertia_Nm=M_tilt_inertia, thrust_offset_Nm=M_thrust_offset,
-                 prop_normal_force_Nm=M_prop_normal, total_limit_Nm=M_servo_lim,
-                 required_stall_torque_Nm=2.0 * M_servo_lim,
-                 recommend="")
-    servo["MS_vs_limit"] = servo["shaft_torque_available_Nm"] / M_servo_lim - 1
-    servo["recommend"] = ("X10 via 2:1 gives %.2f N m at the shaft vs %.2f N m limit demand (stall margin %.0f %%); "
-                          "the 300 deg/s body-rate gyro term dominates, so keep Q roll/yaw rate limits <= 300 deg/s"
-                          % (servo["shaft_torque_available_Nm"], M_servo_lim, 100 * servo["MS_vs_limit"]))
+    Ir_design = 1.2 * Ir                                 # +20 % for heavier props / prop adapter
+    H = Ir_design * rpm_max * 2 * np.pi / 60
+    tilt_rate = np.radians(330.0)                        # servo-limited tilt rate at the pivot (X10 through 1.5:1)
+    body_rate = np.radians(300.0)                        # structural limit; ArduPilot rate limits are set to 120 deg/s
+    M_gyro_tilt = H * tilt_rate                          # about the axis normal to tilt axis and rotor axis -> bearings
+    M_gyro_body = H * body_rate                          # hover roll rate / cruise yaw rate -> about the tilt axis (servo)
+    # tilting mass about the pivot (CAD): motor 83 g at 50 mm, prop + adapter 25 g at 73 mm, head 15 g at 20 mm
+    I_tilt = 0.083 * 0.050 ** 2 + 0.025 * 0.073 ** 2 + 0.015 * 0.020 ** 2 + Ip / 2
+    M_tilt_inertia = I_tilt * tilt_rate / 0.04           # servo reaches full rate in 40 ms
+    M_thrust_offset = Tmax * 0.003                       # thrust line through the pivot, 3 mm build tolerance
+    M_prop_normal = 0.25 * Tmax * 0.073                  # in-plane prop force in transition, prop plane 73 mm out
+    M_cruise_4g = (0.083 * 0.050 + 0.025 * 0.073 + 0.015 * 0.020) * sc.G0 * 4.0   # pull-up, head in cruise position
+    M_servo_lim = M_gyro_body + M_tilt_inertia + M_thrust_offset + M_prop_normal
+    ratio, eta = 24 / 16, 0.9
+    stall = {"7.2 V": 9.5 * 0.0981, "8.4 V": 10.8 * 0.0981}                       # KST X10, N m
+    servo = dict(drive="KST X10 -> z16 pinion -> z24 sector on the tilt head (1.5:1), efficiency 0.9",
+                 gyro_from_300dps_body_rate_Nm=M_gyro_body, tilt_inertia_Nm=M_tilt_inertia,
+                 thrust_offset_Nm=M_thrust_offset, prop_normal_force_Nm=M_prop_normal, cruise_4g_pullup_Nm=M_cruise_4g,
+                 total_limit_Nm=M_servo_lim,
+                 pivot_torque_available_Nm={k: v * ratio * eta for k, v in stall.items()},
+                 ratio_available_to_limit={k: v * ratio * eta / M_servo_lim for k, v in stall.items()},
+                 travel_needed_deg=105 * ratio,
+                 note="300 deg/s is a structural allowance; at the ArduPilot limit of 120 deg/s the sim gives the "
+                      "margins in sim/out_sim.json servo_sizing. 157 deg of servo travel needs the X10 programmed wide.")
 
-    # ------------------------------------------------ joint design loads (ultimate = 1.5 x limit)
+    # ------------------------------------------------ pivot loads, ultimate
+    Fz = 1.5 * Tmax
+    Mx = 1.5 * (M_gyro_tilt + M_gyro_body)               # worst vector sum, into bearings / tongue / pod
+    Mq = 1.5 * Q_max                                     # prop torque about the rotor axis
+    loads = dict(T_front_max_limit_N=Tmax, rpm_max=rpm_max, prop_torque_limit_Nm=Q_max, H_Nms=H,
+                 gyro_fast_tilt_limit_Nm=M_gyro_tilt, gyro_body_rate_limit_Nm=M_gyro_body,
+                 ult=dict(F_thrust_N=Fz, M_normal_to_tilt_axis_Nm=Mx, M_prop_torque_Nm=Mq,
+                          M_about_tilt_axis_Nm=stall["8.4 V"] * ratio))
+
+    # ------------------------------------------------ gear (Lewis, load at the tip), face 6 mm, module 1.5
+    Y = {16: 0.296, 24: 0.337}
+    gear = {}
+    for volt, tq in stall.items():
+        Ft = tq / (16 * 1.5 / 2 / 1000)
+        gear[volt] = dict(Ft_N=Ft, sigma_pinion_MPa=Ft / (6 * 1.5 * Y[16]), sigma_sector_MPa=Ft / (6 * 1.5 * Y[24]),
+                          MS_pinion_static_60MPa=ms(60.0, Ft / (6 * 1.5 * Y[16])),
+                          MS_sector_static_60MPa=ms(60.0, Ft / (6 * 1.5 * Y[24])),
+                          MS_pinion_repeated_25MPa=ms(25.0, Ft / (6 * 1.5 * Y[16])),
+                          MS_sector_repeated_25MPa=ms(25.0, Ft / (6 * 1.5 * Y[24])))
+    Ft = stall["8.4 V"] / 0.012
+    Fg = float(np.hypot(Ft, Ft * np.tan(np.radians(20))))
+    gear["note"] = ("servo stall is the largest tooth load. Printed PET-CF: ~60 MPa once, ~25 MPa for repeated stall. "
+                    "The z24 sector on the head is fine printed; the z16 pinion is marginal for repeated stall -> "
+                    "brass/steel/aluminium pinion (aluminium can be cut on the 3-axis mill, the spline socket then needs a servo-horn adapter), or print it and treat it as a wear part")
+
+    # ------------------------------------------------ shaft, bearings, tilt head cheeks
+    b_sp = 0.021                                         # 695 centres at yl +-10.5
+    F_brg = Fz / 2 + Mx / b_sp + Fg                      # gear mesh force all on the outboard bearing (conservative)
+    Zs = np.pi * 5 ** 3 / 32
+    shaft_b = F_brg * 5.5 / Zs                           # bearing centre -> cheek centre 5.5 mm
+    shaft = dict(bearing="695ZZ 5x13x4, static rating 430 N", bearing_load_ult_N=F_brg, MS_bearing_static=ms(430.0, F_brg),
+                 shaft_bending_MPa=shaft_b, MS_shaft_bending=ms(sc.MAT["steel_8.8"]["sig_u"], shaft_b),
+                 shaft_shear_MPa=F_brg / (np.pi * 2.5 ** 2), cheek_bore_bearing_MPa=F_brg / (5 * 6),
+                 MS_cheek_bore=ms(PA["sig_bearing"], F_brg / (5 * 6)),
+                 seat_wall_bearing_MPa=F_brg / (13 * 4), MS_seat_ABS=ms(ASA["sig_bearing"], F_brg / (13 * 4)))
+    # motor plate spans the two cheeks (26 mm) across the print layers (head printed on its side): the moment normal
+    # to the tilt axis bends it across the layers.  Section 30 x 6 mm at the cheeks.
+    plate_sig = (Mx * 1000 + Fz / 2 * 6.3) / (30 * 6 ** 2 / 6)
+    head = dict(cheek_axial_MPa=(Mx / 0.032 + Fz / 2) / (17 * 6), plate_bending_across_layers_MPa=plate_sig,
+                MS_plate_interlayer=ms(0.5 * PA["sig_u"], plate_sig),
+                motor_screw_N_each=Fz / 4 + Mx / 0.0134 / 2,
+                note="plate bending across the layers is the governing hand check: print the head with >= 4 walls / "
+                     "60 % infill, or lay it so the plate is in the layer plane if the gear teeth still print clean")
+
+    # ------------------------------------------------ pod: tongue root, ESC-bay shell, pod on the wing
+    tongue = dict(section="25 x 20 mm at x=-95", bending_MPa=Fz * 15 / (25 * 20 ** 2 / 6),
+                  torsion_MPa=Mx * 1000 / (0.246 * 25 * 20 ** 2))
+    # ESC bay x -52..2: the only structure between the nose and the part that grips the wing is the 1.6 mm shell
+    # (oval ~54 x 42 mm) with the 40 x 18.6 mm hatch opening in the floor
+    a_, b_, t_ = 27.0, 21.0, 1.6
+    I_shell = np.pi / 4 * t_ * b_ ** 2 * (3 * a_ + b_) - 18.6 * t_ * b_ ** 2
+    M_shell = Fz * (2 - sc.X_PIVOT)                      # at x = 2, N mm
+    shell = dict(wall_mm=t_, M_ult_Nm=M_shell / 1000, bending_MPa=M_shell * b_ / I_shell,
+                 MS_bending_ABS_interlayer=ms(0.5 * ASA["sig_u"], M_shell * b_ / I_shell),
+                 torsion_closed_MPa=Mx * 1000 / (2 * np.pi * a_ * b_ * t_),
+                 note="closed-section value; the hatch opening is short (40 mm of 54) and closed by solid ends, FEA "
+                      "confirms no hot spot there. Keep the wall at 4 perimeters (1.6 mm), no thinner.")
     rows = sw.build_wing(sw.REC, sw.REC_LAYUP, "XPS_33")
     i = int(np.argmin([abs(r["y"] - sc.Y_NAC) for r in rows]))
-    x_ea = rows[i]["xsc"]; c_nac = rows[i]["c"]; x_spar = rows[i]["x_spar"]
-    arm_pivot = (x_ea - sc.X_PIVOT) / 1000
-    arm_cg = (x_ea - sw.X_NAC_CG) / 1000
-    mN = sw.M_NAC
-    L = {}
-    L["hover_max_thrust"] = dict(Fz=1.8 * sc.G0, My_torsion=1.8 * sc.G0 * arm_pivot, Mx=M_gyro_body, Mz=Q_max)
-    L["hover_2x_dynamic"] = dict(Fz=2 * T_hover, My_torsion=2 * T_hover * arm_pivot, Mx=0.0, Mz=0)
-    L["fast_tilt_12000rpm"] = dict(Fz=1.8 * sc.G0, My_torsion=1.8 * sc.G0 * arm_pivot * 0.7, Mx=M_bearings, Mz=Q_max)
-    L["flight_6g_inertia"] = dict(Fz=-6 / 1.5 * mN * sc.G0, My_torsion=-6 / 1.5 * mN * sc.G0 * arm_cg, Mx=0, Mz=0)
-    L["landing_8g"] = dict(Fz=-8 / 1.5 * mN * sc.G0, My_torsion=-8 / 1.5 * mN * sc.G0 * arm_cg, Mx=0, Mz=0)
-    L["crash_10g_fwd"] = dict(Fx=10 / 1.5 * mN * sc.G0, Fz=0.0, My_torsion=10 / 1.5 * mN * sc.G0 * 0.02, Mx=0,
-                              Mz=10 / 1.5 * mN * sc.G0 * 0.0)
-    for k in L:
-        L[k] = {kk: 1.5 * v for kk, v in L[k].items()}         # -> ultimate
-    env = dict(Fz_up=max(v.get("Fz", 0) for v in L.values()), Fz_down=-min(v.get("Fz", 0) for v in L.values()),
-               Fx=max(v.get("Fx", 0) for v in L.values()),
-               T_noseup=max(v["My_torsion"] for v in L.values()), T_nosedown=-min(v["My_torsion"] for v in L.values()),
-               Mx=max(v["Mx"] for v in L.values()), Mz=max(v["Mz"] for v in L.values()))
-    Tmax = max(env["T_noseup"], env["T_nosedown"])
+    x_ea, c_nac, A_enc = rows[i]["xsc"], rows[i]["c"], rows[i]["A_enc"]
+    x_le = 0.25 * (sc.W["root_chord"] - c_nac)
+    Lw, bw = 66.0 - x_le, 44.0                           # pod grips the wing from the LE to x = 66, ~44 mm wide
+    M_w = Fz * ((x_le + 66.0) / 2 - sc.X_PIVOT)          # about the middle of the grip, N mm
+    p_unbonded = 6 * M_w / (bw * Lw ** 2) + Fz / (bw * Lw)
+    t_wing = 0.085 * c_nac
+    tau_bond = M_w / t_wing / (bw * Lw)
+    T_wing = Fz * (x_ea - sc.X_PIVOT) / 1000
+    q_skin = T_wing * 1000 / (2 * A_enc)
+    pod_wing = dict(grip_length_mm=Lw, grip_width_mm=bw, M_ult_Nm=M_w / 1000,
+                    bearing_pressure_if_not_bonded_MPa=p_unbonded,
+                    MS_foam_crush_if_not_bonded=ms(sc.FOAM["XPS_33"]["sig_c"], p_unbonded),
+                    bond_shear_if_bonded_MPa=tau_bond, MS_bond=ms(sc.MAT["epoxy_bond"]["tau_u"], tau_bond),
+                    wing_torsion_ult_Nm=T_wing, skin_shear_flow_N_per_mm=q_skin,
+                    MS_skin_shear=ms(50.0, q_skin / sw.skin_at(sw.REC_LAYUP, "XPS_33", 270)["t"]),
+                    note="the pod MUST be bonded to the glass skin (epoxy + micro-balloons over the whole grip): dry, the "
+                         "peak pressure is close to the foam crush strength. The 2x M3 through-bolts only stop it "
+                         "sliding; sleeve them (6 mm CF/ply tube bonded through the wing) so they cannot crush the foam.")
 
-    # ------------------------------------------------ hard point
-    # saddle: printed PA-CF block, 12.2 mm sliding bore for the 12x10 main tube (NOT bonded to the tube: the
-    # panel slides on/off), 50 mm long spanwise, bonded between two 1.5 mm birch-ply ribs that are bonded to
-    # both skins; torque goes saddle -> ribs -> glass D-box -> root rib -> 4 mm pin.  Aft, a 3 mm CF rod at
-    # ~55 % chord through both ribs (60 mm long) stops the rib pair rotating about the tube.
-    L_s = 50.0
-    rib_t = 1.5
-    x_rod = 0.55 * c_nac
-    couple_arm = (x_rod - x_spar) / 1000
-    F_rod = Tmax / couple_arm
-    rod_bearing = F_rod / (3.0 * 2 * rib_t)                 # MPa on ply (2 ribs)
-    rod_bend = (F_rod / 2) * (L_s / 2) / (np.pi * 3 ** 3 / 32)
-    # rib-to-skin bond: torque as shear flow q = T/(2A) acting on rib periphery bond line
-    A_enc = rows[i]["A_enc"]
-    q_skin = Tmax * 1000 / (2 * A_enc)                       # N/mm
-    rib_bond = q_skin / 5.0                                  # 5 mm epoxy/micro fillet
-    # saddle-to-rib bond (2 faces, ~ 30x20 mm each): torque couple + Fz
-    saddle_face = 2 * 30 * 20
-    saddle_bond = (Fz := env["Fz_up"]) / saddle_face + Tmax * 1000 / (saddle_face * 15)
-    # tube bearing in saddle bore (Fz spread over L_s)
-    bore_bearing = env["Fz_up"] / (12 * L_s)
-    # nacelle boom -> saddle bolts: 2x M3 in line along x, 25 mm apart, heat-set inserts in PA-CF
-    pitch = 25.0
-    F_bolt_shear = env["Fz_up"] / 2 + env["Mz"] * 1000 / pitch
-    F_bolt_tension = env["Mx"] * 1000 / 20.0 / 2 + Tmax * 1000 / pitch / 2   # moments as prying couples
-    As_M3, As_M4 = 5.03, 8.78
-    bolts = dict(M3_steel_8_8=dict(shear_cap_N=sc.MAT["steel_8.8"]["tau_u"] * As_M3,
-                                   tension_cap_N=sc.MAT["steel_8.8"]["sig_u"] * As_M3),
-                 heat_set_insert_M3_pullout_N=400.0, heat_set_insert_M4_pullout_N=650.0,
-                 F_shear_per_bolt_N=F_bolt_shear, F_tension_per_bolt_N=F_bolt_tension)
-    bolts["MS_insert_pullout_M3"] = bolts["heat_set_insert_M3_pullout_N"] / F_bolt_tension - 1
-    bolts["recommend"] = ("4x M3 steel (8.8 / A2-70) into brass heat-set inserts in the PA-CF saddle, 2 rows 25x20 mm; "
-                          "M3 insert pull-out ~400 N; use M4 if the nacelle boom is a separate printed part")
-    # tilt shaft: 5 mm steel in 2x MR105 52 mm apart; driven gear (30T m1 -> d=30) next to the inboard bearing
-    b_sp = 0.052
-    # gear tooth force: servo stall through the 15T pinion (d=15 mm) is the worst (servo can always apply it)
-    z_p, z_g, mod, face = 15, 30, 1.0, 5.0
-    Ft_stall = X10_stall / (z_p * mod / 2 / 1000)
-    Ft_ext = 1.5 * M_servo_lim / (z_g * mod / 2 / 1000)          # back-driven by gyro/aero, ult
-    Ft = max(Ft_stall, Ft_ext)
-    Fr = Ft * np.tan(np.radians(20))
-    Y = {15: 0.289, 30: 0.358}                                     # Lewis form factors, 20 deg full depth
-    gear = {}
-    for lab, zz, f_, m_ in (("m1 5 mm face (as specified)", z_p, 5.0, 1.0), ("m1 8 mm face", z_p, 8.0, 1.0),
-                            ("m1.5 6 mm face (15T/30T, d 22.5/45)", z_p, 6.0, 1.5)):
-        Ft_ = X10_stall / (zz * m_ / 2 / 1000)
-        sig = Ft_ / (f_ * m_ * Y[zz])
-        gear[lab] = dict(Ft_N=Ft_, sigma_pinion_MPa=sig, sigma_gear30T_MPa=Ft_ / (f_ * m_ * Y[30]),
-                         MS_static_PA_CF=60.0 / sig - 1, MS_fatigue_PA_CF_25MPa=25.0 / sig - 1)
-    gear["note"] = ("Lewis, load at the tooth tip, servo stall torque %.2f N m through the 15T pinion. Printed PA-CF teeth: "
-                    "~60 MPa static, ~25 MPa for repeated stall/vibration. Use a steel/brass m1 pinion on the X10 spline and "
-                    "a printed 30T gear, or go to m1.5." % X10_stall)
-    F_brg = (env["Fz_up"] / 2) + env["Mx"] / b_sp + Fr / 2 + Ft / 2
-    shaft_bend = (env["Mx"] * 1000 / 2 + env["Fz_up"] / 2 * 8 + np.hypot(Ft, Fr) * 6) / (np.pi * 5 ** 3 / 32)
-    shaft = dict(bearing_spacing_mm=52, bearing_load_N=F_brg, MR105_static_rating_N=160.0, MS_bearing=160.0 / F_brg - 1,
-                 shaft_bending_MPa=shaft_bend, MS_shaft_steel=sc.MAT["steel_8.8"]["sig_u"] / shaft_bend - 1,
-                 gear_tooth_Ft_N=Ft, gear_radial_N=Fr, gear=gear,
-                 recommend="5 mm steel shaft, 2x MR105ZZ at 52 mm OK; gear: see 'gear'")
-    out = dict(
-        rotor=dict(I_prop_kgm2=Ip, I_bell_kgm2=Ib, I_total_kgm2=Ir, I_design_kgm2=Ir_design, H_12000rpm_Nms=H,
-                   hover_rpm=rpm_hover, rpm_for_1p8kg=rpm_max18, prop_torque_at_1p8kg_Nm=Q_max,
-                   assumptions="10in prop 18 g (k=0.28 m R^2), 2814 bell 45 g ring r=14.5-17.5 mm, +20 % margin"),
-        case_d=dict(tilt_rate_rad_s=tilt_rate, gyro_moment_fast_tilt_Nm=M_gyro_tilt,
-                    gyro_moment_body_rate_300dps_Nm=M_gyro_body, M_into_bearings_and_wing_limit_Nm=M_bearings,
-                    note="tilt-rate gyro moment acts about the axis normal to tilt axis and rotor axis -> nacelle "
-                         "boom/bearings/wing (in-plane or rolling), NOT on the servo; body roll (hover) or yaw (cruise) "
-                         "rate gives a gyro moment ABOUT the tilt axis -> on the servo"),
-        tilt_servo=servo,
-        joint_ultimate_loads=L, joint_envelope_ult=env,
-        hardpoint=dict(x_EA_mm=x_ea, chord_mm=c_nac, torsion_arm_pivot_to_EA_mm=arm_pivot * 1000,
-                       saddle="PA-CF printed, 50 mm span, 12.2 mm lined bore (sliding on the 12x10 tube), bonded to 2 ribs",
-                       ribs="2x 1.5 mm birch ply ribs at y=245 and y=295, bonded to both skins with micro-balloon fillets",
-                       rod="3 mm CF rod at x=%.0f mm (55%% chord) through both ribs, 60 mm long" % x_rod,
-                       local_glass="+1x80 g/m2 +-45 patch y=210..330 on both surfaces, wrapped onto the LE",
-                       F_rod_N=F_rod, rod_bearing_ply_MPa=rod_bearing, rod_bending_MPa=rod_bend,
-                       skin_shear_flow_N_per_mm=q_skin, rib_bond_shear_MPa=rib_bond,
-                       saddle_bond_shear_MPa=saddle_bond, bore_bearing_MPa=bore_bearing,
-                       MS_rod_bearing_ply=sc.MAT["birch_ply"]["sig_u"] / rod_bearing - 1,
-                       MS_saddle_bond=sc.MAT["epoxy_bond"]["tau_u"] / saddle_bond - 1,
-                       MS_skin_shear=50.0 / (q_skin / sw.skin_at(sw.REC_LAYUP, "XPS_33", 270)["t"]) - 1,
-                       est_mass_per_side_g=22.0),
-        bolts=bolts, tilt_shaft=shaft,
-        landing_leg_note="Do NOT put landing legs under the nacelles: 8 g landing would put ~%.0f N and %.1f N m torsion "
-                         "through this joint (see wing case c_land_8g_nacelle_legs)." % (0, 0))
-    wc = sw.check_config(sw.REC)[0]["cases"]["c_land_8g_nacelle_legs"]
-    out["landing_leg_note"] = ("Do NOT put landing legs under the nacelles: 8 g landing would add %.1f N m torsion at the "
-                               "root and roughly double the joint torque (leg reaction ~%.0f N)." %
-                               (wc["T_root_Nm"], sw.load_cases(rows)[1]["R_leg"]))
+    # ------------------------------------------------ rear motor pylon (hollow, 2 mm wall, on the boom)
+    Tr = 1.5 * sc.T_REAR_MAX
+    I_r = 1.2 * (0.28 * 0.024 * 0.1524 ** 2 + Ib)        # 12 in prop 24 g
+    M_r = 1.5 * I_r * 10500 * 2 * np.pi / 60 * body_rate
+    Zp = (56 * 22 ** 3 - 52 * 18 ** 3) / 12 / 11         # lateral bending of the 56 x 22 mm tube section
+    A_bond = 2 * 2.0 * 58                                # two 2 mm walls on the boom, 58 mm long
+    sig_bond = Tr / A_bond + M_r * 1000 / (8 * A_bond)
+    pylon = dict(T_rear_ult_N=Tr, gyro_ult_Nm=M_r, wall_bending_MPa=M_r * 1000 / Zp,
+                 MS_wall_ABS_interlayer=ms(0.5 * ASA["sig_u"], M_r * 1000 / Zp),
+                 boom_bond_stress_MPa=sig_bond, MS_boom_bond=ms(sc.MAT["epoxy_bond"]["tau_u"], sig_bond),
+                 motor_screw_N_each=Tr / 4 + M_r / 0.0134 / 2,
+                 note="thrust pulls the pylon up off the boom, so the bond works in tension/peel: sand the boom, fillet "
+                      "the joint and add one wrap of glass tow or a 20 mm glass strap over the keel ends; the foam "
+                      "around the pylon is a second load path. M3 screws from below need washers under the heads.")
+
+    # ------------------------------------------------ tilt-axis wobble mode (head held by the servo through the gears)
+    wob = {}
+    for k_servo in (20.0, 40.0, 80.0):                   # N m/rad at the servo output: assumed range, not measured
+        wob["k_servo_%d_Nm_per_rad" % k_servo] = float(np.sqrt(k_servo * ratio ** 2 / I_tilt) / (2 * np.pi))
+    dyn = dict(I_tilt_kgm2=I_tilt, tilt_mode_Hz=wob, rotor_1P_hover_Hz=rpm_hover / 60, rotor_1P_max_Hz=rpm_max / 60,
+               backlash_at_head_deg=float(np.degrees(0.12 / 18.0)),
+               note="servo stiffness is an assumption: the tilt mode may sit near the hover 1/rev. Balance the props and "
+                    "do a tied-down run-up sweep at hover tilt before the first flight; if the head buzzes, add a "
+                    "friction washer on the shaft or tighten the mesh.")
+
+    fea = dict(tool="rCAD linear FEA, 10-node tets, ultimate loads, solid isotropic material (print layers not modelled)",
+               tilt_head=dict(material="run as PA6-CF (humid), yield 55 MPa; PET-CF is at least as strong and takes up no water", loads="37 N thrust + 2.2 N m + 0.7 N m prop torque "
+                              "+ 1.4 N m about the tilt axis, shaft bores fixed", mesh_mm=2.0, max_von_mises_MPa=13.2,
+                              where="edge of the shaft bore (fixed support)", factor_of_safety=4.2,
+                              elsewhere="factor of safety > 10", deflection_mm=0.10),
+               tilt_pod=dict(material="run as ASA, yield 44 MPa; ABS is equivalent", loads="37 N thrust + 2.2 N m + 0.7 N m at the pivot via the "
+                             "bearing seats, wing slot fixed", mesh_mm=1.5, tongue_tip_deflection_mm=0.27,
+                             general_factor_of_safety="> 8 everywhere, including the ESC-bay shell",
+                             peak_note="64 MPa at one node on the feather edge where the pod skin meets the wing "
+                                       "leading edge: a fixed-support singularity; the real wing is foam and gives"),
+               knockdown="halve the factors for layer adhesion: head > 2 at the bore, > 5 elsewhere; pod > 4")
+    out = dict(rotor=dict(I_prop_kgm2=Ip, I_bell_kgm2=Ib, I_design_kgm2=Ir_design, hover_rpm_3kg=rpm_hover),
+               loads=loads, tilt_servo=servo, gear=gear, shaft_and_bearings=shaft, tilt_head=head, pod_tongue=tongue,
+               pod_esc_bay_shell=shell, pod_on_wing=pod_wing, rear_pylon=pylon, tilt_dynamics=dyn, fea=fea)
     sc.save_json("out_structures_nacelle.json", sc.rnd(out))
     return out
 
